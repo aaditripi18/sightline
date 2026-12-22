@@ -10,3 +10,4 @@ site/engine/pdfium.js
 .vercel/
 .env*
 .claude/
+results/e2_alarms/

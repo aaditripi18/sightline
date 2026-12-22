@@ -1,4 +1,10 @@
 * text=auto eol=lf
-*.ttf binary
-*.pt binary
+*.png binary
+*.jpg binary
 *.pdf binary
+*.ttf binary
+*.otf binary
+sightline/fonts/** -text
+site/engine/*.onnx binary
+*.pt binary
+*.woff2 binary
