@@ -1,4 +1,4 @@
-"""E1: score the held-out test documents once and judge H1-H4 as written in PLAN.md."""
+"""E1b: score the held-out test documents once and judge H1-H4 as written in PLAN.md."""
 import hashlib
 import json
 
@@ -9,6 +9,7 @@ from sightline import model as net
 from . import data, docs, ledger
 
 PER_STYLE = 40
+MIN_THRESHOLD = 0.05  # below this the network rejects ordinary dev words: do not spend the test set
 
 
 def judge(net_rate, rule_rate, pooled):
@@ -22,6 +23,8 @@ def judge(net_rate, rule_rate, pooled):
 
 def main():
     model, threshold = net.load()
+    if threshold < MIN_THRESHOLD:
+        raise SystemExit(f"dev gate failed: threshold {threshold:.3g}")
     got = data.pages(docs.ORDINARY + docs.HIDDEN, "test", PER_STYLE)
     net_rate, rule_rate, count, flags = {}, {}, {}, {}
     for s in docs.ORDINARY + docs.HIDDEN:
@@ -34,7 +37,7 @@ def main():
     for s in net_rate:
         print(f"{'hidden  ' if s in docs.HIDDEN else 'ordinary'} {s:16} n={count[s]:5} flagged: network {net_rate[s]:7.2%}  rules {rule_rate[s]:7.2%}")
     print(f"pooled false alarms {pooled:.3%}\n{json.dumps(verdicts)}")
-    ledger.append("E1", dict(per_style=PER_STYLE, threshold=threshold, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
+    ledger.append("E1b", dict(per_style=PER_STYLE, threshold=threshold, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
                   dict(network=net_rate, rules=rule_rate, words=count, pooled_false_alarm=pooled, verdicts=verdicts),
                   hashlib.sha256("".join(h for _, h, _ in got).encode()).hexdigest())
 

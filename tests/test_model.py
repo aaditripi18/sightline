@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 import torch
 
 from experiments import docs, e1, train
@@ -39,6 +40,20 @@ def test_verdict_rules():
     assert all(e1.judge(good, rules, 0.01).values())
     assert not e1.judge({**good, "tiny": 0.949}, rules, 0.0)["H1"]
     assert not e1.judge(good, good, 0.011)["H2"] and not e1.judge(good, good, 0)["H3"]
+
+
+def test_reframe_moves_letters_but_keeps_them():
+    p = np.zeros((crops.H, crops.W), np.uint8)
+    p[8:24, 30:90] = 200
+    got = [train.reframe(p, np.random.default_rng(i)) for i in range(20)]
+    assert all(g.shape == p.shape and g.max() == 200 for g in got) and len({g.tobytes() for g in got}) == 20
+
+
+def test_broken_threshold_cannot_reach_the_test_set(monkeypatch):
+    monkeypatch.setattr(e1.net, "load", lambda: (None, 1e-14))
+    monkeypatch.setattr(e1.data, "pages", lambda *a: pytest.fail("test set was generated"))
+    with pytest.raises(SystemExit):
+        e1.main()
 
 
 def test_batch_has_both_labels():

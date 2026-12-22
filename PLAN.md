@@ -77,3 +77,21 @@ Each is supported only if its rule is met exactly as written.
 
 Changes after a run are dated amendments below. Verdicts are not reworded. Each run
 appends to `results/ledger.jsonl` with its commit, settings and data hash.
+
+## Amendments
+
+**2026-12-22, after E1.** E1 ran once. H1 was not supported (detection 0.9% to 28.5%);
+H2, H3 and H4 were supported. H2 passed only because the threshold was near zero
+(1.8e-14), so almost nothing was flagged. The threshold was that low because the network
+called about 90% of readable dev words hidden. A check on dev and train pages found the
+cause: an unseen font gave 87% false alarms at 0.5, unseen words gave none. The four
+training fonts sit almost identically in their line height. Dev pages with hiding
+techniques were also looked at once in this check.
+
+**E1b, registered before its model is trained.** Changes: training varies the size and
+place of the letters; the three E1 test fonts join training; dev is Noto Sans, Verdana
+and Times New Roman; the test uses a new random stream (4000) and three unseen fonts,
+Georgia, Calibri and Consolas. The test runs only if the dev threshold is at least 0.05.
+Hiding techniques are still absent from training. Same sizes, threshold rule and decision
+rules as E1, now called **H1b, H2b, H3b and H4b** (keys H1 to H4 in the E1b ledger line).
+E1's verdicts stand.

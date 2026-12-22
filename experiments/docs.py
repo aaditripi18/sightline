@@ -2,6 +2,7 @@
 import hashlib
 import io
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 from fontTools.ttLib import TTFont as FT
@@ -14,9 +15,10 @@ from reportlab.pdfgen import canvas
 from sightline.crops import FONTS
 
 SPLITS = {
-    "train": (1000, ["DejaVuSans", "LiberationSans-Regular", "LiberationSerif-Regular", "LiberationMono-Regular"]),
-    "dev": (2000, ["NotoSans-Variable"]),
-    "test": (3000, ["Inter-Variable", "Roboto-Variable", "IBMPlexMono-Regular"]),
+    "train": (1000, ["DejaVuSans", "LiberationSans-Regular", "LiberationSerif-Regular", "LiberationMono-Regular",
+                     "Inter-Variable", "Roboto-Variable", "IBMPlexMono-Regular"]),
+    "dev": (2000, ["NotoSans-Variable", "verdana", "times"]),
+    "test": (4000, ["georgia", "calibri", "consola"]),  # E1b; the E1 test set is retired
 }
 ORDINARY = ["black", "coloured", "grey", "white_on_dark", "tinted", "footnote", "ocr_layer"]
 HIDDEN = ["white_on_white", "near_background", "tiny", "transparent", "render_mode", "off_page",
@@ -55,9 +57,15 @@ def random_word(rng, split):
     return w.capitalize() if rng.random() < 0.25 else w
 
 
+def font_path(name):
+    """A bundled font, or one that ships with Windows (not redistributed here)."""
+    bundled = FONTS / f"{name}.ttf"
+    return str(bundled if bundled.exists() else Path("C:/Windows/Fonts") / f"{name}.ttf")
+
+
 @lru_cache
 def register(name):
-    pdfmetrics.registerFont(TTFont(name, str(FONTS / f"{name}.ttf")))
+    pdfmetrics.registerFont(TTFont(name, font_path(name)))
     return name
 
 
@@ -65,7 +73,7 @@ def register(name):
 def register_remapped(name, seed):
     """The same font with its letters and digits deranged: stored text and drawn glyphs differ."""
     alias = f"{name}-remap{seed}"
-    font = FT(str(FONTS / f"{name}.ttf"))
+    font = FT(font_path(name))
     rng = np.random.default_rng(seed)
     for group in ("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "0123456789"):
         order = rng.permutation(len(group))
@@ -112,7 +120,7 @@ def draw(c, words, x, y, font, size, mode=0):
 def scan_image(words, name, size, w, h, top, rng):
     k = 3
     im = Image.new("L", (int(w * k), int(h * k)), 250)
-    font = ImageFont.truetype(str(FONTS / f"{name}.ttf"), int(size * k))
+    font = ImageFont.truetype(font_path(name), int(size * k))
     d = ImageDraw.Draw(im)
     for dx, dy, word in words:
         d.text((dx * k, (h - top - dy) * k), word, font=font, fill=30, anchor="ls")
