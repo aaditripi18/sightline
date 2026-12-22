@@ -13,10 +13,11 @@ def lines(name):
 
 
 def test_verdicts_as_recorded():
-    (e1,), (e1b,) = lines("E1"), lines("E1b")
+    (e1,), (e1b,), (e1c,) = lines("E1"), lines("E1b"), lines("E1c")
     assert e1["results"]["verdicts"] == {"H1": False, "H2": True, "H3": True, "H4": True}
     assert e1b["results"]["verdicts"] == {"H1": True, "H2": True, "H3": True, "H4": True}
-    assert not e1["dirty"] and not e1b["dirty"]
+    assert e1c["results"]["verdicts"] == {"H1": True, "H2": True, "H3": True, "H4": True, "H5": True}
+    assert not (e1["dirty"] or e1b["dirty"] or e1c["dirty"])
 
 
 def invoice(hidden):
