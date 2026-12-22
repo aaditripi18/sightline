@@ -15,7 +15,8 @@ def block(a, b):
 class VisibilityNet(nn.Module):
     def __init__(self):
         super().__init__()
-        self.body = nn.Sequential(block(3, 24), block(24, 48), block(48, 96), block(96, 96))
+        self.body = nn.Sequential(nn.Conv2d(3, 24, 5, stride=2, padding=2, bias=False), nn.BatchNorm2d(24), nn.ReLU(),
+                                  block(24, 48), block(48, 96), block(96, 96))
         self.head = nn.Sequential(nn.Flatten(), nn.Dropout(0.2), nn.Linear(96 * 2 * 8, 64), nn.ReLU(), nn.Linear(64, 1))
 
     def forward(self, x):
