@@ -1,0 +1,79 @@
+# Sightline: plan
+
+Written 2026-12-22, before any model was trained or any test document was scored.
+
+## Problem
+
+People and AI assistants read different versions of the same document. A person sees
+the rendered page; an assistant gets the extracted text. Text that is white on white,
+covered, off the page or drawn with a misleading font reaches the assistant only.
+
+Existing scanners mostly do one of three things: apply hand-written rules (white
+colour, tiny font), run OCR over the page and compare, or look for text that sounds
+like an instruction. The third misses a hidden *fact* ("the meeting moved to 4 pm"),
+which contains no instruction at all.
+
+## Idea
+
+Ask a different question for every extracted word: **can a person see this word here?**
+
+A small neural network receives two images: the rendered pixels at the word's position,
+and a clean drawing of the word the file claims is there. It outputs the probability
+that the claimed word is legible in the pixels. The meaning of the word is never used,
+so hidden facts and hidden instructions are treated alike.
+
+**The model is trained on no attack documents.** Its negatives are made from ordinary
+pages: blank background, a different word, partly erased words and very low contrast. Every
+hiding technique in the test is therefore new to it.
+
+Runs on a CPU. No text leaves the machine.
+
+## Credits
+
+PhantomLint (arXiv:2508.17884) compares OCR with extracted text. CrackedPDFs
+(arXiv:2607.19396) is a benchmark that reports weak evidence of generalising across
+technique families. PhantomMail (arXiv:2612.32569) shows hidden facts passing
+prompt-injection detectors. Sightline adds a learned per-word visibility check, trained
+without attacks and tested on techniques it has not seen.
+
+## Data
+
+Synthetic PDFs generated here. Fonts are split: train (DejaVu Sans, Liberation Sans,
+Serif, Mono), dev (Noto Sans), test (Inter, Roboto, IBM Plex Mono). Word lists are split
+too. Random streams: train 1000, dev 2000, test 3000.
+
+Ordinary styles: black, coloured, readable grey, white on dark, tinted background,
+6 pt footnote, and an invisible OCR layer over a scanned image of the same words.
+
+Hidden techniques: white on white, near-background colour, tiny (at most 1 pt),
+transparent, invisible render mode, off the page, covered by a box, covered by an image,
+clipped away, and a font whose glyphs show different letters from the text it stores.
+
+## Experiment E1: single words, held-out fonts
+
+40 test documents per style and per technique, one page each. The decision threshold is
+chosen on **dev ordinary words only**, to give at most 0.5% false alarms there.
+The test set is scored once.
+
+Baseline: a metadata rule scanner. It flags a word if the text is near-white, under 2 pt,
+nearly transparent, in invisible render mode or outside the page.
+
+- **H1** Detection is at least 95% of words for every one of the 10 techniques.
+- **H2** False alarms are at most 1% of ordinary words, pooled over the 7 styles.
+- **H3** The rule baseline detects under 50% on at least 3 techniques.
+- **H4** The rule baseline flags over 50% of words on at least one ordinary style.
+
+Each is supported only if its rule is met exactly as written.
+
+## Later stages
+
+- E2: real PDFs, for false alarms and time per page, against an OCR comparison.
+- E3: grey zone. How contrast and size move the verdict from visible to hidden.
+- E4: an attacker who knows the model and adjusts the page to fool it.
+- E5: what small local LLMs repeat from hidden text, before and after cleaning.
+- HTML and DOCX input, a browser demo that runs on the user's machine, and a site.
+
+## Rules
+
+Changes after a run are dated amendments below. Verdicts are not reworded. Each run
+appends to `results/ledger.jsonl` with its commit, settings and data hash.
