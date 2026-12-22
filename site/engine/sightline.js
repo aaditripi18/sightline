@@ -4,7 +4,8 @@ import { PDFiumLibrary } from "./pdfium.js";
 import * as ort from "./ort.wasm.min.mjs";
 
 const H = 32, W = 128, SCALE = 2, MAX_SIDE = 4000, INK = 24 / 255, PASSAGE = 3, LETTERS = 10;
-const ASCENT = 0.95, DESCENT = 0.25, WIDER = [1.15, 1.35];
+const ASCENT = 0.95, DESCENT = 0.25, WIDER = [1.15, 1.25, 1.35], SMALLEST = 4.8;
+const LEADERS = /([._\-\u00b7\u2026])\1{3,}/g;
 const here = new URL("./", import.meta.url).href;
 let M, lib, session, threshold, covered, scratch;
 
@@ -67,6 +68,14 @@ function wordsOf(text, pageNo, map) {
   const pageTurn = degrees(Math.atan2(u[1] - o[1], u[0] - o[0])), zoom = Math.hypot(u[0] - o[0], u[1] - o[1]);
   let chars = [], joined = false;
   const flush = () => {
+    const whole = chars, cuts = new Set([0, whole.length]);
+    chars = [];
+    let at = 0;  // regular expressions count UTF-16 units, letters may take two
+    const start = whole.map(c => (at += c.ch.length) - c.ch.length);
+    for (const m of whole.map(c => c.ch).join("").matchAll(LEADERS)) { cuts.add(start.indexOf(m.index)); cuts.add(start.indexOf(m.index) + m[0].length); }
+    [...cuts].sort((a, b) => a - b).forEach((b, i, all) => { if (i) { emit(whole.slice(all[i - 1], b)); joined = true; } });
+  };
+  const emit = chars => {
     if (!chars.length) return;
     const first = chars[0], last = chars[chars.length - 1], { turn, size } = first;
     let x0 = 0, y0 = 0, x1, y1, corner;
@@ -82,7 +91,6 @@ function wordsOf(text, pageNo, map) {
     }
     out.push({ text: chars.map(c => c.ch).join(""), box: [...corner, corner[0] + (x1 - x0) * zoom, corner[1] + (y1 - y0) * zoom],
       page: pageNo, size, angle: pageTurn + turn, mode: modeOf(text, first.i), joined });
-    chars = [];
   };
   const count = M._FPDFText_CountChars(text);
   for (let i = 0; i < count; i++) {
@@ -218,7 +226,7 @@ async function look(im, words) {
     part.forEach((w, i) => {
       const { p, width } = pixels(im, w);
       for (let k = 0; k < p.length; k++) x[i * 2 * H * W + k] = p[k] / 255;
-      if (comparable(w.text)) x.set(reference(w.text, width), (i * 2 + 1) * H * W);
+      if (comparable(w.text)) { x.set(reference(w.text, width), (i * 2 + 1) * H * W); if (w.box[3] - w.box[1] < SMALLEST) symbol.set(i, 0); }
       else symbol.set(i, p.some(v => v / 255 >= INK) ? 1 : 0);
     });
     const got = (await session.run({ pairs: new ort.Tensor("float32", x, [part.length, 2, H, W]) })).visible.data;

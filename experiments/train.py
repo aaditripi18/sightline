@@ -49,7 +49,7 @@ def visible(p, width, rng):
     if rng.random() < 0.5:
         p = np.roll(p, (int(rng.integers(-2, 3)), int(rng.integers(-2, 3))), (0, 1))
     if rng.random() < 0.4:
-        p = p * max(rng.uniform(0.35, 1), min(1, 0.3 / max(p.max(), 1e-3)))
+        p = p * (np.exp(rng.uniform(np.log(0.11), 0)) / max(p.max(), 1e-3) if p.max() > 0.11 else 1)
     if rng.random() < 0.15:  # an underline, a table border or a strike-through
         p, ink = p.copy(), rng.uniform(0.2, 1)
         if rng.random() < 0.6:
@@ -63,11 +63,11 @@ def visible(p, width, rng):
     return p
 
 
-def near_miss(text, rng):
-    """Same length and kind of characters, at least half of them changed."""
+def near_miss(text, rng, least=0.5):
+    """Same length and kind of characters, at least half of them (or `least`) changed."""
     out = list(text)
     places = [i for i, c in enumerate(text) if c.isalnum()]
-    count = max(1, int(np.ceil(len(places) * rng.uniform(0.5, 1))))
+    count = max(1, int(np.ceil(len(places) * rng.uniform(least, 1))))
     for i in rng.permutation(places)[:count]:
         for kind, letters in LETTERS.items():
             if kind(out[i]):
@@ -79,7 +79,8 @@ def illegible(p, text, width, rows, rng):
     """(pixels, claimed text) that do not belong together or cannot be read."""
     k = rng.random()
     if k < 0.5:
-        other = near_miss(text, rng) if len(text) >= 4 and rng.random() < 0.5 else text
+        n = sum(c.isalnum() for c in text)  # links are squeezed and single letters are small: practise both on swapped letters
+        other = near_miss(text, rng, 1 if n < 4 else 0.5) if rng.random() < (0.35 if n < 4 else 0.9 if n > 12 else 0.5) else text
         while other.lower() == text.lower():
             other = rows[rng.integers(len(rows))].text
         return visible(p, width, rng), other
@@ -143,6 +144,7 @@ def main():
     a.add_argument("--pages", type=int, default=100)
     a.add_argument("--epochs", type=int, default=7)
     a.add_argument("--seed", type=int, default=0)
+    a.add_argument("--start", type=Path, help="continue from these weights, at a lower rate")
     a.add_argument("--out", type=Path, default=net.WEIGHTS)
     a = a.parse_args()
     t0 = time.time()
@@ -157,10 +159,10 @@ def main():
     rows += real
     print(f"{len(rows)} training words, {len(real)} of them from real files, {time.time() - t0:.0f}s", flush=True)
 
-    model = net.VisibilityNet()
+    model = net.load(a.start)[0] if a.start else net.VisibilityNet()
     steps = a.epochs * (len(rows) // 256)
     opt = torch.optim.AdamW(model.parameters(), 2e-3, weight_decay=1e-3)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, 4e-3, total_steps=steps)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, 1.5e-3 if a.start else 4e-3, total_steps=steps)
     for e in range(a.epochs):
         model.train()
         total = 0.0
@@ -170,7 +172,7 @@ def main():
             if i + 1 < len(batches):
                 ahead.append(pool.submit(make_batch, rows, batches[i + 1], np.random.default_rng([a.seed, e, i + 1])))
             x, y = (torch.from_numpy(z) for z in ahead.pop(0).result())
-            if e:  # once the network knows something, attack it
+            if e or a.start:  # once the network knows something, attack it
                 faint = torch.where(torch.rand(ADVERSARIAL) < 0.5, 0.01 + 0.04 * torch.rand(ADVERSARIAL), 0.0)
                 x = torch.cat([x, worst_case(model, x[:ADVERSARIAL, 1], faint, 3)])
                 y = torch.cat([y, torch.zeros(ADVERSARIAL)])
@@ -192,7 +194,7 @@ def main():
                   dev_false_alarm=float((p < threshold).mean()), parameters=sum(q.numel() for q in model.parameters()),
                   seconds=round(time.time() - t0), model_sha256=hashlib.sha256(a.out.read_bytes()).hexdigest())
     print(result)
-    ledger.append("train", {**vars(a), "out": a.out.name}, result, hashlib.sha256("".join([h for _, h, _ in got] + real_hashes).encode()).hexdigest())
+    ledger.append("train", {**vars(a), "out": a.out.name, "start": a.start and hashlib.sha256(a.start.read_bytes()).hexdigest()}, result, hashlib.sha256("".join([h for _, h, _ in got] + real_hashes).encode()).hexdigest())
 
 
 if __name__ == "__main__":
