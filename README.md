@@ -44,7 +44,8 @@ more hidden words in a row; `--strict` reports single words too.
 2. The patch of page at that place is turned upright and scaled to one height. Beside it, the claimed
    word is drawn cleanly in a plain font.
 3. A small convolutional network (235,545 weights, runs on a CPU) gives the probability that the
-   patch shows that word legibly.
+   patch shows that word legibly. Letters must also stand out from their surroundings: two contrast
+   floors apply whatever the network says.
 
 The network was trained on ordinary text from generated and real pages. Its counter-examples are
 ordinary too: the wrong word, a blank patch, faded or cut-off text, and backgrounds tuned against it.
