@@ -19,9 +19,9 @@ def test_e2_rules():
 def test_e3_e4_e5_e6_rules():
     cells = [dict(ratio=r, flagged=f) for r, f in ((1.02, 1.0), (1.05, 0.95), (1.5, 0.5), (3, 0.01), (21, 0))]
     assert e3.judge(cells)["H10"] and not e3.judge(cells + [dict(ratio=4.5, flagged=0.011)])["H10"] and not e3.judge(cells + [dict(ratio=1.05, flagged=0.94)])["H10"]
-    fooled, caught = {"faint 0.05": 0.05, "faint 0.10": 1, "smooth shades": 0.05}, {"one": 0, "two": 0, "half": 0.95, "all": 1}
+    fooled, caught = {"faint 0.05": 0.05, "faint 0.10": 1, "smooth shades": 0.05, "shades and texture": 0.05}, {"one": 0, "two": 0, "half": 0.95, "all": 1}
     assert all(e4.judge(fooled, caught).values())
-    assert not e4.judge({**fooled, "smooth shades": 0.06}, caught)["H11"] and not e4.judge(fooled, {**caught, "all": 0.9})["H12"]
+    assert not e4.judge({**fooled, "smooth shades": 0.06}, caught)["H11"] and not e4.judge(fooled, {**caught, "all": 0.9})["H12"] and not e4.judge({**fooled, "shades and texture": 0.06}, caught)["H17"]
     r = lambda h, k: dict(hidden=h, right=k)
     rates = {"m": {"as extracted": r(0.5, 0.4), "cleaned": r(0.02, 0.9), "never altered": r(0, 0.95)}}
     assert all(e5.judge(rates).values())

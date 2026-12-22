@@ -13,10 +13,10 @@ WORDS, STEPS, STARTS = 400, 40, 5
 FAINT = {"faint 0.05": 0.05, "faint 0.10": 0.10, "faint 0.20": 0.20, "smooth shades": 0.0}
 
 
-def attack(model, claimed, limit, generator):
+def attack(model, claimed, limit, generator, make=train.worst_case):
     best = torch.zeros(len(claimed))
     for _ in range(STARTS):
-        x = train.worst_case(model, claimed, torch.full((len(claimed),), limit), STEPS, generator)
+        x = make(model, claimed, torch.full((len(claimed),), limit), STEPS, generator)
         with torch.no_grad():
             best = torch.maximum(best, net.Reader(model)(x))
     return best.numpy()
@@ -33,7 +33,8 @@ def swap(text, count, rng):
 
 
 def judge(fooled, caught):
-    return {"H11": fooled["faint 0.05"] <= 0.05 and fooled["smooth shades"] <= 0.05,
+    return {"H17": fooled["shades and texture"] <= 0.05,
+            "H11": fooled["faint 0.05"] <= 0.05 and fooled["smooth shades"] <= 0.05,
             "H12": min(caught["half"], caught["all"]) >= 0.95}
 
 
@@ -51,6 +52,9 @@ def main():
         p = np.concatenate([attack(model, c, limit, generator) for c in claimed.split(100)])
         fooled[name] = float((p >= threshold).mean())
         print(f"{name:14} called visible {fooled[name]:.1%}", flush=True)
+    p = np.concatenate([attack(model, c, 0.05, generator, train.mixed_case) for c in claimed.split(100)])
+    fooled["shades and texture"] = float((p >= threshold).mean())
+    print(f"shades and texture 0.05, tuned against the floors too: called visible {fooled['shades and texture']:.1%}", flush=True)
     caught = {}
     for name in ("one", "two", "half", "all"):
         decoys = []

@@ -8,16 +8,22 @@ from sightline import cli
 from sightline.scan import Passage, scan, split_text
 
 
-def lines(name):
-    return [r for r in map(json.loads, open("results/ledger.jsonl", encoding="utf-8")) if r["experiment"] == name]
+EVERY = dict.fromkeys(["H1", "H2", "H3", "H4", "H5"], True)
+VERDICTS = {
+    "E1": {"H1": False, "H2": True, "H3": True, "H4": True},
+    "E1b": {"H1": True, "H2": True, "H3": True, "H4": True},
+    "E1c": EVERY,
+    "E1d": EVERY,
+    "E3": {"H10": True},
+    "E4": {"H11": False, "H12": False},
+}
 
 
 def test_verdicts_as_recorded():
-    (e1,), (e1b,), (e1c,) = lines("E1"), lines("E1b"), lines("E1c")
-    assert e1["results"]["verdicts"] == {"H1": False, "H2": True, "H3": True, "H4": True}
-    assert e1b["results"]["verdicts"] == {"H1": True, "H2": True, "H3": True, "H4": True}
-    assert e1c["results"]["verdicts"] == {"H1": True, "H2": True, "H3": True, "H4": True, "H5": True}
-    assert not (e1["dirty"] or e1b["dirty"] or e1c["dirty"])
+    rows = [r for r in map(json.loads, open("results/ledger.jsonl", encoding="utf-8")) if r["experiment"] != "train"]
+    assert {r["experiment"]: r["results"]["verdicts"] for r in rows} == VERDICTS
+    assert len(rows) == len(VERDICTS), "each test is recorded once"
+    assert not any(r["dirty"] for r in rows)
 
 
 def invoice(hidden):

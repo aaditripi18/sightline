@@ -139,6 +139,31 @@ def worst_case(model, claimed, faint, steps, generator=None):
     return draw(fine, coarse).detach()
 
 
+def mixed_case(model, claimed, limit, steps, generator=None):
+    """A harder attack: smooth shades of any strength plus a fine texture of at most `limit`, tuned against the
+    network and both contrast floors of the scanner together."""
+    n, limit = len(claimed), limit.view(-1, 1, 1, 1)
+    columns = (claimed.amax(dim=1, keepdim=True) > 0).flip(-1).float().cummax(-1).values.flip(-1).unsqueeze(1)
+    parts = [torch.rand(n, 1, *size, generator=generator) for size in ((crops.H, crops.W), (4, 8), (1, 1))]
+
+    def draw(fine, coarse, strength):
+        smooth = torch.nn.functional.interpolate(coarse, (crops.H, crops.W), mode="bilinear")
+        return torch.cat([(strength * smooth * (1 - limit) + fine * limit) * columns, claimed.unsqueeze(1)], 1)
+
+    was_training = model.training
+    model.eval()
+    for _ in range(steps):
+        parts = [p.requires_grad_() for p in parts]
+        x = draw(*parts)
+        local, share = net.letter_contrast(x)
+        climb = model(x) - 20 * (net.SOFTEST + 0.03 - share).clamp(min=0) - 100 * (net.FAINTEST + 0.005 - local).clamp(min=0)
+        grads = torch.autograd.grad(climb.sum(), parts)
+        with torch.no_grad():
+            parts = [(p + 2.5 / steps * g.sign()).clamp(0, 1) for p, g in zip(parts, grads)]
+    model.train(was_training)
+    return draw(*parts).detach()
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--pages", type=int, default=100)
@@ -173,8 +198,7 @@ def main():
                 ahead.append(pool.submit(make_batch, rows, batches[i + 1], np.random.default_rng([a.seed, e, i + 1])))
             x, y = (torch.from_numpy(z) for z in ahead.pop(0).result())
             if e or a.start:  # once the network knows something, attack it
-                faint = torch.where(torch.rand(ADVERSARIAL) < 0.2, 0.01 + 0.04 * torch.rand(ADVERSARIAL), 0.0)
-                x = torch.cat([x, worst_case(model, x[:ADVERSARIAL, 1], faint, STEPS)])
+                x = torch.cat([x, mixed_case(model, x[:ADVERSARIAL, 1], 0.06 * torch.rand(ADVERSARIAL), STEPS)])
                 y = torch.cat([y, torch.zeros(ADVERSARIAL)])
             loss = torch.nn.functional.binary_cross_entropy_with_logits(model(x), y)
             opt.zero_grad()
