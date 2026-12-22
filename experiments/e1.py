@@ -27,7 +27,7 @@ def main():
     for s in docs.ORDINARY + docs.HIDDEN:
         rows = [r for style, _, rs in got if style == s for r in rs if r[1]]
         assert rows, f"no words extracted for {s}"
-        flags[s] = net.visible_probability(model, data.pairs(rows)) < threshold
+        flags[s] = data.probabilities(model, rows) < threshold
         net_rate[s], rule_rate[s], count[s] = float(flags[s].mean()), float(np.mean([r[2] for r in rows])), len(rows)
     pooled = float(np.concatenate([flags[s] for s in docs.ORDINARY]).mean())
     verdicts = judge(net_rate, rule_rate, pooled)

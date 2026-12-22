@@ -41,7 +41,7 @@ def test_verdict_rules():
     assert not e1.judge(good, good, 0.011)["H2"] and not e1.judge(good, good, 0)["H3"]
 
 
-def test_epoch_has_both_labels():
-    rows = [(t, True, False, np.random.rand(crops.H, crops.W).astype(np.float32)) for t in ["alpha", "beta", "gamma"] * 20]
-    x, y = train.epoch_arrays(rows, np.random.default_rng(0))
+def test_batch_has_both_labels():
+    rows = [(t, True, False, np.random.randint(0, 255, (crops.H, crops.W), np.uint8)) for t in ["alpha", "beta", "gamma"] * 20]
+    x, y = train.make_batch(rows, range(60), np.random.default_rng(0))
     assert 0.2 < y.mean() < 0.8 and np.isfinite(x).all() and torch.from_numpy(x).dtype == torch.float32
