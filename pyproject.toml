@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=84.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sightline"
+dynamic = ["version"]
+description = "Find document text that an AI reads but a person cannot see."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Aaditya Tripathi" }]
+dependencies = ["numpy", "pillow>=13.0", "pypdfium2", "torch"]
+
+[project.optional-dependencies]
+dev = ["pytest", "reportlab", "fonttools"]
+
+[project.scripts]
+sightline = "sightline.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "sightline.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["sightline*"]
+
+[tool.setuptools.package-data]
+sightline = ["fonts/*.ttf", "fonts/licences/*", "model.pt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

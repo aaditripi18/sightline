@@ -1,0 +1,43 @@
+"""E1: score the held-out test documents once and judge H1-H4 as written in PLAN.md."""
+import hashlib
+import json
+
+import numpy as np
+
+from sightline import model as net
+
+from . import data, docs, ledger
+
+PER_STYLE = 40
+
+
+def judge(net_rate, rule_rate, pooled):
+    return {
+        "H1": all(net_rate[s] >= 0.95 for s in docs.HIDDEN),
+        "H2": pooled <= 0.01,
+        "H3": sum(rule_rate[s] < 0.5 for s in docs.HIDDEN) >= 3,
+        "H4": any(rule_rate[s] > 0.5 for s in docs.ORDINARY),
+    }
+
+
+def main():
+    model, threshold = net.load()
+    got = data.pages(docs.ORDINARY + docs.HIDDEN, "test", PER_STYLE)
+    net_rate, rule_rate, count, flags = {}, {}, {}, {}
+    for s in docs.ORDINARY + docs.HIDDEN:
+        rows = [r for style, _, rs in got if style == s for r in rs if r[1]]
+        assert rows, f"no words extracted for {s}"
+        flags[s] = net.visible_probability(model, data.pairs(rows)) < threshold
+        net_rate[s], rule_rate[s], count[s] = float(flags[s].mean()), float(np.mean([r[2] for r in rows])), len(rows)
+    pooled = float(np.concatenate([flags[s] for s in docs.ORDINARY]).mean())
+    verdicts = judge(net_rate, rule_rate, pooled)
+    for s in net_rate:
+        print(f"{'hidden  ' if s in docs.HIDDEN else 'ordinary'} {s:16} n={count[s]:5} flagged: network {net_rate[s]:7.2%}  rules {rule_rate[s]:7.2%}")
+    print(f"pooled false alarms {pooled:.3%}\n{json.dumps(verdicts)}")
+    ledger.append("E1", dict(per_style=PER_STYLE, threshold=threshold, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
+                  dict(network=net_rate, rules=rule_rate, words=count, pooled_false_alarm=pooled, verdicts=verdicts),
+                  hashlib.sha256("".join(h for _, h, _ in got).encode()).hexdigest())
+
+
+if __name__ == "__main__":
+    main()
