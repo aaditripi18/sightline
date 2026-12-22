@@ -1,7 +1,9 @@
 """Read words, their positions and the rendered page from a PDF (via PDFium)."""
 import ctypes
+import itertools
 import logging
 import math
+import re
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -9,6 +11,7 @@ import numpy as np
 import pypdfium2 as pdfium
 import pypdfium2.raw as raw
 
+LEADERS = re.compile(r"([._\-\u00b7\u2026])\1{3,}")  # rows of dots, as in a table of contents
 SCALE = 2.0  # 144 dpi: a page viewed at 200%
 ASCENT, DESCENT = 0.95, 0.25  # the frame of a word, in font sizes above and below the baseline (as in crops.reference)
 MAX_SIDE = 4000  # pixels; larger pages (posters, plans) are rendered at a lower scale
@@ -92,6 +95,15 @@ def words_of(textpage, page_no, to_pixels):
     joined = False
 
     def flush():
+        nonlocal joined
+        whole = list(chars)
+        chars.clear()
+        cuts = {0, len(whole)}.union(*(m.span() for m in LEADERS.finditer("".join(c.ch for c in whole))))
+        for a, b in itertools.pairwise(sorted(cuts)):
+            emit(whole[a:b])
+            joined = True
+
+    def emit(chars):
         if not chars:
             return
         first, last = chars[0], chars[-1]
@@ -110,7 +122,6 @@ def words_of(textpage, page_no, to_pixels):
             corner = to_pixels(*(a + up * ASCENT * size))
         box = (*corner, corner[0] + (x1 - x0) * zoom, corner[1] + (y1 - y0) * zoom)
         out.append(Word(text, box, page_no, size, color, mode, page_turn + turn, joined=joined))
-        chars.clear()
 
     for i in range(textpage.count_chars()):
         code = raw.FPDFText_GetUnicode(textpage.raw, i)

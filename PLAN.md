@@ -167,6 +167,18 @@ digit 3; the E2 test files (4 to f) are the same and still unread. An alarm now 
 least 10 letters or digits in the passage, so a run of formula symbols is not one. E1d, E2 and
 their rules are otherwise unchanged. The first network's line stays in the ledger.
 
+**2026-12-23, third change before E1d and E2, both still not run.** On learn and dev files most
+flags left are in passages that cannot be seen on the page (IRS and Federal Register production
+codes). Wrong flags left: very pale but readable margin text, dot leaders glued to words, some
+words of an old scan. Misses: type under 2 pt in some files, swapped letters in links and single
+letters. Changes: training goes on from the last network for 4 epochs at a lower rate, with
+readable text down to 11% contrast and more swapped letters in links and short words; dot
+leaders are cut off as a part of their own; a frame under 4.8 pixels high (type under 2 pt at
+200% zoom) counts as unreadable; a third wider frame (25%) for invisible layers. H6 and H9 as
+first written would count words that truly cannot be seen as errors, so for both, words of
+alarms that the check by eye finds unreadable are left out of the flagged counts of Sightline
+and OCR alike. Raw counts are reported too. The E1d and E2 rules are otherwise unchanged.
+
 **E3 to E6, registered before any of them is run.** All use the network frozen for E1d.
 
 **E3, grey zone.** Dev words in the nine dev fonts, grey on white and light on dark, at 6, 8, 10,

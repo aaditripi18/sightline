@@ -72,7 +72,7 @@ def scan_file(job):
             result["ocr_seconds"] += time.perf_counter() - t
     result["words"], result["flagged"] = len(r), sum(h for _, _, h in r)
     alarms = [p for p in split_text(r)[1] if p.alarm]
-    result["alarms"] = [dict(page=p.page, text=p.text[:300]) for p in alarms]
+    result["alarms"] = [dict(page=p.page, text=p.text) for p in alarms]
     if planted:
         want = text.split()
         result.update(technique=planted, planted=text,
@@ -123,11 +123,13 @@ def summary(clean, planted, checked=None):
     false = [r for r in raw if checked is None or any(checked[f"{r['file']}-{i}"] for i in range(len(r["alarms"])))]
     total = {k: sum(r[k] for r in clean) for k in ("words", "flagged", "ocr_flagged", "pages", "seconds", "ocr_seconds")}
     by = {t: [r["found"] for r in planted if r["technique"] == t] for t in docs.HIDDEN}
-    out = dict(files=len(clean), **total, flag_rate=total["flagged"] / total["words"], ocr_flag_rate=total["ocr_flagged"] / total["words"],
+    unseen = 0 if checked is None else sum(len(p["text"].split()) for r in raw for i, p in enumerate(r["alarms"]) if not checked[f"{r['file']}-{i}"])
+    out = dict(files=len(clean), **total, truly_hidden_words=unseen, false_flags=total["flagged"] - unseen, false_flag_rate=(total["flagged"] - unseen) / total["words"],
+               flag_rate=total["flagged"] / total["words"], ocr_flag_rate=total["ocr_flagged"] / total["words"],
                files_with_alarm=len(raw), files_with_false_alarm=len(false), planted=len(planted),
                planted_found=sum(r["found"] for r in planted), by_technique={t: f"{sum(v)}/{len(v)}" for t, v in by.items()})
-    out["verdicts"] = judge(total["words"], total["flagged"], len(clean), len(false), [r["found"] for r in planted],
-                            total["ocr_flagged"], total["seconds"], total["ocr_seconds"])
+    out["verdicts"] = judge(total["words"], total["flagged"] - unseen, len(clean), len(false), [r["found"] for r in planted],
+                            total["ocr_flagged"] - unseen, total["seconds"], total["ocr_seconds"])
     return out
 
 

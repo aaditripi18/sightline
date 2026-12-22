@@ -7,7 +7,8 @@ import numpy as np
 from . import crops, docx, model as net, pdf, web
 
 PASSAGE, LETTERS = 3, 10  # hidden words in a row, and letters or digits in them, that make a passage worth an alarm
-WIDER = (1.15, 1.35)
+WIDER = (1.15, 1.25, 1.35)
+SMALLEST = 4.8  # pixels: a frame this low (type under 2 points at 144 dpi) has no legible letters
 
 
 def rule_flags(word, image):
@@ -41,6 +42,8 @@ def _visibility(model, image, words):
     for i, w in enumerate(words):
         if not crops.comparable(w.text):  # a symbol or another script: is anything drawn there at all?
             out[i] = float(pairs[i, 0].max() >= crops.INK)
+        elif w.box[3] - w.box[1] < SMALLEST:
+            out[i] = 0
     return out
 
 
