@@ -216,10 +216,14 @@ Cause: training attacked the network with 3 steps from one start, E4 uses 40 ste
 first start of E4 was stopped by a time limit after two of its patterns; the same seeds were then
 run to the end and recorded.
 
+Run to the end, strong smooth shades got past it 84% of the time, and H12 failed as well: 94.5% of words
+with half their characters changed were flagged, against 95%.
+
 Two defences, chosen on learn and dev words. (1) A contrast floor: a patch whose strongest contrast
 is under 0.06 of full scale counts as unreadable, whatever the network says. Of 4,000 words of real
-learn files none that is visible falls under it. (2) Training goes on for 3 epochs with 96 instead
-of 64 attacked words per batch and 10 steps instead of 3, most of them strong smooth shades.
+learn files none that is visible falls under it. (2) Training goes on for 4 epochs with 96 instead
+of 64 attacked words per batch and 8 steps instead of 3, most of them strong smooth shades, and with
+more wrong words that share letters with the right one (70% instead of 50%, from 40% of letters changed).
 
 The scanner changes, so its tests are run again, once each, on the final network:
 - **E1e** (H1e to H5e): the rules of E1c, in three families not used before (Century Gothic, Gill
