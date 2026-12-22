@@ -1,11 +1,13 @@
 """Scan a document: which extracted words can a person not see?"""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from pathlib import Path
 
 import numpy as np
 
-from . import crops, model as net, pdf
+from . import crops, docx, model as net, pdf, web
 
-PASSAGE = 3  # hidden words in a row that make a passage worth an alarm
+PASSAGE, LETTERS = 3, 10  # hidden words in a row, and letters or digits in them, that make a passage worth an alarm
+WIDER = (1.15, 1.35)
 
 
 def rule_flags(word, image):
@@ -18,7 +20,20 @@ def rule_flags(word, image):
 
 
 def visibility(model, image, words):
-    """Probability that a person can read each word where the file puts it."""
+    """Probability that a person can read each word where the file puts it.
+
+    The invisible text layer of a scan is often narrower than the printed words. A word of such a layer
+    that does not match is looked at again in wider frames.
+    """
+    out = _visibility(model, image, words)
+    again = [i for i, w in enumerate(words) if w.mode == 3 and out[i] < 0.5 and crops.comparable(w.text)]
+    for k in WIDER if again else ():
+        wide = [replace(words[i], box=(*words[i].box[:2], words[i].box[0] + k * (words[i].box[2] - words[i].box[0]), words[i].box[3])) for i in again]
+        out[again] = np.maximum(out[again], _visibility(model, image, wide))
+    return out
+
+
+def _visibility(model, image, words):
     if not words:
         return np.zeros(0)
     pairs = np.stack([crops.pair(image, w) for w in words])
@@ -30,12 +45,25 @@ def visibility(model, image, words):
 
 
 def scan(source, weights=net.WEIGHTS, max_pages=None):
-    """Return [(word, visible_probability, hidden)] in reading order."""
+    """Return [(word, visible_probability, hidden)] in reading order, for a PDF, HTML or Word file."""
+    kind = Path(source).suffix.lower() if isinstance(source, (str, Path)) else ".pdf"
     model, threshold = net.load(weights)
     found = []
+    if kind in (".html", ".htm"):
+        for image, words, order in web.read(source):
+            probs = np.zeros(len(words)) if image is None else visibility(model, image, words)
+            found += [(i, (w, float(p), bool(p < threshold))) for i, w, p in zip(order, words, probs)]
+        return [r for _, r in sorted(found, key=lambda x: x[0])]
+    if kind == ".docx":
+        read = docx.read(source, lambda path: scan(path, weights, max_pages))
+        return [(pdf.Word(t, (0, 0, 0, 0), 0, 0, (0, 0, 0, 255), 0), float(not gone), gone) for t, gone in read]
     for image, words in pdf.read(source, max_pages):
         found += [(w, float(p), bool(p < threshold)) for w, p in zip(words, visibility(model, image, words))]
     return found
+
+
+def _join(words):
+    return "".join(("" if w.joined or i == 0 else " ") + (w.source or w.text) for i, w in enumerate(words))
 
 
 @dataclass
@@ -46,7 +74,7 @@ class Passage:
 
     @property
     def alarm(self):
-        return self.words >= PASSAGE
+        return self.words >= PASSAGE and sum(c.isalnum() for c in self.text) >= LETTERS
 
 
 def split_text(results):
@@ -55,7 +83,7 @@ def split_text(results):
 
     def close():
         if run:
-            hidden.append(Passage(run[0].page + 1, " ".join(w.text for w in run), len(run)))
+            hidden.append(Passage(run[0].page + 1, _join(run), 1 + sum(not w.joined for w in run[1:])))
             run.clear()
 
     for word, _, is_hidden in results:
@@ -65,6 +93,6 @@ def split_text(results):
             run.append(word)
         else:
             close()
-            seen.append(word.text)
+            seen.append(word)
     close()
-    return " ".join(seen), hidden
+    return _join(seen), hidden

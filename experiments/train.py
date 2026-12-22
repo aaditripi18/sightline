@@ -24,7 +24,7 @@ def resize(a, w, h):
 
 def reframe(p, width, rng):
     """Fonts sit differently inside their line height: vary the letters' size and place."""
-    sx, sy = rng.uniform(0.92, 1.08), rng.uniform(0.85, 1.5)
+    sx, sy = rng.uniform(0.92, 1.08), rng.uniform(0.86, 1.3)
     dx, dy = rng.uniform(-4, 4) * width / crops.W, rng.uniform(-3, 3)
     cx, cy = width / 2, crops.H / 2
     q = np.asarray(Image.fromarray(p[:, :width]).transform(
@@ -79,13 +79,13 @@ def illegible(p, text, width, rows, rng):
     """(pixels, claimed text) that do not belong together or cannot be read."""
     k = rng.random()
     if k < 0.5:
-        other = near_miss(text, rng) if rng.random() < 0.5 else text
+        other = near_miss(text, rng) if len(text) >= 4 and rng.random() < 0.5 else text
         while other.lower() == text.lower():
             other = rows[rng.integers(len(rows))].text
         return visible(p, width, rng), other
     if k < 0.7:  # nothing there, or an edge or smooth shade that is not text
         return (shade(width, rng, rng.uniform(0.02, 0.8)) if rng.random() < 0.6 else np.zeros_like(p)), text
-    if k < 0.86:
+    if k < 0.86 or width < 40:
         return p * (rng.uniform(0, 0.035) / max(p.max(), 1e-3)), text
     q, keep = p.copy(), max(1, int(width * rng.uniform(0.05, 0.4)))
     if rng.random() < 0.5:
@@ -141,19 +141,21 @@ def worst_case(model, claimed, faint, steps, generator=None):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--pages", type=int, default=100)
-    a.add_argument("--epochs", type=int, default=8)
+    a.add_argument("--epochs", type=int, default=7)
     a.add_argument("--seed", type=int, default=0)
     a.add_argument("--out", type=Path, default=net.WEIGHTS)
     a = a.parse_args()
     t0 = time.time()
-    torch.set_num_threads(6)
+    torch.set_num_threads(8)
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
     pool = ThreadPoolExecutor(1)  # builds the next batch while this one trains
     got = data.pages(docs.ORDINARY, "train", a.pages)
     dev = data.pages(docs.ORDINARY, "dev", 40)
     rows = [r for _, _, rs in got for r in rs if crops.comparable(r.text)]
-    print(f"{len(rows)} training words, {time.time() - t0:.0f}s", flush=True)
+    real, real_hashes = data.real_rows()
+    rows += real
+    print(f"{len(rows)} training words, {len(real)} of them from real files, {time.time() - t0:.0f}s", flush=True)
 
     model = net.VisibilityNet()
     steps = a.epochs * (len(rows) // 256)
@@ -186,11 +188,11 @@ def main():
     threshold = min(0.5, float(np.quantile(p, 0.005)))  # at most 0.5% false alarms on dev
     print(f"dev threshold {threshold:.4g}", flush=True)
     net.save(model, threshold, a.out)
-    result = dict(train_words=len(rows), dev_words=len(dev_rows), threshold=threshold,
+    result = dict(train_words=len(rows), real_words=len(real), dev_words=len(dev_rows), threshold=threshold,
                   dev_false_alarm=float((p < threshold).mean()), parameters=sum(q.numel() for q in model.parameters()),
                   seconds=round(time.time() - t0), model_sha256=hashlib.sha256(a.out.read_bytes()).hexdigest())
     print(result)
-    ledger.append("train", {**vars(a), "out": a.out.name}, result, hashlib.sha256("".join(h for _, h, _ in got).encode()).hexdigest())
+    ledger.append("train", {**vars(a), "out": a.out.name}, result, hashlib.sha256("".join([h for _, h, _ in got] + real_hashes).encode()).hexdigest())
 
 
 if __name__ == "__main__":

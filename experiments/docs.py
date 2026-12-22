@@ -22,7 +22,9 @@ SPLITS = {
                      "georgia", "georgiab", "georgiai", "georgiaz", "calibri", "calibrib", "calibrii", "calibriz",
                      "consola", "consolab", "consolai", "consolaz",
                      "trebuc", "trebucbd", "trebucit", "trebucbi", "pala", "palab", "palai", "palabi",
-                     "constan", "constanb", "constani", "constanz", "corbel", "corbelb", "corbeli", "corbelz"]),
+                     "constan", "constanb", "constani", "constanz", "corbel", "corbelb", "corbeli", "corbelz",
+                     "cmr10", "cmb10", "cmti10", "cmmi10", "cmss10", "cmtt10",
+                     "STIXGeneral", "STIXGeneralBol", "STIXGeneralItalic", "STIXGeneralBolIta"]),
     "dev": (2000, ["NotoSans-Variable", "verdana", "verdanab", "verdanai", "verdanaz",
                    "times", "timesbd", "timesi", "timesbi"]),
     # E1d; the test sets of E1 (3000), E1b (4000) and E1c (5000) are retired
@@ -56,9 +58,9 @@ def words_for(split):
 
 def random_word(rng, split):
     k = rng.random()
-    if k < 0.12:  # short words, dates and initials
+    if k < 0.2:  # short words, dates and initials
         w = "".join(rng.choice(list("abcdefghijklmnopqrstuvwxyz")) for _ in range(rng.integers(1, 4)))
-    elif k < 0.15:  # links
+    elif k < 0.23:  # links
         w = "www." + "".join(rng.choice(SYL) for _ in range(rng.integers(2, 5))) + ".org/" + "-".join(
             "".join(rng.choice(SYL) for _ in range(rng.integers(1, 4))) for _ in range(rng.integers(1, 4)))
     elif k < 0.5:
@@ -76,9 +78,13 @@ def random_word(rng, split):
 
 
 def font_path(name):
-    """A bundled font, or one that ships with Windows (not redistributed here)."""
-    bundled = FONTS / f"{name}.ttf"
-    return str(bundled if bundled.exists() else Path("C:/Windows/Fonts") / f"{name}.ttf")
+    """A bundled font, or one that ships with Matplotlib or Windows (not redistributed here)."""
+    if (FONTS / f"{name}.ttf").exists():
+        return str(FONTS / f"{name}.ttf")
+    if name.startswith(("cm", "STIX")):
+        import matplotlib
+        return str(Path(matplotlib.get_data_path()) / "fonts/ttf" / f"{name}.ttf")
+    return str(Path("C:/Windows/Fonts") / f"{name}.ttf")
 
 
 @lru_cache

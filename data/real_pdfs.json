@@ -1,0 +1,891 @@
+[
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+  "file": "irs-60084aa5127e.pdf",
+  "sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+  "bytes": 140815
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+  "file": "irs-b5ca8fd6879d.pdf",
+  "sha256": "46313fcddfb5c3f0d842c79f9a511e1aa61f5c561f02f7f29ed8e55aa43c269f",
+  "bytes": 230832
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+  "file": "irs-190ebc21d986.pdf",
+  "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef",
+  "bytes": 279773
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf",
+  "file": "irs-bf41f3e79dad.pdf",
+  "sha256": "396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54",
+  "bytes": 331490
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f941.pdf",
+  "file": "irs-8e055a087ee5.pdf",
+  "sha256": "38a3d8cf7a455101d52543c8c48e66202bc25c189ead878627e35c797c88e2ad",
+  "bytes": 841648
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1065.pdf",
+  "file": "irs-e94a4f4814f9.pdf",
+  "sha256": "8cdecda303779fcb1fba87596b8d91bef3d875661f114e8d3ce41babecac59e6",
+  "bytes": 326402
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1120.pdf",
+  "file": "irs-abf1b192fd4a.pdf",
+  "sha256": "016c7fb4042a565c23a98014b17019af7ddc89e3260dd3f926b84d6688b7be6e",
+  "bytes": 340034
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f2848.pdf",
+  "file": "irs-14047607ea15.pdf",
+  "sha256": "14377021f95856c453d903aae6a178d8371b3a96e65c28418862394d9f8c2d8e",
+  "bytes": 142587
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f4506t.pdf",
+  "file": "irs-4a62615ff1af.pdf",
+  "sha256": "4de7303eee766f31deb9afbb66aa538e8e04909d31307c494b328e69fbbe634e",
+  "bytes": 680124
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8822.pdf",
+  "file": "irs-1e1e4b800d85.pdf",
+  "sha256": "200ec0db82a1f8ea0c37f5ffdad562926dfe26c1d537ff701755989ce4197be6",
+  "bytes": 80702
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8962.pdf",
+  "file": "irs-ab35e301ea85.pdf",
+  "sha256": "19388aeb13202fbffcc118935845fdf8d5499d17e832a4476997e65a3a8cca53",
+  "bytes": 115929
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/fw7.pdf",
+  "file": "irs-fcce069afa2c.pdf",
+  "sha256": "0917902b7fd3caaf63a4562fea3d23765fdfd4715f3b2470adb56a930556a943",
+  "bytes": 97654
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/fss4.pdf",
+  "file": "irs-a16f4e84fdef.pdf",
+  "sha256": "99ab6c63f717b1b99fa12e40f83b3658516526f2dfaf260304be0484afc4da84",
+  "bytes": 120222
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1098t.pdf",
+  "file": "irs-b88076b96d07.pdf",
+  "sha256": "f461d17ce14de4efb4d95936c8639434861dbf174da250ac777f50cd1883c692",
+  "bytes": 511215
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/f1099msc.pdf",
+  "file": "irs-4f19ccf49825.pdf",
+  "sha256": "38051fe1cdce8fac5183a7e7b182b1a0de590dcfec3e4f66a156eba3f98943fa",
+  "bytes": 561788
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/iw9.pdf",
+  "file": "irs-bf42354b6a5e.pdf",
+  "sha256": "ec609a8bf9fac7da593355a57e49e0aa4d569eaceca3a7a84255104d864b1c34",
+  "bytes": 189808
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/i1040gi.pdf",
+  "file": "irs-a235ac9afe5f.pdf",
+  "sha256": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+  "bytes": 4434643
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf",
+  "file": "irs-015b7c4cc3bc.pdf",
+  "sha256": "e7c28836faf33d732b88f5467ac689d9a3dbf0a14f75c7470c6d96902e7c6ff8",
+  "bytes": 1897299
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/p17.pdf",
+  "file": "irs-1898225ee4ca.pdf",
+  "sha256": "2d2381d62c7c77ed4b64b83ac23c28ed85b7c8304eb580c09bd9fd660be0840b",
+  "bytes": 3088632
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/p463.pdf",
+  "file": "irs-c2ab194ac5ab.pdf",
+  "sha256": "ddc3bb15e437bd65c37da2036debdae78c1a0bf5a080b19d5301c81f5ec5ae5d",
+  "bytes": 1851538
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/p501.pdf",
+  "file": "irs-904afafe695e.pdf",
+  "sha256": "288b62a4917f3bc3df0bade7a22c23a8ae648ba9eb5086df5b8b50e881148ff6",
+  "bytes": 1553735
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/p502.pdf",
+  "file": "irs-18dcd4b33e54.pdf",
+  "sha256": "11801353ab959ee04dcadc1f799b6c0b87e1879680fe6f8511af3fa113690d25",
+  "bytes": 1401964
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/p505.pdf",
+  "file": "irs-2e6cc1bd7482.pdf",
+  "sha256": "c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621",
+  "bytes": 1776844
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/p590a.pdf",
+  "file": "irs-0064b34069ca.pdf",
+  "sha256": "ca0e42873cfd66d2d9bfd082125d381f8a0c2f3b0a441d7d65ab5ccc06a0e1c7",
+  "bytes": 1817459
+ },
+ {
+  "source": "irs",
+  "url": "https://www.irs.gov/pub/irs-pdf/p970.pdf",
+  "file": "irs-9d71451d6414.pdf",
+  "sha256": "167f3d6df0d9370a3980b25b7a2e7b479ab7f336cce763d1f0c1c4962b18285e",
+  "bytes": 1935425
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-3.pdf",
+  "file": "nist-676629c0e837.pdf",
+  "sha256": "915bb812cb705918461e642e84141c6ca2adc2ca0106e1d88f3884c61f07110a",
+  "bytes": 1599268
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+  "file": "nist-59354d63223c.pdf",
+  "sha256": "fc63bcd61715d0181dd8e85998b1e6201ae3515fc6626102101cab1841e11ec6",
+  "bytes": 6073678
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r2.pdf",
+  "file": "nist-ad20e1469670.pdf",
+  "sha256": "298bdbfcf6a4890a564b225c893230a0b32b2e69e3b98dd898aaeb1d544c5e12",
+  "bytes": 1539170
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf",
+  "file": "nist-9022f844329c.pdf",
+  "sha256": "0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d",
+  "bytes": 966908
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+  "file": "nist-a6cb7ee70ffd.pdf",
+  "sha256": "617746e553a9e2da49bfbd4eef0dfc3094758a39b869314e4173ac36605cde22",
+  "bytes": 739891
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf",
+  "file": "nist-d8d2e5d45ffd.pdf",
+  "sha256": "b1c5ead0632dcfb979c59d8c462b094ad2465ddaf62d5c246289d6d9b4419df1",
+  "bytes": 1744473
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf",
+  "file": "nist-5d68eaf35182.pdf",
+  "sha256": "4f75e1136bb905a654f1bcd9eefefb4108f47597276ee5eec0688f6d96f6a01d",
+  "bytes": 2270327
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r1.pdf",
+  "file": "nist-8ec12190dec6.pdf",
+  "sha256": "acd2315cb1823d51db93b180d898fabfdf5e964e3fcb41cf44d14b4c3ec8c5c4",
+  "bytes": 714563
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf",
+  "file": "nist-f53b49c673c0.pdf",
+  "sha256": "eced250e47e542698ddfd5e72bd7feae14268e72a1e9ea49af9984c0e01ff7b8",
+  "bytes": 8181396
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-35.pdf",
+  "file": "nist-0e95fe066e61.pdf",
+  "sha256": "dee704226479b08975a6fce63dc11241104ee6a45cab18fd844f40b747eb4a93",
+  "bytes": 1556173
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+  "file": "nist-a562dd579be4.pdf",
+  "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+  "bytes": 1946127
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+  "file": "nist-b8df5c37607d.pdf",
+  "sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+  "bytes": 1174643
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+  "file": "nist-8a2c52bf62fb.pdf",
+  "sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+  "bytes": 1518858
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8286D.pdf",
+  "file": "nist-73a36d97f279.pdf",
+  "sha256": "3b0e99259e5bab648304147cf795900087754fb9d7da56d4cdab8ca8e3e9136c",
+  "bytes": 1605447
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+  "file": "nist-ede430cac6c5.pdf",
+  "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+  "bytes": 1184436
+ },
+ {
+  "source": "nist",
+  "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+  "file": "nist-1755d2c96c31.pdf",
+  "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82",
+  "bytes": 833315
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20230009525/downloads/ARuaneIPCC6thAssessSynthesisAccepted.pdf",
+  "file": "nasa-5cf7c7b2b916.pdf",
+  "sha256": "a06d7a400ebec721a10c781e2ec48f2f818bc5cf7132607659c55ace3005a101",
+  "bytes": 11254130
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20140016790/downloads/20140016790.pdf",
+  "file": "nasa-095a62456f44.pdf",
+  "sha256": "d2f99cfd2be4954d7e42a960d41226662f23c7509f715907add69ecc835639eb",
+  "bytes": 121507
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150023275/downloads/20150023275.pdf",
+  "file": "nasa-8c4df18c4ced.pdf",
+  "sha256": "acf440044971d93b2f1886c00d65374d78dcb74334eba6c71db20d8f792fdd6f",
+  "bytes": 10073275
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150003883/downloads/20150003883.pdf",
+  "file": "nasa-16aacf7938d4.pdf",
+  "sha256": "9c88b8e5c47533c06b1ab90040a7467468d65d83079f572066365eaf89b13fb0",
+  "bytes": 74381
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20140016799/downloads/20140016799.pdf",
+  "file": "nasa-edb9cec8162b.pdf",
+  "sha256": "2f358c119effb83759aabf57233e205396fd90e5b7c3fc765e3cd23902eeed88",
+  "bytes": 139017
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20140012574/downloads/20140012574.pdf",
+  "file": "nasa-3e823639e1c5.pdf",
+  "sha256": "a9b67c73363581dd5be2b055cd4a3a0dcd72a1d50bf2167b037a58a13be5b267",
+  "bytes": 2074491
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150003849/downloads/20150003849.pdf",
+  "file": "nasa-2f24c9db1a02.pdf",
+  "sha256": "835fcc3c425462b2b4ed58d1b7569d53bafdaf79ecaff0022db61ed70ee451d4",
+  "bytes": 262008
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20205000464/downloads/WFIRST_Report_Acceptance_Test_H4RG-20663_v4%5B1%5D.pdf",
+  "file": "nasa-f2a2f6b1fc27.pdf",
+  "sha256": "ae4143ea2cf7cc36016536ce9687e6598a614de04945d3019d76785e7b259674",
+  "bytes": 4267483
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19920024895/downloads/19920024895.pdf",
+  "file": "nasa-1f4213c5a6a2.pdf",
+  "sha256": "3749f1edebece7f1859c92ae4a75d725c8074637c17a86fdea9a324d3a3a16df",
+  "bytes": 1886927
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150003869/downloads/20150003869.pdf",
+  "file": "nasa-3ba707639014.pdf",
+  "sha256": "b73d92e62a64c217577cbda7021bef0bd2cf7fc573ba8bafc688bda5f78ccc25",
+  "bytes": 51564
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19930091781/downloads/19930091781.pdf",
+  "file": "nasa-bcd2b7e14684.pdf",
+  "sha256": "b2ff97527bd8ca61148840e2b69b909acafe89a26b0e960d848dded20deda3ea",
+  "bytes": 1769211
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150003871/downloads/20150003871.pdf",
+  "file": "nasa-2e6fbbfbbaa7.pdf",
+  "sha256": "043d900c945da59ceb2915df3c1f438357e177d96830d8bbfa3005a7bd7774f7",
+  "bytes": 685762
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20240007001/downloads/SABER-Ground-Calibration-Report.pdf",
+  "file": "nasa-61ffcd96f757.pdf",
+  "sha256": "6a79e2f391039e143e93957636ab7d196fb9a312219b4ec22d9661846c2ea23a",
+  "bytes": 7356772
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19930091911/downloads/19930091911.pdf",
+  "file": "nasa-0c1b47f13ea5.pdf",
+  "sha256": "70790e96c27f18bb70e66adc0785da830089cde4d00ff273b0035db1703e234f",
+  "bytes": 7103468
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150003908/downloads/20150003908.pdf",
+  "file": "nasa-b914792d22da.pdf",
+  "sha256": "ef7413a25d21a1bd4d8d9aad131a7495a39c1c70b6da18b8bec6cc1ef805557d",
+  "bytes": 64038
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150003910/downloads/20150003910.pdf",
+  "file": "nasa-cf5402180c95.pdf",
+  "sha256": "d6afe70c8c615da156dfc9d56d0b4da95e4f40bad6e413198a53aca120c1c6f9",
+  "bytes": 883645
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20160011963/downloads/20160011963.pdf",
+  "file": "nasa-eb44a89ca7bd.pdf",
+  "sha256": "f20926599282b583360f39c15f686ba8e88f354aeb8bba76d77d6c46a24c1b87",
+  "bytes": 642495
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19960015546/downloads/19960015546.pdf",
+  "file": "nasa-4327cfc6c476.pdf",
+  "sha256": "b2a5d414d793d0de9c1c379a5af099b5e468dc6dacaac2959c03597ed3bf7a9e",
+  "bytes": 1499322
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20040139457/downloads/20040139457.pdf",
+  "file": "nasa-7259c233e0f8.pdf",
+  "sha256": "7afdc78bde04fcacdda6d7b8db96cef0f2ae8456a36e3465f58534160a11cfc8",
+  "bytes": 202119
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20000011312/downloads/20000011312.pdf",
+  "file": "nasa-1fd5cd2fc0e5.pdf",
+  "sha256": "d726ad9a0039b99b304e48ac6d68f584c49e4d457b93a06529708ca6a420dfdf",
+  "bytes": 14901154
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19950024236/downloads/19950024236.pdf",
+  "file": "nasa-648592092a38.pdf",
+  "sha256": "8b04a6085fc06b602597ff0e4c80cd3b3df254b4635a0c3f46c03f26c9b85995",
+  "bytes": 5144777
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20190025705/downloads/20190025705.pdf",
+  "file": "nasa-4e20afdc002f.pdf",
+  "sha256": "e778c61eefbd62ae2ac1048a9866fdee08298369d3abdcc9da398c43ed7529f7",
+  "bytes": 5158965
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150003902/downloads/20150003902.pdf",
+  "file": "nasa-c38f99d1b42e.pdf",
+  "sha256": "5e04ac33eaba0adabe67533f0b0b0f28d1351e1c7f46aeda18bac293b926629e",
+  "bytes": 300274
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20130014048/downloads/20130014048.pdf",
+  "file": "nasa-b87327b2173e.pdf",
+  "sha256": "20a3c4fef8a1c6c5ebc5154098fc19ec2cd63a6c8d15fc0122067315f5e0ff05",
+  "bytes": 821240
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20150003907/downloads/20150003907.pdf",
+  "file": "nasa-95483c04aea0.pdf",
+  "sha256": "8f283e59c3d64241ad48270255fc1f853cac69ea20eeab05f9138e7b0f0915cd",
+  "bytes": 64603
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19930091436/downloads/19930091436.pdf",
+  "file": "nasa-5bc0b3a7391a.pdf",
+  "sha256": "e9fc0ade1a75ff07bf2af37edc73941f418258122e04e509e9daf2f62d08cf79",
+  "bytes": 8118908
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19930091514/downloads/19930091514.pdf",
+  "file": "nasa-79f2ea8b43bb.pdf",
+  "sha256": "a95f7c16d442c2405d8c65e2ede62472d4538ca8866c255ae154f846f4206351",
+  "bytes": 4592790
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19930091474/downloads/19930091474.pdf",
+  "file": "nasa-e0c60a24b68b.pdf",
+  "sha256": "539401c2145408f74e1aa2f8ff45ed99e50cb946c0aef3d77cf6a0756e5c288c",
+  "bytes": 7790050
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/19940020541/downloads/19940020541.pdf",
+  "file": "nasa-03b467f6780f.pdf",
+  "sha256": "826604902b7de0749044c394779d96aee7f6e1450522fdcb6353399fb47a3b25",
+  "bytes": 572782
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20180005693/downloads/20180005693.pdf",
+  "file": "nasa-68ea0139c7f1.pdf",
+  "sha256": "89b246cf11410759fc6de178fc3373da89cf674c4cc09db8ff8ac1a3f1fc0840",
+  "bytes": 13266231
+ },
+ {
+  "source": "nasa",
+  "url": "https://ntrs.nasa.gov/api/citations/20020080742/downloads/20020080742.pdf",
+  "file": "nasa-6609eed67a05.pdf",
+  "sha256": "117cfeda2959ccfb275b1dae1e34301d192d1ab1e73a64b0b5de83b5bb4e3980",
+  "bytes": 3595715
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10669.pdf",
+  "file": "fedreg-58b671d2ffea.pdf",
+  "sha256": "d2c9e0d1d4f66295a759b4653b6c95d82ea11ffb7c2304c26e3920c369898436",
+  "bytes": 207772
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10668.pdf",
+  "file": "fedreg-1fa3b7c9e8a1.pdf",
+  "sha256": "bbc87619a698f0491456588c23d1645fd930d9076e204a63a8bc68c2b69bc1ea",
+  "bytes": 196384
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10613.pdf",
+  "file": "fedreg-1e97a9e8aab4.pdf",
+  "sha256": "cc7172490522f9b661716761530cfcb100530fbcb8a3e872f7b5f0be850eb998",
+  "bytes": 205715
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10585.pdf",
+  "file": "fedreg-ba7b224f0b67.pdf",
+  "sha256": "63c28b59669370658bf09cde9c5d7b7deadfeb029180b8ca3066338bb47a9ade",
+  "bytes": 203951
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10584.pdf",
+  "file": "fedreg-09683ae0c6e6.pdf",
+  "sha256": "e3f78b8d155eed62fb4aea384bab7ac37c343d21216122aa56d8fedd1ba02b41",
+  "bytes": 216240
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10581.pdf",
+  "file": "fedreg-4c83f82862d0.pdf",
+  "sha256": "f341df42dc1c02a7f7f44e0faf00aff1838c7e76b2ce2a0f908637d285c51256",
+  "bytes": 207781
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10529.pdf",
+  "file": "fedreg-a0ec36578c54.pdf",
+  "sha256": "7325d9502e293234b64dab14f1fd14802cf3ef330ebdddc29859263ffdd7429e",
+  "bytes": 242593
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10510.pdf",
+  "file": "fedreg-0514d10e42db.pdf",
+  "sha256": "3e66afc38fd5c5cb1b6e845c0d73ec54345543e95c5ea2331d6122a1c98cc30c",
+  "bytes": 203951
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10509.pdf",
+  "file": "fedreg-41744fb8a567.pdf",
+  "sha256": "15dcd47ea6ddfcbe3770a46991e1cb0434f8990dac6ad59b40dfbdf19982989a",
+  "bytes": 197464
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10508.pdf",
+  "file": "fedreg-3d6f1c4b254f.pdf",
+  "sha256": "98520c00c2fec8a0cac2c4526108580f6d95897eabb60ca5d2d7d38449ad175c",
+  "bytes": 216229
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10507.pdf",
+  "file": "fedreg-764d95845f28.pdf",
+  "sha256": "a605d1aab802de6ec079b7be95e6f33c8cdca32f81765d453bc2b2474cc74bd8",
+  "bytes": 195120
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10506.pdf",
+  "file": "fedreg-f1573d72f6e4.pdf",
+  "sha256": "b70664cc6eac2c3c8d24eee6b953bbd66d059ea20a412bb0f337e72974ca8fef",
+  "bytes": 230046
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10505.pdf",
+  "file": "fedreg-86bf204a2da4.pdf",
+  "sha256": "c578385d9035279d3ec31338667ce3b67f925a31624c72c81180c4e489f1d9ca",
+  "bytes": 248868
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10504.pdf",
+  "file": "fedreg-16c0e4fe4bec.pdf",
+  "sha256": "7c684ff8da694e6020b9f70efc5fcd7269ebb7a7ddb678b62da7ad57fdc3f6da",
+  "bytes": 190858
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10503.pdf",
+  "file": "fedreg-5322d71db29f.pdf",
+  "sha256": "ec1f71dba8f5cd10f99dbd589c8f0515ca8ae3712a7c9f7fb9a6e43bb3aaed62",
+  "bytes": 286654
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10502.pdf",
+  "file": "fedreg-70750048efb0.pdf",
+  "sha256": "3a077e55e66dfb3cb6456669823e7c42d759a49a5b53a8a565da76a1877f3f9c",
+  "bytes": 204053
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10501.pdf",
+  "file": "fedreg-ae85705e985b.pdf",
+  "sha256": "23dea4ed7828f4c3d1bc553da56f853ddd78f7bd1747986e73dc8dd687713852",
+  "bytes": 200162
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10500.pdf",
+  "file": "fedreg-bd1a63f5340a.pdf",
+  "sha256": "26f321156bb6683e4be49c02fc03baa4ad07a181f6d4c2d05909a6b32eb2ee24",
+  "bytes": 205179
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10499.pdf",
+  "file": "fedreg-da67c8ac53ff.pdf",
+  "sha256": "90edf21e879a08b0f7eaf39ff0090b361d6b337302986162ec2228028525185e",
+  "bytes": 210132
+ },
+ {
+  "source": "fedreg",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/pdf/2025-10498.pdf",
+  "file": "fedreg-3fb05244a3aa.pdf",
+  "sha256": "9f6494e08b7cca98cffe08f6a9a392d657db51cb4e75668886fec0b99192971f",
+  "bytes": 242483
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2005.11640v3",
+  "file": "arxiv-f7cb32d5da32.pdf",
+  "sha256": "ea28cd17e8cb983516f3be999d7a3f15554357e720aff169d80bc294bfb49328",
+  "bytes": 439129
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2006.03096v1",
+  "file": "arxiv-22bcc68890b5.pdf",
+  "sha256": "ac2b66f970bd0e6ec9babc720ad5719d34b43da474fe608047df74e13ca0fc7e",
+  "bytes": 465798
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2006.03473v4",
+  "file": "arxiv-9380c7a00d52.pdf",
+  "sha256": "bad5f482e34c82e5ec011bed5dfa9513717677b3e102c2fac96c876f3c41f648",
+  "bytes": 126467
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2007.10170v1",
+  "file": "arxiv-1ad65306452d.pdf",
+  "sha256": "1dd6b8f63a295d2b063c7e9ad7b134aa724bc47a95fac296518fe8a5a863b6c4",
+  "bytes": 8533718
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2007.10202v1",
+  "file": "arxiv-c5803a69e57c.pdf",
+  "sha256": "b8bb2dca603de30f2315bf2516f4e2abc8e6340e937a90616fe94c2719be552f",
+  "bytes": 6722248
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2007.10232v1",
+  "file": "arxiv-6e6f528303e8.pdf",
+  "sha256": "913e9ad39a1d663c663d0160e3b0a553d1d5b3feb8963373a8e270cd6a7e13ac",
+  "bytes": 505711
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2009.09037v1",
+  "file": "arxiv-3ba5a6036005.pdf",
+  "sha256": "8080fa9eaee64b7a5bd622fa4296c8852804bc5394718fdc13fff1a3eb2753fd",
+  "bytes": 192822
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2009.08708v1",
+  "file": "arxiv-7826e0f60565.pdf",
+  "sha256": "c114d540992e2510add021d7b7bd4c948768232fa5e05407700b7d0bc4662225",
+  "bytes": 137197
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2009.07804v1",
+  "file": "arxiv-3c0882815e6d.pdf",
+  "sha256": "391383fa93087102efd2722791992ac760f6e0170ac7a064d4db4d84e84b9aff",
+  "bytes": 379910
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/1810.02151v1",
+  "file": "arxiv-f088ccc4292f.pdf",
+  "sha256": "2a7932190d947a2400e034fd2ddfe55db44c86a1d640cddaa4f1b0c8bf1061fa",
+  "bytes": 1222003
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/1808.02015v2",
+  "file": "arxiv-e904cf69bfd0.pdf",
+  "sha256": "a896e514223e90d29d7ad46c98a1e6e314f785530c6123c43610c25818c2d8d6",
+  "bytes": 1481293
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/1808.05434v1",
+  "file": "arxiv-8b03e9b9de50.pdf",
+  "sha256": "cfa6c50dd98ed15dc160b12feab3a850c554222f171544e1fa3a2a5e79dc45fa",
+  "bytes": 3830005
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/0911.2387v1",
+  "file": "arxiv-105ad94d169d.pdf",
+  "sha256": "ae55167c1f8f4ae34a999b1d2e0630264b503eaefbd6aa3b79fdab527da01199",
+  "bytes": 206988
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/1002.3552v1",
+  "file": "arxiv-11d5a030c392.pdf",
+  "sha256": "52d7037911193e90e5fdd5131c20648de4a48a4a6fe8e32045ee97aa167537f6",
+  "bytes": 2286143
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/1002.3035v1",
+  "file": "arxiv-f11d1c1968e4.pdf",
+  "sha256": "37f6e2f522f641a26ffb9609d05df88c4cf01f46934f1b15ff39f10d7aafb05e",
+  "bytes": 168773
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2207.06396v2",
+  "file": "arxiv-742062291cce.pdf",
+  "sha256": "8923fdca94db197dcd5e87e2bbc5a1030be43872184120148645ed3a9667fb9d",
+  "bytes": 7663190
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2209.00900v1",
+  "file": "arxiv-23b5cd3486db.pdf",
+  "sha256": "0f8906695615c284b88303101cd042979dffc37072cb4b4714990ed62b313577",
+  "bytes": 2467205
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2209.02683v1",
+  "file": "arxiv-d97e440d4f55.pdf",
+  "sha256": "2e6ad472afe8c690d7997229c14939b061cfba26e5815406632f926265efcb99",
+  "bytes": 736208
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/1807.07797v1",
+  "file": "arxiv-8b62a825011a.pdf",
+  "sha256": "9984562f49f5f77236d8ea0a0e9c29023c2c34279d305e7253458e1bf1049a79",
+  "bytes": 694347
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/1806.11229v1",
+  "file": "arxiv-0bf3dda19295.pdf",
+  "sha256": "e19c13564a7cd5d95acb26aec15394f2f2ed6713c38c544984214d3700254e76",
+  "bytes": 447377
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/1806.11237v1",
+  "file": "arxiv-1eb7a82d89e1.pdf",
+  "sha256": "50ed4d534e99df966336d65e69a40f757781806f208d6a07861bb11351e0f9cc",
+  "bytes": 1607802
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2009.00616v1",
+  "file": "arxiv-99a9e1e0bc60.pdf",
+  "sha256": "75c0b322f5a9ac539ea5f902d71c5453ef7724bbc8bd4f2b8530f4a5f3510375",
+  "bytes": 804622
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2009.00649v1",
+  "file": "arxiv-8a0ac906d2eb.pdf",
+  "sha256": "60efdf9bb691c798e93fdf43ac3707d299e70b32174bf80247b35d5c59c54f54",
+  "bytes": 1416909
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2009.00733v2",
+  "file": "arxiv-4d191e439680.pdf",
+  "sha256": "ecef58cf6c527fb193f81d746e43376f436097a4b01fa5120f3fb828559b1bbf",
+  "bytes": 5552506
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2010.04564v1",
+  "file": "arxiv-ccc340b6f97a.pdf",
+  "sha256": "9e93572d35d458a42cec98758421fe268d7e420933077584f770e43bca9eaa6b",
+  "bytes": 525173
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2010.04369v1",
+  "file": "arxiv-05ad64f57879.pdf",
+  "sha256": "bcac6f066c7bf74fbc11641462eaaf509dc71326aa509df57a6fa55bd1d93287",
+  "bytes": 1205481
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2010.09882v1",
+  "file": "arxiv-3929d39f3f25.pdf",
+  "sha256": "f0bb1f17f769cdf7dff7a4e496221b98765b1fd0132abaf34a484be8babd9d55",
+  "bytes": 202757
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2011.03519v1",
+  "file": "arxiv-ea5cf65e2380.pdf",
+  "sha256": "bb0e60b4d5cfa959c42b0a7ac442a5c42c75bd629550ece4158ce775c683c401",
+  "bytes": 1145413
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2012.12978v1",
+  "file": "arxiv-e92f47cc9e5a.pdf",
+  "sha256": "f17fc1b690311b0e6833ec8eda414f879dc947de10f05f3abab82f01b1863933",
+  "bytes": 1753886
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2010.09032v1",
+  "file": "arxiv-712a03dc4725.pdf",
+  "sha256": "29d68c42762ef4b430caa239d0e538be25c2ecb349c7db334f04b460749a6cd1",
+  "bytes": 3806514
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2010.08271v1",
+  "file": "arxiv-613791bc11ed.pdf",
+  "sha256": "16b5dc780f7302bfec74a29b653bdd86fa22f95193371d52c7a11db98b83dee7",
+  "bytes": 505520
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2011.03527v1",
+  "file": "arxiv-cbf5c8b975ac.pdf",
+  "sha256": "32eee04d57d8fbf9ef56c1622de0c2b5ff34eadfa62ec78859862bf1462b58a0",
+  "bytes": 438278
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2010.05513v1",
+  "file": "arxiv-2f95aa10df35.pdf",
+  "sha256": "c653f22a3fdd48492bb7b643e55a609428c60482c6d3000e41faebf60c69e20d",
+  "bytes": 598972
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2010.05438v1",
+  "file": "arxiv-fe46ef91e0f2.pdf",
+  "sha256": "058a403601370271fda198eb081b4af71fb411ddaa7064846807de42442fec94",
+  "bytes": 1464124
+ },
+ {
+  "source": "arxiv",
+  "url": "https://arxiv.org/pdf/2010.15014v1",
+  "file": "arxiv-43699f3d4a6b.pdf",
+  "sha256": "21d697d10f661f418dfb5836041810f2b875bb1042f0575b572479c1da45ae9f",
+  "bytes": 275457
+ }
+]

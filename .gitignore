@@ -4,3 +4,8 @@ __pycache__/
 .pytest_cache/
 build/
 data/raw/
+site/engine/*.wasm
+site/engine/ort*.mjs
+site/engine/pdfium.js
+.vercel/
+.env*
