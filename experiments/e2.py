@@ -7,6 +7,7 @@ import argparse
 import difflib
 import hashlib
 import json
+import re
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -160,7 +161,8 @@ def main():
     config = dict(split=a.what, pages=PAGES, threshold=net.load()[1], model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest(),
                   files_listed=len(rows), files_scanned=len(clean), planting_failed=len(failed))
     if a.what == "test":
-        saved.write_text(json.dumps(dict(config=config, clean=clean, planted=planted), indent=1), encoding="utf-8")
+        text = json.dumps(dict(config=config, clean=clean, planted=planted), indent=1)
+        saved.write_text(re.sub(r"[^\s\"@]+@[^\s\"@]+", "<email>", text), encoding="utf-8", newline="\n")  # authors' addresses stay out of the repo
     print(json.dumps(summary(clean, planted), indent=1))
     for r in clean:
         if r["alarms"] or r["flagged"] > 0.005 * r["words"]:

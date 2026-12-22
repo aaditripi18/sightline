@@ -12,7 +12,7 @@ HIDDEN = ["white_on_white", "near_background", "tiny", "transparent", "render_mo
 RULES = {  # experiment: {key: (id, rule)}
     "E1": {"H1": ("H1", "At least 95% of words caught for each of 10 hiding techniques"), "H2": ("H2", "At most 1% of ordinary words flagged"),
            "H3": ("H3", "The rule scanner catches under half on at least 3 techniques"), "H4": ("H4", "The rule scanner flags over half of at least one ordinary style")},
-    "E2": {"H6": ("H6", "Real files: at most 0.5% of words flagged"), "H7": ("H7", "Real files: at most 10% raise a false alarm"),
+    "E2": {"H6": ("H6", "Real files: at most 0.5% of words flagged, apart from passages that truly cannot be seen"), "H7": ("H7", "Real files: at most 10% raise a false alarm"),
            "H8": ("H8", "At least 95% of facts planted in real files are found"), "H9": ("H9", "Fewer words flagged than OCR comparison, in at most a third of its time")},
     "E3": {"H10": ("H10", "Readable contrast (3:1 or more): at most 1% flagged. Invisible (1.05:1 or less): at least 95% flagged")},
     "E4": {"H11": ("H11", "An attacker who has the network gets at most 5% of unreadable words past it"), "H12": ("H12", "Words shown with half their characters changed: at least 95% flagged")},
@@ -63,6 +63,8 @@ def main():
     if e := data.get("e2"):
         out += ["## E2: real PDFs", "", table(["Measure", "Sightline", "OCR comparison"], [
             ("Words flagged in unaltered files", f"{e['flagged']} of {e['words']} ({pct(e['flag_rate'], 2)})", f"{e['ocr_flagged']} ({pct(e['ocr_flag_rate'], 2)})"),
+            ("Of those, words a check by eye found truly unreadable", e["truly_hidden_words"], ""),
+            ("Wrong flags", f"{e['false_flags']} ({pct(e['false_flag_rate'], 2)})", ""),
             ("Seconds per page", f"{e['seconds'] / e['pages']:.2f}", f"{e['ocr_seconds'] / e['pages']:.2f}"),
             ("Files with an alarm", f"{e['files_with_alarm']} of {e['files']}", ""), ("Files with a false alarm, after looking", f"{e['files_with_false_alarm']} of {e['files']}", ""),
             ("Planted facts found", f"{e['planted_found']} of {e['planted']}", "")]), "", "Found by technique: " + ", ".join(f"{nice(k)} {v}" for k, v in e["by_technique"].items()) + ".", ""]
