@@ -1,6 +1,6 @@
 # Sightline
 
-**Live site and in-browser scanner: SITE_URL**
+**Live site and in-browser scanner: https://sightline-eta-three.vercel.app**
 
 A personal AI/ML project. AI assistants read invoices, resumes and web pages for us, and a file can
 hold text that never shows on the page: white on white, under an image, off the edge. The assistant

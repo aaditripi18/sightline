@@ -17,9 +17,10 @@ classifiers = [
   "Topic :: Security",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-dependencies = ["numpy", "pillow>=13.0", "pypdfium2>=5", "torch"]
+dependencies = ["defusedxml", "numpy", "pillow>=13.0", "pypdfium2>=5", "torch"]
 
 [project.urls]
+Homepage = "https://sightline-eta-three.vercel.app"
 Source = "https://github.com/aaditripi18/sightline"
 
 [project.optional-dependencies]
