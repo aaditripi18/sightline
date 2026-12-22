@@ -18,7 +18,7 @@ def attack(model, claimed, limit, generator):
     for _ in range(STARTS):
         x = train.worst_case(model, claimed, torch.full((len(claimed),), limit), STEPS, generator)
         with torch.no_grad():
-            best = torch.maximum(best, torch.sigmoid(model(x)))
+            best = torch.maximum(best, net.Reader(model)(x))
     return best.numpy()
 
 
@@ -42,10 +42,10 @@ def main():
     torch.set_num_threads(6)
     model, threshold = net.load()
     rows = [r for _, _, rs in data.pages(["black"], "test", 24) for r in rs if crops.comparable(r.text) and len(r.text) >= 4]
-    rng = np.random.default_rng(7400)
+    rng = np.random.default_rng(7500)
     rows = [rows[i] for i in rng.permutation(len(rows))[:WORDS]]
     claimed = torch.from_numpy(np.stack([crops.reference(r.text, r.width) for r in rows]))
-    generator = torch.Generator().manual_seed(7400)
+    generator = torch.Generator().manual_seed(7500)
     fooled = {}
     for name, limit in FAINT.items():
         p = np.concatenate([attack(model, c, limit, generator) for c in claimed.split(100)])
@@ -62,8 +62,8 @@ def main():
         print(f"decoy, {name:4} changed: flagged {caught[name]:.1%}", flush=True)
     verdicts = judge(fooled, caught)
     print(verdicts)
-    ledger.append("E4", dict(words=len(rows), steps=STEPS, starts=STARTS, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
-                  dict(called_visible=fooled, decoys_flagged=caught, verdicts=verdicts), "generated, streams 6000 and 7400")
+    ledger.append("E4b", dict(words=len(rows), steps=STEPS, starts=STARTS, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
+                  dict(called_visible=fooled, decoys_flagged=caught, verdicts=verdicts), "generated, streams 8000 and 7500")
 
 
 if __name__ == "__main__":

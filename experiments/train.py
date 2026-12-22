@@ -14,7 +14,7 @@ from sightline import crops, model as net
 from . import data, docs, ledger
 
 
-ADVERSARIAL = 64  # extra worst-case negatives per batch of 256
+ADVERSARIAL, STEPS = 96, 10  # extra worst-case negatives per batch of 256
 LETTERS = {str.islower: "abcdefghijklmnopqrstuvwxyz", str.isupper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", str.isdigit: "0123456789"}
 
 
@@ -173,8 +173,8 @@ def main():
                 ahead.append(pool.submit(make_batch, rows, batches[i + 1], np.random.default_rng([a.seed, e, i + 1])))
             x, y = (torch.from_numpy(z) for z in ahead.pop(0).result())
             if e or a.start:  # once the network knows something, attack it
-                faint = torch.where(torch.rand(ADVERSARIAL) < 0.5, 0.01 + 0.04 * torch.rand(ADVERSARIAL), 0.0)
-                x = torch.cat([x, worst_case(model, x[:ADVERSARIAL, 1], faint, 3)])
+                faint = torch.where(torch.rand(ADVERSARIAL) < 0.2, 0.01 + 0.04 * torch.rand(ADVERSARIAL), 0.0)
+                x = torch.cat([x, worst_case(model, x[:ADVERSARIAL, 1], faint, STEPS)])
                 y = torch.cat([y, torch.zeros(ADVERSARIAL)])
             loss = torch.nn.functional.binary_cross_entropy_with_logits(model(x), y)
             opt.zero_grad()

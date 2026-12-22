@@ -28,15 +28,6 @@ PACKAGES = {  # npm tarball: its SHA-256, and the files wanted
 }
 
 
-class Probability(torch.nn.Module):
-    def __init__(self, model):
-        super().__init__()
-        self.model = model
-
-    def forward(self, pairs):
-        return torch.sigmoid(self.model(pairs))
-
-
 def runtimes():
     for url, (want, files) in PACKAGES.items():
         if all((OUT / name).exists() for name in files.values()):
@@ -66,7 +57,7 @@ def main():
     runtimes()
     model, threshold = net.load()
     x = torch.rand(3, 2, crops.H, crops.W)
-    torch.onnx.export(Probability(model).eval(), (x,), str(OUT / "model.onnx"), input_names=["pairs"], output_names=["visible"],
+    torch.onnx.export(net.Reader(model).eval(), (x,), str(OUT / "model.onnx"), input_names=["pairs"], output_names=["visible"],
                       dynamic_axes={"pairs": {0: "n"}, "visible": {0: "n"}}, opset_version=17, dynamo=False)
     import onnxruntime
     got = onnxruntime.InferenceSession(str(OUT / "model.onnx")).run(None, {"pairs": x.numpy()})[0]
