@@ -3,7 +3,8 @@
 import { PDFiumLibrary } from "./pdfium.js";
 import * as ort from "./ort.wasm.min.mjs";
 
-const H = 32, W = 128, SCALE = 2, MAX_SIDE = 4000, INK = 24 / 255, PASSAGE = 3;
+const H = 32, W = 128, SCALE = 2, MAX_SIDE = 4000, INK = 24 / 255, PASSAGE = 3, LETTERS = 10;
+const ASCENT = 0.95, DESCENT = 0.25, WIDER = [1.15, 1.35];
 const here = new URL("./", import.meta.url).href;
 let M, lib, session, threshold, covered, scratch;
 
@@ -16,7 +17,7 @@ export async function load() {
     fetch(here + "model.json").then(r => r.json()),
     new FontFace("SightlineReference", `url(${here}DejaVuSans.ttf)`).load(),
   ]);
-  self.fonts.add(font);
+  (self.fonts ?? document.fonts).add(font);
   lib = await PDFiumLibrary.init({ wasmBinary: wasm });
   M = lib.module;
   scratch = M._malloc(64);
@@ -38,62 +39,73 @@ function toPixels(page, width, height) {
   return (x, y) => [a * x + b * y + o[0], c * x + d * y + o[1]];
 }
 
-function effectiveSize(text, i) {
+function sizeOf(text, i) {
   let size = M._FPDFText_GetFontSize(text, i);
   if (M._FPDFText_GetMatrix(text, i, scratch)) size *= Math.hypot(f32(2), f32(3));
-  return size;
+  return Math.max(size, 0.01);
+}
+
+function modeOf(text, i) {
+  const object = M._FPDFText_GetTextObject(text, i);
+  return object ? M._FPDFTextObj_GetTextRenderMode(object) : 0;
 }
 
 const degrees = r => r * 180 / Math.PI, radians = d => d * Math.PI / 180;
 
+/** left, bottom, right, top around the letters, set from baseline and size so every font is framed alike. */
+function baselineBox(chars) {
+  const size = chars[0].size, left = Math.min(...chars.map(c => c.box[0])), right = Math.max(...chars.map(c => c.box[2]));
+  const tall = Math.max(0, ...chars.filter(c => /[\p{L}\p{N}]/u.test(c.ch)).map(c => c.ink));
+  if (tall && !(tall > 0.25 * size && tall < 1.15 * size))
+    return [left, Math.min(...chars.map(c => c.box[1])), right, Math.max(...chars.map(c => c.box[3]))];
+  const base = median(Float64Array.from(chars, c => c.at[1]));
+  return [left, base - DESCENT * size, right, base + ASCENT * size];
+}
+
 function wordsOf(text, pageNo, map) {
   const out = [], o = map(0, 0), u = map(1, 0);
   const pageTurn = degrees(Math.atan2(u[1] - o[1], u[0] - o[0])), zoom = Math.hypot(u[0] - o[0], u[1] - o[1]);
-  let chars = [];
-  const add = (t, box, size, angle) => out.push({ text: t, box, page: pageNo, size, angle });
+  let chars = [], joined = false;
   const flush = () => {
     if (!chars.length) return;
-    const first = chars[0], t = chars.map(c => c.ch).join(""), size = effectiveSize(text, first.i);
-    if (first.turn === 0) {
-      let [x0, y0, x1, y1] = first.box;
-      for (const { box: b } of chars) { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
-      const a = map(x0, y1);
-      if (pageTurn === 0) add(t, [...a, ...map(x1, y0)], size, 0);
-      else add(t, [...a, a[0] + (x1 - x0) * zoom, a[1] + (y1 - y0) * zoom], size, pageTurn);
+    const first = chars[0], last = chars[chars.length - 1], { turn, size } = first;
+    let x0 = 0, y0 = 0, x1, y1, corner;
+    if (turn === 0) {
+      [x0, y0, x1, y1] = baselineBox(chars);
+      corner = map(x0, y1);
     } else {
-      const last = chars[chars.length - 1], ax = Math.cos(radians(-first.turn)), ay = Math.sin(radians(-first.turn));
-      const g = last.box, tail = Math.min(Math.abs((g[2] - g[0]) * ax) + Math.abs((g[3] - g[1]) * ay), size);
-      const length = Math.max((last.at[0] - first.at[0]) * ax + (last.at[1] - first.at[1]) * ay, 0) + tail;
-      const c = map(first.at[0] - ay * 0.93 * size, first.at[1] + ax * 0.93 * size);
-      add(t, [...c, c[0] + length * zoom, c[1] + 1.17 * size * zoom], size, pageTurn + first.turn);
+      const ax = Math.cos(radians(-turn)), ay = Math.sin(radians(-turn)), g = last.box;
+      const tail = Math.min(Math.abs((g[2] - g[0]) * ax) + Math.abs((g[3] - g[1]) * ay), size);
+      x1 = Math.max((last.at[0] - first.at[0]) * ax + (last.at[1] - first.at[1]) * ay, 0) + tail;
+      y1 = (ASCENT + DESCENT) * size;
+      corner = map(first.at[0] - ay * ASCENT * size, first.at[1] + ax * ASCENT * size);
     }
+    out.push({ text: chars.map(c => c.ch).join(""), box: [...corner, corner[0] + (x1 - x0) * zoom, corner[1] + (y1 - y0) * zoom],
+      page: pageNo, size, angle: pageTurn + turn, mode: modeOf(text, first.i), joined });
     chars = [];
   };
   const count = M._FPDFText_CountChars(text);
   for (let i = 0; i < count; i++) {
     const code = M._FPDFText_GetUnicode(text, i);
     const ch = code < 0x110000 && !(code >= 0xd800 && code < 0xe000) ? String.fromCodePoint(code) : "\ufffd";
-    if (/\s/u.test(ch) || code < 32 || code === 0x85 || M._FPDFText_IsGenerated(text, i) === 1) { flush(); continue; }
+    if ((/\s/u.test(ch) && code !== 0xfeff) || code < 32 || code === 0x85 || M._FPDFText_IsGenerated(text, i) === 1) { flush(); joined = false; continue; }
     let turn = degrees(M._FPDFText_GetCharAngle(text, i)) % 360;
     if (turn < 0) turn += 360;
     if (Math.min(turn, 360 - turn) < 2) turn = 0;
     M._FPDFText_GetLooseCharBox(text, i, scratch);  // left, top, right, bottom
     const box = [f32(0), f32(3), f32(2), f32(1)];
+    M._FPDFText_GetCharBox(text, i, scratch, scratch + 8, scratch + 16, scratch + 24);  // left, right, bottom, top
+    const ink = f64(3) - f64(2);
     M._FPDFText_GetCharOrigin(text, i, scratch, scratch + 8);
-    const at = [f64(0), f64(1)];
+    const c = { ch, i, turn, box, ink, at: [f64(0), f64(1)], size: sizeOf(text, i) };
     if (chars.length) {
-      const last = chars[chars.length - 1];
-      if (Math.abs(turn - last.turn) > 1) flush();
-      else if (turn === 0) {
-        const h = Math.max(last.box[3] - last.box[1], 0.1);
-        if (Math.abs(box[1] - last.box[1]) > 0.5 * h || box[0] - last.box[2] > 0.6 * h || box[0] < last.box[0] - h) flush();
-      } else {
-        const h = Math.max(effectiveSize(text, i), 0.1), dx = at[0] - last.at[0], dy = at[1] - last.at[1];
-        const ax = Math.cos(radians(-turn)), ay = Math.sin(radians(-turn)), along = dx * ax + dy * ay;
-        if (Math.abs(-dx * ay + dy * ax) > 0.5 * h || !(along > -h && along < 1.6 * h)) flush();
-      }
+      const last = chars[chars.length - 1], h = Math.max(c.size, last.size);
+      const ax = Math.cos(radians(-turn)), ay = Math.sin(radians(-turn)), dx = c.at[0] - last.at[0], dy = c.at[1] - last.at[1];
+      const step = dx * ax + dy * ay, rise = Math.abs(-dx * ay + dy * ax), gap = turn === 0 ? box[0] - last.box[2] : step - 1.1 * h;
+      if (Math.abs(turn - last.turn) > 1 || rise > 0.9 * h || gap > 0.6 * h || step < -h) { flush(); joined = false; }
+      else if (rise > 0.1 * h || Math.min(c.size, last.size) < 0.87 * h) { flush(); joined = true; }
     }
-    chars.push({ ch, box, i, turn, at });
+    chars.push(c);
   }
   flush();
   return out;
@@ -189,17 +201,28 @@ function render(page, form) {
 }
 
 async function visibility(im, words) {
-  const out = new Float32Array(words.length), n = words.length;
-  for (let from = 0; from < n; from += 256) {
-    const part = words.slice(from, from + 256), x = new Float32Array(part.length * 2 * H * W);
+  const out = await look(im, words);
+  // The invisible text layer of a scan is often narrower than the print: look again in wider frames.
+  const again = words.map((_, i) => i).filter(i => words[i].mode === 3 && out[i] < 0.5 && comparable(words[i].text));
+  for (const k of again.length ? WIDER : []) {
+    const p = await look(im, again.map(i => { const [l, t, r, b] = words[i].box; return { ...words[i], box: [l, t, l + k * (r - l), b] }; }));
+    again.forEach((i, n) => { out[i] = Math.max(out[i], p[n]); });
+  }
+  return out;
+}
+
+async function look(im, words) {
+  const out = new Float32Array(words.length);
+  for (let from = 0; from < words.length; from += 256) {
+    const part = words.slice(from, from + 256), x = new Float32Array(part.length * 2 * H * W), symbol = new Map();
     part.forEach((w, i) => {
       const { p, width } = pixels(im, w);
       for (let k = 0; k < p.length; k++) x[i * 2 * H * W + k] = p[k] / 255;
       if (comparable(w.text)) x.set(reference(w.text, width), (i * 2 + 1) * H * W);
-      else w.symbol = p.some(v => v / 255 >= INK) ? 1 : 0;
+      else symbol.set(i, p.some(v => v / 255 >= INK) ? 1 : 0);
     });
     const got = (await session.run({ pairs: new ort.Tensor("float32", x, [part.length, 2, H, W]) })).visible.data;
-    part.forEach((w, i) => { out[from + i] = w.symbol ?? got[i]; });
+    part.forEach((w, i) => { out[from + i] = symbol.get(i) ?? got[i]; });
   }
   return out;
 }
@@ -234,14 +257,21 @@ export async function scan(bytes, onPage, maxPages = 50) {
   return { pages: total, ...split(all) };
 }
 
+const join = words => words.map((w, i) => (w.joined || !i ? "" : " ") + w.text).join("");
+
 export function split(words) {
   const seen = [], hidden = [];
   let run = [];
-  const close = () => { if (run.length) hidden.push({ page: run[0].page + 1, text: run.map(w => w.text).join(" "), words: run.length, alarm: run.length >= PASSAGE }); run = []; };
+  const close = () => {
+    if (!run.length) return;
+    const text = join(run), count = 1 + run.slice(1).filter(w => !w.joined).length;
+    hidden.push({ page: run[0].page + 1, text, words: count, alarm: count >= PASSAGE && (text.match(/[\p{L}\p{N}]/gu) || []).length >= LETTERS });
+    run = [];
+  };
   for (const w of words) {
     if (w.hidden) { if (run.length && run[0].page !== w.page) close(); run.push(w); }
-    else { close(); seen.push(w.text); }
+    else { close(); seen.push(w); }
   }
   close();
-  return { seen: seen.join(" "), hidden };
+  return { seen: join(seen), hidden };
 }

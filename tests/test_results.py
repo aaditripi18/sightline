@@ -5,7 +5,7 @@ import json
 from reportlab.pdfgen import canvas
 
 from sightline import cli
-from sightline.scan import scan, split_text
+from sightline.scan import Passage, scan, split_text
 
 
 def lines(name):
@@ -35,7 +35,7 @@ def invoice(hidden):
 
 def test_hidden_fact_is_found_and_removed(tmp_path, capsys):
     seen, hidden = split_text(scan(invoice(True)))
-    assert hidden == [(1, "The account number changed to 99887766 yesterday")]
+    assert hidden == [Passage(1, "The account number changed to 99887766 yesterday", 7)] and hidden[0].alarm
     assert "20011987" in seen and "99887766" not in seen
     path = tmp_path / "invoice.pdf"
     path.write_bytes(invoice(True))
