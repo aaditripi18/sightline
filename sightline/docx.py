@@ -1,4 +1,5 @@
 """Read a Word file: the text its XML stores, and the PDF that Word or LibreOffice makes of it."""
+import os
 import shutil
 import subprocess
 import tempfile
@@ -10,12 +11,12 @@ from xml.etree import ElementTree
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
 MAX_XML = 200_000_000
-PRINT = """param($in, $out)
+PRINT = """$source, $out = $env:SIGHTLINE_IN, $env:SIGHTLINE_OUT
 $w = New-Object -ComObject Word.Application
 try {
   $w.Visible = $false; $w.DisplayAlerts = 0; $w.AutomationSecurity = 3
   $w.Options.PrintHiddenText = $false
-  $d = $w.Documents.Open($in, $false, $true, $false)
+  $d = $w.Documents.Open($source, $false, $true, $false)
   $d.ExportAsFixedFormat($out, 17)
   $d.Close(0)
 } finally { $w.Quit() }
@@ -64,10 +65,8 @@ def to_pdf(path, folder):
         subprocess.run([office, "--headless", f"-env:UserInstallation={(folder / 'profile').as_uri()}",
                         "--convert-to", "pdf", "--outdir", str(folder), str(copy)], check=True, capture_output=True, timeout=180)
     elif shutil.which("powershell"):
-        run = folder / "print.ps1"
-        run.write_text(PRINT, encoding="utf-8")
-        subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(run), str(copy), str(out)],
-                       check=True, capture_output=True, timeout=180)
+        subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", PRINT], check=True, capture_output=True, timeout=180,
+                       env={**os.environ, "SIGHTLINE_IN": str(copy), "SIGHTLINE_OUT": str(out)})
     if not out.exists():
         raise RuntimeError("reading Word files needs LibreOffice, or Word on Windows")
     return out
