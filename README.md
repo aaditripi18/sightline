@@ -13,6 +13,13 @@ instruction for a prompt-injection filter to catch, but it is just as invisible 
 ## Results
 
 <!-- results -->
+- **Generated pages in unseen fonts:** at least 98.3% of words caught for each of 10 hiding techniques, with 2.52% of ordinary words wrongly flagged. A scanner that checks colour, size, transparency and position caught under half on 5 of the 10.
+- **88 real public PDFs, 193,998 words:** 0.85% of words wrongly flagged, a false alarm in 13 files (9 of them NASA reports, mostly old scans), and 87 of 88 planted false facts found. 22 files already held text nobody can see.
+- **Local AI models repeat hidden text:** given the raw text, 83% to 100% of their answers were the hidden value. After cleaning, none were.
+- **An attacker who has the network** got 0% of unreadable words past it with a faint pattern and 0% with strong shades, but 77% with a mix tuned against its contrast floors as well.
+- **Web pages and Word files:** all 18 techniques caught in full, with 0.74% and 0.19% of ordinary words flagged.
+
+38 rules, each committed before the run it judges: 30 met, 8 not.
 <!-- /results -->
 
 All tables are in [docs/RESULTS.md](docs/RESULTS.md), generated from `results/ledger.jsonl`. The
