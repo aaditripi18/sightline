@@ -13,18 +13,21 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 from sightline.crops import FONTS
+from sightline.pdf import SCALE
 
 SPLITS = {
     "train": (1000, ["DejaVuSans", "LiberationSans-Regular", "LiberationSerif-Regular", "LiberationMono-Regular",
                      "Inter-Variable", "Roboto-Variable", "IBMPlexMono-Regular",
                      "arialbd", "ariali", "arialbi", "segoeuib", "segoeuii", "segoeuiz", "courbd", "couri", "courbi",
                      "georgia", "georgiab", "georgiai", "georgiaz", "calibri", "calibrib", "calibrii", "calibriz",
-                     "consola", "consolab", "consolai", "consolaz"]),
+                     "consola", "consolab", "consolai", "consolaz",
+                     "trebuc", "trebucbd", "trebucit", "trebucbi", "pala", "palab", "palai", "palabi",
+                     "constan", "constanb", "constani", "constanz", "corbel", "corbelb", "corbeli", "corbelz"]),
     "dev": (2000, ["NotoSans-Variable", "verdana", "verdanab", "verdanai", "verdanaz",
                    "times", "timesbd", "timesi", "timesbi"]),
-    # E1c; the test sets of E1 (3000) and E1b (4000) are retired
-    "test": (5000, ["trebuc", "trebucbd", "trebucit", "trebucbi", "pala", "palab", "palai", "palabi",
-                    "constan", "constanb", "constani", "constanz", "corbel", "corbelb", "corbeli", "corbelz"]),
+    # E1d; the test sets of E1 (3000), E1b (4000) and E1c (5000) are retired
+    "test": (6000, ["BOOKOS", "BOOKOSB", "BOOKOSI", "BOOKOSBI", "ARIALN", "ARIALNB", "ARIALNI", "ARIALNBI",
+                    "Candara", "Candarab", "Candarai", "Candaraz"]),
 }
 FACES = ["regular", "bold", "italic", "bold italic"]  # the order of each test family above
 ORDINARY = ["black", "coloured", "grey", "white_on_dark", "tinted", "footnote", "ocr_layer"]
@@ -53,7 +56,12 @@ def words_for(split):
 
 def random_word(rng, split):
     k = rng.random()
-    if k < 0.5:
+    if k < 0.12:  # short words, dates and initials
+        w = "".join(rng.choice(list("abcdefghijklmnopqrstuvwxyz")) for _ in range(rng.integers(1, 4)))
+    elif k < 0.15:  # links
+        w = "www." + "".join(rng.choice(SYL) for _ in range(rng.integers(2, 5))) + ".org/" + "-".join(
+            "".join(rng.choice(SYL) for _ in range(rng.integers(1, 4))) for _ in range(rng.integers(1, 4)))
+    elif k < 0.5:
         w = str(rng.choice(words_for(split)))
     elif k < 0.8:
         w = "".join(rng.choice(SYL) for _ in range(rng.integers(2, 5)))
@@ -62,6 +70,8 @@ def random_word(rng, split):
     else:
         w = "".join(rng.choice(SYL) for _ in range(2)) + "@" + "".join(rng.choice(SYL) for _ in range(2)) + ".com"
     k = rng.random()
+    if k > 0.88:  # punctuation touching the word
+        w = [w + ",", w + ".", w + ":", "(" + w + ")", "\u201c" + w + "\u201d", w + ";"][rng.integers(6)]
     return w.capitalize() if k < 0.25 else w.upper() if k < 0.35 else w
 
 
@@ -206,4 +216,4 @@ def make(style, split, index):
 
 
 def in_block(word):
-    return (word.box[1] + word.box[3]) / 2 < SPLIT_Y
+    return PAGE_H - (word.box[1] + word.box[3]) / 2 / SCALE < SPLIT_Y

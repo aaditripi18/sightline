@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -12,65 +14,128 @@ from sightline import crops, model as net
 from . import data, docs, ledger
 
 
+ADVERSARIAL = 64  # extra worst-case negatives per batch of 256
+LETTERS = {str.islower: "abcdefghijklmnopqrstuvwxyz", str.isupper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", str.isdigit: "0123456789"}
+
+
 def resize(a, w, h):
     return np.asarray(Image.fromarray(a).resize((w, h), Image.BILINEAR))
 
 
-def reframe(p, rng):
+def reframe(p, width, rng):
     """Fonts sit differently inside their line height: vary the letters' size and place."""
     sx, sy = rng.uniform(0.92, 1.08), rng.uniform(0.85, 1.5)
-    dx, dy = rng.uniform(-4, 4), rng.uniform(-3, 3)
-    cx, cy = crops.W / 2, crops.H / 2
-    return np.asarray(Image.fromarray(p).transform(
-        (crops.W, crops.H), Image.AFFINE, (sx, 0, cx - sx * cx + dx, 0, sy, cy - sy * cy + dy), Image.BILINEAR))
+    dx, dy = rng.uniform(-4, 4) * width / crops.W, rng.uniform(-3, 3)
+    cx, cy = width / 2, crops.H / 2
+    q = np.asarray(Image.fromarray(p[:, :width]).transform(
+        (width, crops.H), Image.AFFINE, (sx, 0, cx - sx * cx + dx, 0, sy, cy - sy * cy + dy), Image.BILINEAR))
+    out = np.zeros_like(p)
+    out[:, :width] = q
+    return out
 
 
-def visible(p, rng):
-    """Everyday variation: small print, box a little off, lighter ink."""
+def shade(width, rng, strength):
+    grid = rng.uniform(0, strength, (int(rng.integers(1, 4)), int(rng.integers(1, 6)))).astype(np.float32)
+    out = np.zeros((crops.H, crops.W), np.float32)
+    out[:, :width] = resize(grid, width, crops.H)
+    return out
+
+
+def visible(p, width, rng):
+    """Everyday variation: small print, box a little off, lighter ink, ruled lines, uneven background."""
     if rng.random() < 0.3:
         h = int(rng.integers(11, 24))
         p = resize(resize(p, h * 4, h), crops.W, crops.H)
     if rng.random() < 0.5:
-        p = np.roll(p, (int(rng.integers(-2, 3)), int(rng.integers(-4, 5))), (0, 1))
+        p = np.roll(p, (int(rng.integers(-2, 3)), int(rng.integers(-2, 3))), (0, 1))
     if rng.random() < 0.4:
         p = p * max(rng.uniform(0.35, 1), min(1, 0.3 / max(p.max(), 1e-3)))
+    if rng.random() < 0.15:  # an underline, a table border or a strike-through
+        p, ink = p.copy(), rng.uniform(0.2, 1)
+        if rng.random() < 0.6:
+            y = int(rng.integers(0, crops.H - 2))
+            p[y:y + int(rng.integers(1, 3)), :width] = ink
+        else:
+            x = int(rng.choice([0, max(width - 2, 0)]))
+            p[:, x:x + 2] = ink
+    if rng.random() < 0.1:
+        p = np.maximum(p, shade(width, rng, 0.25 * p.max()))
     return p
 
 
-def illegible(p, text, other, rng):
+def near_miss(text, rng):
+    """Same length and kind of characters, at least half of them changed."""
+    out = list(text)
+    places = [i for i, c in enumerate(text) if c.isalnum()]
+    count = max(1, int(np.ceil(len(places) * rng.uniform(0.5, 1))))
+    for i in rng.permutation(places)[:count]:
+        for kind, letters in LETTERS.items():
+            if kind(out[i]):
+                out[i] = str(rng.choice([c for c in letters if c != out[i]]))
+    return "".join(out)
+
+
+def illegible(p, text, width, rows, rng):
     """(pixels, claimed text) that do not belong together or cannot be read."""
     k = rng.random()
     if k < 0.5:
-        return visible(p, rng), other
+        other = near_miss(text, rng) if rng.random() < 0.5 else text
+        while other.lower() == text.lower():
+            other = rows[rng.integers(len(rows))].text
+        return visible(p, width, rng), other
     if k < 0.7:  # nothing there, or an edge or smooth shade that is not text
-        q = np.zeros_like(p)
-        if rng.random() < 0.6:
-            q = resize(rng.uniform(0, rng.uniform(0.02, 0.8), (int(rng.integers(1, 4)), int(rng.integers(1, 6)))).astype(np.float32), crops.W, crops.H)
-        return q, text
+        return (shade(width, rng, rng.uniform(0.02, 0.8)) if rng.random() < 0.6 else np.zeros_like(p)), text
     if k < 0.86:
         return p * (rng.uniform(0, 0.035) / max(p.max(), 1e-3)), text
-    q, keep = p.copy(), int(crops.W * rng.uniform(0.05, 0.4))
+    q, keep = p.copy(), max(1, int(width * rng.uniform(0.05, 0.4)))
     if rng.random() < 0.5:
         q[:, keep:] = 0
     else:
-        q[:, :-keep] = 0
+        q[:, :width - keep] = 0
     return q, text
 
 
 def make_batch(rows, index, rng):
     x, y = np.empty((len(index), 2, crops.H, crops.W), np.float32), np.empty(len(index), np.float32)
-    for i, (text, _, _, p) in enumerate(rows[j] for j in index):
-        p = reframe(p, rng).astype(np.float32) / 255
+    for i, row in enumerate(rows[j] for j in index):
+        text, width = row.text, row.width
+        p = reframe(row.pixels, width, rng).astype(np.float32) / 255
         y[i] = rng.random() < 0.5
         if y[i]:
-            p = visible(p, rng)
+            p = visible(p, width, rng)
         else:
-            other = text
-            while other.lower() == text.lower():
-                other = rows[rng.integers(len(rows))][0]
-            p, text = illegible(p, text, other, rng)
-        x[i, 0], x[i, 1] = p, crops.reference(text)
+            p, text = illegible(p, text, width, rows, rng)
+        x[i, 0], x[i, 1] = p, crops.reference(text, width)
     return x, y
+
+
+def worst_case(model, claimed, faint, steps, generator=None):
+    """Backgrounds tuned to be called legible though they cannot be read (projected gradient ascent).
+
+    `faint` holds a contrast limit per word. Where it is 0 the pattern may be strong but is
+    a 4 x 8 grid of smooth shades, too coarse to draw a letter.
+    """
+    n = len(claimed)
+    columns = (claimed.amax(dim=1, keepdim=True) > 0).flip(-1).float().cummax(-1).values.flip(-1).unsqueeze(1)  # inside the word's width
+    limit = faint.view(n, 1, 1, 1)
+    fine = torch.rand(n, 1, crops.H, crops.W, generator=generator)
+    coarse = torch.rand(n, 1, 4, 8, generator=generator)
+
+    def draw(fine, coarse):
+        smooth = torch.nn.functional.interpolate(coarse, (crops.H, crops.W), mode="bilinear")
+        return torch.cat([torch.where(limit > 0, fine * limit, smooth) * columns, claimed.unsqueeze(1)], 1)
+
+    was_training = model.training
+    model.eval()
+    for _ in range(steps):
+        fine.requires_grad_(), coarse.requires_grad_()
+        a, b = torch.autograd.grad(model(draw(fine, coarse)).sum(), (fine, coarse))
+        with torch.no_grad():
+            step = 2.5 / steps
+            fine = (fine + step * a.sign()).clamp(0, 1)
+            coarse = (coarse + step * b.sign()).clamp(0, 1)
+    model.train(was_training)
+    return draw(fine, coarse).detach()
 
 
 def main():
@@ -78,14 +143,16 @@ def main():
     a.add_argument("--pages", type=int, default=100)
     a.add_argument("--epochs", type=int, default=8)
     a.add_argument("--seed", type=int, default=0)
+    a.add_argument("--out", type=Path, default=net.WEIGHTS)
     a = a.parse_args()
     t0 = time.time()
     torch.set_num_threads(6)
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
+    pool = ThreadPoolExecutor(1)  # builds the next batch while this one trains
     got = data.pages(docs.ORDINARY, "train", a.pages)
     dev = data.pages(docs.ORDINARY, "dev", 40)
-    rows = [r for _, _, rs in got for r in rs]
+    rows = [r for _, _, rs in got for r in rs if crops.comparable(r.text)]
     print(f"{len(rows)} training words, {time.time() - t0:.0f}s", flush=True)
 
     model = net.VisibilityNet()
@@ -95,8 +162,16 @@ def main():
     for e in range(a.epochs):
         model.train()
         total = 0.0
-        for idx in rng.permutation(len(rows))[: len(rows) // 256 * 256].reshape(-1, 256):
-            x, y = (torch.from_numpy(z) for z in make_batch(rows, idx, rng))
+        batches = rng.permutation(len(rows))[: len(rows) // 256 * 256].reshape(-1, 256)
+        ahead = [pool.submit(make_batch, rows, batches[0], np.random.default_rng([a.seed, e, 0]))]
+        for i in range(len(batches)):
+            if i + 1 < len(batches):
+                ahead.append(pool.submit(make_batch, rows, batches[i + 1], np.random.default_rng([a.seed, e, i + 1])))
+            x, y = (torch.from_numpy(z) for z in ahead.pop(0).result())
+            if e:  # once the network knows something, attack it
+                faint = torch.where(torch.rand(ADVERSARIAL) < 0.5, 0.01 + 0.04 * torch.rand(ADVERSARIAL), 0.0)
+                x = torch.cat([x, worst_case(model, x[:ADVERSARIAL, 1], faint, 3)])
+                y = torch.cat([y, torch.zeros(ADVERSARIAL)])
             loss = torch.nn.functional.binary_cross_entropy_with_logits(model(x), y)
             opt.zero_grad()
             loss.backward()
@@ -106,16 +181,16 @@ def main():
         print(f"epoch {e + 1} loss {total / (len(rows) // 256):.4f} {time.time() - t0:.0f}s", flush=True)
 
     model.eval()
-    dev_rows = [r for _, _, rs in dev for r in rs]
+    dev_rows = [r for _, _, rs in dev for r in rs if crops.comparable(r.text)]
     p = data.probabilities(model, dev_rows)
     threshold = min(0.5, float(np.quantile(p, 0.005)))  # at most 0.5% false alarms on dev
     print(f"dev threshold {threshold:.4g}", flush=True)
-    net.save(model, threshold)
+    net.save(model, threshold, a.out)
     result = dict(train_words=len(rows), dev_words=len(dev_rows), threshold=threshold,
                   dev_false_alarm=float((p < threshold).mean()), parameters=sum(q.numel() for q in model.parameters()),
-                  seconds=round(time.time() - t0), model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest())
+                  seconds=round(time.time() - t0), model_sha256=hashlib.sha256(a.out.read_bytes()).hexdigest())
     print(result)
-    ledger.append("train", vars(a), result, hashlib.sha256("".join(h for _, h, _ in got).encode()).hexdigest())
+    ledger.append("train", {**vars(a), "out": a.out.name}, result, hashlib.sha256("".join(h for _, h, _ in got).encode()).hexdigest())
 
 
 if __name__ == "__main__":

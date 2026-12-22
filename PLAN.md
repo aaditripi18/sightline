@@ -117,3 +117,39 @@ E1's and E1b's verdicts stand.
 **2026-12-22, after E1c.** E1c ran once and H1c to H5c were all supported (lowest detection
 98.25%, false alarms 0.099% pooled and at most 0.13% in any face). The four real PDFs above
 now give no flags. A fifth one gives 9 flags in 738 words; it is development data too.
+
+On dev, short italic words were the main false alarm left, because every word was stretched
+to the same width. Turned pages and turned text were also read wrongly.
+
+**E1d, registered before its model is trained.** Changes: letters keep their natural
+proportions; turned pages and turned text are read upright; a lone symbol, or a word in a
+script the reference font cannot draw, is judged only by whether anything is drawn there.
+Training adds short words, links, punctuation, ruled lines and uneven backgrounds to the
+ordinary words. Its negatives add near-miss words (same length, at least half the characters
+changed) and worst-case backgrounds: faint patterns (contrast at most 0.05) and smooth 4 x 8
+shades, tuned by gradient ascent to fool the network. These are unreadable by construction and
+copy none of the ten techniques. The E1c test fonts join training. The test uses a new
+stream (6000), 60 pages per style, and Bookman Old Style, Arial Narrow and Candara in all
+four faces. Threshold rule, dev gate and decision rules as in E1c, now **H1d to H5d**.
+
+**E2, registered before any of its test documents is scanned.** Public PDFs from the IRS,
+NIST, NASA, the Federal Register and arXiv, listed with hashes in `data/real_pdfs.json`. Used:
+files that open without a password and have at least 20 words in their first 5 pages (the
+pages scanned). A file is dev if the first hex digit of its SHA-256 is 0 to 3, else test. Dev
+may be studied freely; the test files are scanned once, after dev work ends.
+
+An *alarm* is a hidden passage of at least 3 words in a row. A real file can hold hidden
+text of its own, so each alarm in an unaltered file is looked at on the rendered page, and is a
+false alarm if any word of it can be read there. Counts before and after this check are
+both reported.
+
+Planting: each test file gets one copy with a false fact of 8 words added to a blank
+part of its first page, by one of the ten techniques in turn. OCR comparison: RapidOCR
+reads the same page images; a word is hidden if no OCR word on that page matches it
+(similarity at least 0.8, or contained in an OCR string).
+
+- **H6** At most 0.5% of words in unaltered files are flagged.
+- **H7** At most 10% of unaltered files raise a false alarm.
+- **H8** At least 95% of planted files raise an alarm holding at least half of the planted words.
+- **H9** On the same files Sightline flags fewer words in unaltered files than the OCR
+  comparison, and takes at most a third of its time per page.

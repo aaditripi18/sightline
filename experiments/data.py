@@ -1,6 +1,7 @@
 """Pages to word images, on several cores."""
 import hashlib
 from concurrent.futures import ProcessPoolExecutor
+from typing import NamedTuple
 
 import numpy as np
 
@@ -12,13 +13,19 @@ from . import docs
 WORKERS = 6
 
 
+class Row(NamedTuple):
+    text: str
+    in_block: bool
+    rule: bool
+    pixels: np.ndarray
+    width: int
+
+
 def page_job(job):
     style, split, index = job
     blob = docs.make(style, split, index)
-    rows = []
-    for image, size, words in pdf.read(blob):
-        for w in words:
-            rows.append((w.text, docs.in_block(w), rule_flags(w, size), crops.pixels_u8(image, w.box, size[1], pdf.SCALE)))
+    rows = [Row(w.text, docs.in_block(w), rule_flags(w, image), *crops.pixels_u8(image, w))
+            for image, words in pdf.read(blob) for w in words]
     return style, hashlib.sha256(blob).hexdigest(), rows
 
 
@@ -29,7 +36,7 @@ def pages(styles, split, count, start=0):
 
 
 def pairs(rows):
-    return np.stack([np.stack([r[3].astype(np.float32) / 255, crops.reference(r[0])]) for r in rows])
+    return np.stack([np.stack([r.pixels.astype(np.float32) / 255, crops.reference(r.text, r.width)]) for r in rows])
 
 
 def probabilities(model, rows, chunk=1024):
