@@ -39,7 +39,7 @@ jobs:
         run: |
           python scripts/report.py
           python scripts/build_site.py
-          git diff --exit-code docs/RESULTS.md site/
+          git diff --exit-code README.md docs/RESULTS.md site/
       - name: Known advisories and a static scan
         if: ${{ !cancelled() }}
         run: |

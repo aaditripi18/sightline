@@ -93,12 +93,13 @@
   }
  ],
  "train": {
-  "train_words": 68360,
-  "dev_words": 28040,
+  "train_words": 95390,
+  "real_words": 23453,
+  "dev_words": 29029,
   "threshold": 0.5,
-  "dev_false_alarm": 0.0027817403708987162,
+  "dev_false_alarm": 0.0014812773433463089,
   "parameters": 235545,
-  "seconds": 1121,
-  "model_sha256": "bce3ccd664a48a29345496f758d3b0a3119f198cbe15bbb664215c4eb75c85de"
+  "seconds": 1255,
+  "model_sha256": "8686c7d5a6bc50221462697b111aa954ecf7caefa8ad9d061106f8d83215cc16"
  }
 }
