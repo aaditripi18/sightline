@@ -9,3 +9,4 @@ site/engine/ort*.mjs
 site/engine/pdfium.js
 .vercel/
 .env*
+.claude/

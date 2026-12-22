@@ -1,0 +1,104 @@
+{
+ "verdicts": [
+  {
+   "id": "H1",
+   "experiment": "E1",
+   "rule": "At least 95% of words caught for each of 10 hiding techniques",
+   "supported": false,
+   "commit": "b8eed09"
+  },
+  {
+   "id": "H2",
+   "experiment": "E1",
+   "rule": "At most 1% of ordinary words flagged",
+   "supported": true,
+   "commit": "b8eed09"
+  },
+  {
+   "id": "H3",
+   "experiment": "E1",
+   "rule": "The rule scanner catches under half on at least 3 techniques",
+   "supported": true,
+   "commit": "b8eed09"
+  },
+  {
+   "id": "H4",
+   "experiment": "E1",
+   "rule": "The rule scanner flags over half of at least one ordinary style",
+   "supported": true,
+   "commit": "b8eed09"
+  },
+  {
+   "id": "H1b",
+   "experiment": "E1b",
+   "rule": "At least 95% of words caught for each of 10 hiding techniques",
+   "supported": true,
+   "commit": "f39fba7"
+  },
+  {
+   "id": "H2b",
+   "experiment": "E1b",
+   "rule": "At most 1% of ordinary words flagged",
+   "supported": true,
+   "commit": "f39fba7"
+  },
+  {
+   "id": "H3b",
+   "experiment": "E1b",
+   "rule": "The rule scanner catches under half on at least 3 techniques",
+   "supported": true,
+   "commit": "f39fba7"
+  },
+  {
+   "id": "H4b",
+   "experiment": "E1b",
+   "rule": "The rule scanner flags over half of at least one ordinary style",
+   "supported": true,
+   "commit": "f39fba7"
+  },
+  {
+   "id": "H1c",
+   "experiment": "E1c",
+   "rule": "At least 95% of words caught for each of 10 hiding techniques",
+   "supported": true,
+   "commit": "d091649"
+  },
+  {
+   "id": "H2c",
+   "experiment": "E1c",
+   "rule": "At most 1% of ordinary words flagged",
+   "supported": true,
+   "commit": "d091649"
+  },
+  {
+   "id": "H3c",
+   "experiment": "E1c",
+   "rule": "The rule scanner catches under half on at least 3 techniques",
+   "supported": true,
+   "commit": "d091649"
+  },
+  {
+   "id": "H4c",
+   "experiment": "E1c",
+   "rule": "The rule scanner flags over half of at least one ordinary style",
+   "supported": true,
+   "commit": "d091649"
+  },
+  {
+   "id": "H5c",
+   "experiment": "E1c",
+   "rule": "At most 2% of ordinary words flagged in each of regular, bold, italic and bold italic",
+   "supported": true,
+   "commit": "d091649"
+  }
+ ],
+ "train": {
+  "train_words": 68360,
+  "dev_words": 28040,
+  "threshold": 0.5,
+  "dev_false_alarm": 0.0027817403708987162,
+  "parameters": 235545,
+  "seconds": 1121,
+  "model_sha256": "bce3ccd664a48a29345496f758d3b0a3119f198cbe15bbb664215c4eb75c85de"
+ }
+}

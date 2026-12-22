@@ -6,13 +6,26 @@ build-backend = "setuptools.build_meta"
 name = "sightline"
 dynamic = ["version"]
 description = "Find document text that an AI reads but a person cannot see."
+readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Aaditya Tripathi" }]
-dependencies = ["numpy", "pillow>=13.0", "pypdfium2", "torch"]
+keywords = ["prompt injection", "hidden text", "pdf", "llm security", "document ai", "deep learning"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy", "pillow>=13.0", "pypdfium2>=5", "torch"]
+
+[project.urls]
+Source = "https://github.com/aaditripi18/sightline"
 
 [project.optional-dependencies]
-dev = ["pytest", "reportlab", "fonttools"]
+web = ["playwright"]
+dev = ["pytest", "reportlab", "fonttools", "matplotlib", "playwright", "python-docx", "onnx", "onnxruntime"]
+ocr = ["rapidocr-onnxruntime"]  # only for the OCR comparison in experiments/e2.py
 
 [project.scripts]
 sightline = "sightline.cli:main"
