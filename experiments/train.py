@@ -14,7 +14,7 @@ from sightline import crops, model as net
 from . import data, docs, ledger
 
 
-ADVERSARIAL, STEPS = 96, 10  # extra worst-case negatives per batch of 256
+ADVERSARIAL, STEPS = 96, 8  # extra worst-case negatives per batch of 256
 LETTERS = {str.islower: "abcdefghijklmnopqrstuvwxyz", str.isupper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", str.isdigit: "0123456789"}
 
 
@@ -63,8 +63,8 @@ def visible(p, width, rng):
     return p
 
 
-def near_miss(text, rng, least=0.5):
-    """Same length and kind of characters, at least half of them (or `least`) changed."""
+def near_miss(text, rng, least=0.4):
+    """Same length and kind of characters, at least a share `least` of them changed."""
     out = list(text)
     places = [i for i, c in enumerate(text) if c.isalnum()]
     count = max(1, int(np.ceil(len(places) * rng.uniform(least, 1))))
@@ -80,7 +80,7 @@ def illegible(p, text, width, rows, rng):
     k = rng.random()
     if k < 0.5:
         n = sum(c.isalnum() for c in text)  # links are squeezed and single letters are small: practise both on swapped letters
-        other = near_miss(text, rng, 1 if n < 4 else 0.5) if rng.random() < (0.35 if n < 4 else 0.9 if n > 12 else 0.5) else text
+        other = near_miss(text, rng, 1 if n < 4 else 0.4) if rng.random() < (0.35 if n < 4 else 0.9 if n > 12 else 0.7) else text
         while other.lower() == text.lower():
             other = rows[rng.integers(len(rows))].text
         return visible(p, width, rng), other
@@ -148,7 +148,7 @@ def main():
     a.add_argument("--out", type=Path, default=net.WEIGHTS)
     a = a.parse_args()
     t0 = time.time()
-    torch.set_num_threads(8)
+    torch.set_num_threads(12)
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
     pool = ThreadPoolExecutor(1)  # builds the next batch while this one trains
