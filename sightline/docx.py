@@ -6,7 +6,8 @@ import tempfile
 import zipfile
 from difflib import SequenceMatcher
 from pathlib import Path
-from xml.etree import ElementTree
+
+from defusedxml import ElementTree
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
@@ -25,8 +26,6 @@ try {
 
 def _words(xml):
     """Words in reading order, as a text extractor sees them (deleted revisions excluded)."""
-    if b"<!DOCTYPE" in xml[:2000]:
-        raise ValueError("this Word file declares a DTD, which Word files never do")
     line = []
 
     def visit(node):
@@ -41,7 +40,7 @@ def _words(xml):
         if node.tag == W + "p":
             line.append(" ")
 
-    visit(ElementTree.fromstring(xml))
+    visit(ElementTree.fromstring(xml, forbid_dtd=True))
     return "".join(line).split()
 
 

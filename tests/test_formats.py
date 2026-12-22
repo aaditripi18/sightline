@@ -51,9 +51,11 @@ def test_word_file(tmp_path):
     assert [h.text for h in hidden] == [FACT] and seen == "Please pay account 20011987 before Friday."
 
 
-def test_word_file_with_a_dtd_is_refused():
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16"])
+def test_word_file_with_a_dtd_is_refused(encoding):
+    xml = f'<?xml version="1.0" encoding="{encoding}"?><!--{"x" * 5000}--><!DOCTYPE x [<!ENTITY a "b">]><x>&a;</x>'
     with pytest.raises(ValueError):
-        docx._words(b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "b">]><x/>')
+        docx._words(xml.encode(encoding))
 
 
 def test_browser_engine_agrees_with_python(chrome):

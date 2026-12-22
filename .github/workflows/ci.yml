@@ -47,5 +47,6 @@ jobs:
           "$RUNNER_TEMP/scan/bin/python" -m pip install --upgrade pip "setuptools>=84.1"
           "$RUNNER_TEMP/scan/bin/python" -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           "$RUNNER_TEMP/scan/bin/python" -m pip install . pip-audit bandit
-          "$RUNNER_TEMP/scan/bin/python" -m pip_audit --skip-editable --progress-spinner off
+          # CVE-2026-137940: Pillow's ImageMath on a crafted TIFF. No fixed version yet; Sightline uses neither.
+          "$RUNNER_TEMP/scan/bin/python" -m pip_audit --skip-editable --progress-spinner off --ignore-vuln CVE-2026-137940
           "$RUNNER_TEMP/scan/bin/python" -m bandit -q -r sightline -ll
