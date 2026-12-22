@@ -118,15 +118,16 @@ def readme(d):
     g, r, a, m, f, v = d["e1e"], d["e2"], d["e4b"], d["e5"]["rates"], d["e6"], d["verdicts"]
     zero = sum(g["rules"][t] < 0.5 for t in HIDDEN)
     raw, clean = (max(x[k]["hidden"] for x in m.values()) for k in ("as extracted", "cleaned"))
+    low = min(x["as extracted"]["hidden"] for x in m.values())
     web, word = (min(f[k][t] for t in f[k] if t in names) for k, names in (("web", WEB_HIDDEN), ("word", WORD_HIDDEN)))
     met = sum(x["supported"] for x in v)
     nasa = r["by_source"]["nasa"]["false_alarm_files"]
     lines = [
         f"- **Generated pages in unseen fonts:** at least {pct(min(g['network'][t] for t in HIDDEN))} of words caught for each of 10 hiding techniques, with {pct(g['pooled_false_alarm'], 2)} of ordinary words wrongly flagged. A scanner that checks colour, size, transparency and position caught under half on {zero} of the 10.",
         f"- **{r['files']} real public PDFs, {r['words']:,} words:** {pct(r['false_flag_rate'], 2)} of words wrongly flagged, a false alarm in {r['files_with_false_alarm']} files ({nasa} of them NASA reports, mostly old scans), and {r['planted_found']} of {r['planted']} planted false facts found. {r['files_with_alarm'] - r['files_with_false_alarm']} files already held text nobody can see.",
-        f"- **Local AI models repeat hidden text:** up to {pct(raw, 0)} of answers gave the hidden value; after cleaning, at most {pct(clean, 0)}.",
-        f"- **An attacker who has the network** got {pct(a['called_visible']['faint 0.05'])} (faint pattern) and {pct(a['called_visible']['smooth shades'])} (strong shades) of unreadable words past it, and {pct(a['called_visible']['shades and texture'])} when tuning against its contrast floors as well.",
-        f"- **Web pages and Word files:** at least {pct(web)} and {pct(word)} caught for each technique, with {pct(f['web_false_alarm'], 2)} and {pct(f['word_false_alarm'], 2)} of ordinary words flagged.",
+        f"- **Local AI models repeat hidden text:** given the raw text, {pct(low, 0)} to {pct(raw, 0)} of their answers were the hidden value. After cleaning, {"none were" if clean == 0 else f"at most {pct(clean, 0)} were"}.",
+        f"- **An attacker who has the network** got {pct(a['called_visible']['faint 0.05'], 0)} of unreadable words past it with a faint pattern and {pct(a['called_visible']['smooth shades'], 0)} with strong shades, but {pct(a['called_visible']['shades and texture'], 0)} with a mix tuned against its contrast floors as well.",
+        f"- **Web pages and Word files:** {"all 18 techniques caught in full" if min(web, word) == 1 else f"at least {pct(web)} and {pct(word)} caught for each technique"}, with {pct(f['web_false_alarm'], 2)} and {pct(f['word_false_alarm'], 2)} of ordinary words flagged.",
         "", f"{len(v)} rules, each committed before the run it judges: {met} met, {len(v) - met} not."]
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")

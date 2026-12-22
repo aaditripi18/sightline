@@ -16,6 +16,12 @@ VERDICTS = {
     "E1d": EVERY,
     "E3": {"H10": True},
     "E4": {"H11": False, "H12": False},
+    "E1e": {"H1": True, "H2": False, "H3": True, "H4": True, "H5": False},
+    "E3b": {"H10": True},
+    "E4b": {"H11": True, "H12": True, "H17": False},
+    "E2": {"H6": False, "H7": False, "H8": True, "H9": True},
+    "E5": {"H13": True, "H14": True},
+    "E6": {"H15": True, "H16": True},
 }
 
 
@@ -24,6 +30,14 @@ def test_verdicts_as_recorded():
     assert {r["experiment"]: r["results"]["verdicts"] for r in rows} == VERDICTS
     assert len(rows) == len(VERDICTS), "each test is recorded once"
     assert not any(r["dirty"] for r in rows)
+
+
+def test_shipped_network_is_the_measured_one():
+    import hashlib
+    from sightline import model
+    sha = hashlib.sha256(model.WEIGHTS.read_bytes()).hexdigest()
+    rows = [r for r in map(json.loads, open("results/ledger.jsonl", encoding="utf-8")) if r["experiment"] in ("E1e", "E2", "E3b", "E4b", "E5", "E6")]
+    assert len(rows) == 6 and all(r["config"]["model_sha256"] == sha for r in rows)
 
 
 def invoice(hidden):
