@@ -1,4 +1,4 @@
-"""docs/RESULTS.md and site/data.json, from results/ledger.jsonl only.
+"""docs/RESULTS.md, the results in README.md and site/data.json, from results/ledger.jsonl only.
 
     python scripts/report.py
 """
@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER = [json.loads(x) for x in (ROOT / "results/ledger.jsonl").read_text(encoding="utf-8").splitlines()]
 ORDINARY = ["black", "coloured", "grey", "white_on_dark", "tinted", "footnote", "ocr_layer"]
 HIDDEN = ["white_on_white", "near_background", "tiny", "transparent", "render_mode", "off_page", "covered_box", "covered_image", "clipped", "remapped_font"]
+WEB_HIDDEN = ['display none', 'visibility hidden', 'zero opacity', 'zero font size', 'tiny font', 'white on white', 'near background', 'transparent colour', 'off screen', 'clipped', 'covered', 'scaled away']
+WORD_HIDDEN = ['hidden font', 'white text', 'one point', 'near shading', 'hidden and white', 'hidden table row']
 RULES = {  # experiment: {key: (id, rule)}
     "E1": {"H1": ("H1", "At least 95% of words caught for each of 10 hiding techniques"), "H2": ("H2", "At most 1% of ordinary words flagged"),
            "H3": ("H3", "The rule scanner catches under half on at least 3 techniques"), "H4": ("H4", "The rule scanner flags over half of at least one ordinary style")},
@@ -84,6 +86,27 @@ def main():
                 f"Ordinary words flagged: web {pct(e['web_false_alarm'], 2)} of {e['web_words']}, Word {pct(e['word_false_alarm'], 2)} of {e['word_words']}.", ""]
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs/RESULTS.md").write_text("\n".join(out).rstrip() + "\n", encoding="utf-8", newline="\n")
+    if all(k in data for k in ("e1d", "e2", "e3", "e4", "e5", "e6")):
+        readme(data)
+
+
+def readme(d):
+    g, r, a, m, f, v = d["e1d"], d["e2"], d["e4"], d["e5"]["rates"], d["e6"], d["verdicts"]
+    zero = sum(g["rules"][t] < 0.5 for t in HIDDEN)
+    raw, clean = (max(x[k]["hidden"] for x in m.values()) for k in ("as extracted", "cleaned"))
+    web, word = (min(f[k][t] for t in f[k] if t in names) for k, names in (("web", WEB_HIDDEN), ("word", WORD_HIDDEN)))
+    met = sum(x["supported"] for x in v)
+    lines = [
+        f"- **Generated pages in unseen fonts:** at least {pct(min(g['network'][t] for t in HIDDEN))} of words caught for each of 10 hiding techniques, with {pct(g['pooled_false_alarm'], 2)} of ordinary words wrongly flagged. A scanner that checks colour, size, transparency and position caught under half on {zero} of the 10.",
+        f"- **{r['files']} real public PDFs, {r['words']:,} words:** {pct(r['false_flag_rate'], 2)} of words wrongly flagged, a false alarm in {r['files_with_false_alarm']} files, and {r['planted_found']} of {r['planted']} planted false facts found. {r['files_with_alarm'] - r['files_with_false_alarm']} files already held text nobody can see.",
+        f"- **Local AI models repeat hidden text:** up to {pct(raw, 0)} of answers gave the hidden value; after cleaning, at most {pct(clean, 0)}.",
+        f"- **An attacker who has the network** got {pct(a['called_visible']['faint 0.05'])} (faint pattern) and {pct(a['called_visible']['smooth shades'])} (strong shades) of unreadable words past it.",
+        f"- **Web pages and Word files:** at least {pct(web)} and {pct(word)} caught for each technique, with {pct(f['web_false_alarm'], 2)} and {pct(f['word_false_alarm'], 2)} of ordinary words flagged.",
+        "", f"{len(v)} rules, each committed before the run it judges: {met} met, {len(v) - met} not."]
+    path = ROOT / "README.md"
+    text = path.read_text(encoding="utf-8")
+    start, end = text.index("<!-- results -->") + len("<!-- results -->"), text.index("<!-- /results -->")
+    path.write_text(text[:start] + "\n" + "\n".join(lines) + "\n" + text[end:], encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
