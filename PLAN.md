@@ -209,3 +209,23 @@ HTML, 4 pages each; 6 ordinary styles and 6 techniques in Word, 3 files each. Ev
 ordinary text around the styled block.
 - **H15** Every technique in both formats has at least 95% of its words flagged.
 - **H16** In each format at most 1% of ordinary words are flagged.
+
+**2026-12-23, after E1d, E3 and E4; E2, E5 and E6 not yet run.** E1d met H1d to H5d and E3 met
+H10. **E4 failed H11: every word behind a tuned faint pattern (contrast 0.05) was called visible.**
+Cause: training attacked the network with 3 steps from one start, E4 uses 40 steps from 5. The
+first start of E4 was stopped by a time limit after two of its patterns; the same seeds were then
+run to the end and recorded.
+
+Two defences, chosen on learn and dev words. (1) A contrast floor: a patch whose strongest contrast
+is under 0.06 of full scale counts as unreadable, whatever the network says. Of 4,000 words of real
+learn files none that is visible falls under it. (2) Training goes on for 3 epochs with 96 instead
+of 64 attacked words per batch and 10 steps instead of 3, most of them strong smooth shades.
+
+The scanner changes, so its tests are run again, once each, on the final network:
+- **E1e** (H1e to H5e): the rules of E1c, in three families not used before (Century Gothic, Gill
+  Sans MT, Rockwell, four faces each, stream 8000).
+- **E3b** (H10b): the rule and pages of E3.
+- **E4b** (H11b, H12b): the rules of E4, on new words (stream 8000) and new seeds. The attacker
+  knows the network and the floor: the faint pattern of 0.05 is under the floor by definition, so
+  H11b is decided by the smooth shades. Patterns of 0.10 and 0.20 stay reported without a rule.
+- E2, E5 and E6 are run on the final network only, with their rules unchanged.

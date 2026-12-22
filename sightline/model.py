@@ -6,6 +6,7 @@ import torch
 from torch import nn
 
 WEIGHTS = Path(__file__).parent / "model.pt"
+FAINTEST = 0.06  # patches with less contrast than this (of full scale) cannot be read, whatever the network says
 
 
 def block(a, b):
@@ -37,9 +38,19 @@ def load(path=WEIGHTS):
     return model.eval(), blob["threshold"]
 
 
+class Reader(nn.Module):
+    """The network and the contrast floor: the probability that a person can read each word."""
+    def __init__(self, model):
+        super().__init__()
+        self.model = model
+
+    def forward(self, x):
+        return torch.sigmoid(self.model(x)) * (x[:, 0].amax(dim=(1, 2)) >= FAINTEST)
+
+
 @torch.no_grad()
 def visible_probability(model, pairs, batch=512):
     if not len(pairs):
         return np.zeros(0)
     x = torch.from_numpy(np.asarray(pairs, dtype=np.float32))
-    return torch.cat([torch.sigmoid(model(b)) for b in x.split(batch)]).numpy()
+    return torch.cat([Reader(model)(b) for b in x.split(batch)]).numpy()

@@ -60,7 +60,7 @@ def main():
             print(f"{s:>9} pt   ", *[f"{c['flagged']:6.1%}" for c in cells if c["size"] == s and c["dark"] == dark])
     verdicts = judge(cells)
     print(verdicts)
-    ledger.append("E3", dict(model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()), dict(cells=cells, verdicts=verdicts), "generated, streams 7300")
+    ledger.append("E3b", dict(model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()), dict(cells=cells, verdicts=verdicts), "generated, streams 7300")
 
 
 if __name__ == "__main__":

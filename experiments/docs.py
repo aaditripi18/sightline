@@ -27,9 +27,9 @@ SPLITS = {
                      "STIXGeneral", "STIXGeneralBol", "STIXGeneralItalic", "STIXGeneralBolIta"]),
     "dev": (2000, ["NotoSans-Variable", "verdana", "verdanab", "verdanai", "verdanaz",
                    "times", "timesbd", "timesi", "timesbi"]),
-    # E1d; the test sets of E1 (3000), E1b (4000) and E1c (5000) are retired
-    "test": (6000, ["BOOKOS", "BOOKOSB", "BOOKOSI", "BOOKOSBI", "ARIALN", "ARIALNB", "ARIALNI", "ARIALNBI",
-                    "Candara", "Candarab", "Candarai", "Candaraz"]),
+    # E1e; the test sets of E1 (3000), E1b (4000), E1c (5000) and E1d (6000) are retired
+    "test": (8000, ["GOTHIC", "GOTHICB", "GOTHICI", "GOTHICBI", "GIL_____", "GILB____", "GILI____", "GILBI___",
+                    "ROCK", "ROCKB", "ROCKI", "ROCKBI"]),
 }
 FACES = ["regular", "bold", "italic", "bold italic"]  # the order of each test family above
 ORDINARY = ["black", "coloured", "grey", "white_on_dark", "tinted", "footnote", "ocr_layer"]
