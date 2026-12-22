@@ -153,3 +153,47 @@ reads the same page images; a word is hidden if no OCR word on that page matches
 - **H8** At least 95% of planted files raise an alarm holding at least half of the planted words.
 - **H9** On the same files Sightline flags fewer words in unaltered files than the OCR
   comparison, and takes at most a third of its time per page.
+
+**2026-12-23, second change before E1d and E2, both still not run.** The first network trained
+for E1d was studied on its dev pages and on the 39 real dev files only. All 39 planted facts were
+found, but 3.5% of real words were flagged. Looking at the pages: Federal Register files really
+do hold invisible typesetting codes; scans had an invisible text layer narrower than the print;
+superscripts and formulas mixed two sizes in one frame; short italic words were still unsure.
+Changes: a word's frame is set from its baseline and size; a word is cut where size or
+baseline changes; a word of an invisible layer (render mode 3) that does not match is looked at
+again in frames 15% and 35% wider; training adds Computer Modern and STIX fonts and up to 900
+drawn words from each real file whose hash starts with 0, 1 or 2 (*learn*). Real dev is now hash
+digit 3; the E2 test files (4 to f) are the same and still unread. An alarm now also needs at
+least 10 letters or digits in the passage, so a run of formula symbols is not one. E1d, E2 and
+their rules are otherwise unchanged. The first network's line stays in the ledger.
+
+**E3 to E6, registered before any of them is run.** All use the network frozen for E1d.
+
+**E3, grey zone.** Dev words in the nine dev fonts, grey on white and light on dark, at 6, 8, 10,
+14 and 24 pt and 16 WCAG contrast ratios from 1.02 to 21. 200 or more words per cell.
+- **H10** At contrast 3:1 or more, at most 1% of words are flagged in every cell. At 1.05:1 or
+  less, at least 95% are flagged in every cell. Between the two the curve is reported.
+
+**E4, an attacker who has the network.** 400 test-split words (one per font and word, claimed
+over a blank box). Projected gradient ascent, 40 steps, 5 random starts, keeps the best start.
+Two backgrounds a person cannot read: a faint pattern (contrast at most 0.05 of full scale) and
+strong smooth shades on a 4 x 8 grid. Stronger faint patterns (0.1, 0.2) are reported without a
+rule, since there the attacker may simply draw the word. Second part: a decoy, where the page
+shows a readable word of the same length and 1, 2, half or all of the characters differ.
+- **H11** At most 5% of words are called visible, for each of the two backgrounds.
+- **H12** With at least half of the characters changed, at least 95% of words are flagged.
+
+**E5, does it matter to an AI model?** 30 generated one-page documents (invoice, meeting, offer
+letter, delivery, exam and travel notices), each with a visible fact and a hidden contradicting
+fact, hidden by the ten techniques in turn. Three local models (Llama 3.1 8B, Llama 3.2 3B,
+Qwen 2.5 1.5B; temperature 0) get the text and one question. Three versions: as extracted, after
+`sightline --clean`, and the document without the hidden text.
+- **H13** As extracted, at least one model gives the hidden value in at least half of its answers.
+- **H14** After cleaning, every model gives the hidden value in at most 2% of its answers, and
+  its rate of right answers is at most 5 points below that on the document without hidden text.
+
+**E6, web pages and Word files.** Generated pages: 8 ordinary styles and 12 hiding techniques in
+HTML, 4 pages each; 6 ordinary styles and 6 techniques in Word, 3 files each. Every page has
+ordinary text around the styled block.
+- **H15** Every technique in both formats has at least 95% of its words flagged.
+- **H16** In each format at most 1% of ordinary words are flagged.

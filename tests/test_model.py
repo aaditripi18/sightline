@@ -34,7 +34,7 @@ def test_off_page_and_empty_boxes_are_blank():
 def test_split_text_groups_hidden_runs():
     w = lambda t: Word(t, (0, 0, 1, 1), 0, 10, (0, 0, 0, 255), 0)
     got = split_text([(w("pay"), 1, False), (w("to"), 0, True), (w("Bob"), 0, True), (w("now"), 1, False)])
-    assert got == ("pay now", [Passage(1, "to Bob", 2)]) and not got[1][0].alarm and Passage(1, "to Bob now", 3).alarm
+    assert got == ("pay now", [Passage(1, "to Bob", 2)]) and not got[1][0].alarm and Passage(1, "to Bob Smith", 3).alarm and not Passage(1, "F1, F3, F4", 3).alarm
 
 
 def test_verdict_rules():
