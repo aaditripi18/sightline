@@ -113,3 +113,7 @@ threshold rule, dev gate and decision rules are those of E1b, now **H1c to H4c**
 - **H5c** False alarms are at most 2% in each of the four faces, pooled over the 7 styles.
 
 E1's and E1b's verdicts stand.
+
+**2026-12-22, after E1c.** E1c ran once and H1c to H5c were all supported (lowest detection
+98.25%, false alarms 0.099% pooled and at most 0.13% in any face). The four real PDFs above
+now give no flags. A fifth one gives 9 flags in 738 words; it is development data too.
