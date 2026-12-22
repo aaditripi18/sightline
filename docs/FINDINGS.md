@@ -26,7 +26,12 @@ puts it.
 4. **An attacker with the network (E4).** This was the largest failure. A faint pattern tuned for 40
    steps passed as visible every time, strong smooth shades 84% of the time, and words with half
    their letters changed were caught 94.5% of the time against a rule of 95%. Training had only used
-   attacks of 3 steps. Two changes followed: contrast under 6% of full scale always counts as
-   unreadable, and training uses longer attacks and more near-miss words.
+   attacks of 3 steps. Longer attacks in training alone were not enough: shades still passed 61% of
+   the time on development words. What closed it was a fact about letters. They need contrast with
+   what is right next to them, and smooth shading has none. Two floors now apply whatever the network
+   says: letter-scale contrast of at least 5% of full scale, and at least 20% of the patch's own peak.
+   None of 53,790 readable words in real development files falls under either. Because floors decide
+   those two attacks almost alone, a harder one was added (H17): shades mixed with faint texture,
+   tuned against the network and both floors together.
 
 <!-- final -->

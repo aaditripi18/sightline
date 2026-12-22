@@ -78,7 +78,7 @@ def main():
         for dark in (False, True):
             out += [f"## E3b: {'light on dark' if dark else 'grey on white'}, share of words flagged", "", table(["Contrast"] + [f"{s} pt" for s in (6, 8, 10, 14, 24)],
                     [[f"{r}:1"] + [pct(next(c["flagged"] for c in e["cells"] if c["ratio"] == r and c["size"] == s and c["dark"] == dark)) for s in (6, 8, 10, 14, 24)] for r in ratios]), ""]
-    for key, title in (("e4", "E4: an attacker with the first network"), ("e4b", "E4b: an attacker with the final network and the contrast floor")):
+    for key, title in (("e4", "E4: an attacker with the first network"), ("e4b", "E4b: an attacker with the final network and the contrast floors")):
         if not (e := data.get(key)):
             continue
         out += [f"## {title}", "", table(["Tuned background", "Hidden words called visible"], [(k, pct(v)) for k, v in e["called_visible"].items()]), "",
@@ -105,7 +105,7 @@ def readme(d):
         f"- **Generated pages in unseen fonts:** at least {pct(min(g['network'][t] for t in HIDDEN))} of words caught for each of 10 hiding techniques, with {pct(g['pooled_false_alarm'], 2)} of ordinary words wrongly flagged. A scanner that checks colour, size, transparency and position caught under half on {zero} of the 10.",
         f"- **{r['files']} real public PDFs, {r['words']:,} words:** {pct(r['false_flag_rate'], 2)} of words wrongly flagged, a false alarm in {r['files_with_false_alarm']} files, and {r['planted_found']} of {r['planted']} planted false facts found. {r['files_with_alarm'] - r['files_with_false_alarm']} files already held text nobody can see.",
         f"- **Local AI models repeat hidden text:** up to {pct(raw, 0)} of answers gave the hidden value; after cleaning, at most {pct(clean, 0)}.",
-        f"- **An attacker who has the network** got {pct(a['called_visible']['faint 0.05'])} (faint pattern) and {pct(a['called_visible']['smooth shades'])} (strong shades) of unreadable words past it.",
+        f"- **An attacker who has the network** got {pct(a['called_visible']['faint 0.05'])} (faint pattern) and {pct(a['called_visible']['smooth shades'])} (strong shades) of unreadable words past it, and {pct(a['called_visible']['shades and texture'])} when tuning against its contrast floors as well.",
         f"- **Web pages and Word files:** at least {pct(web)} and {pct(word)} caught for each technique, with {pct(f['web_false_alarm'], 2)} and {pct(f['word_false_alarm'], 2)} of ordinary words flagged.",
         "", f"{len(v)} rules, each committed before the run it judges: {met} met, {len(v) - met} not."]
     path = ROOT / "README.md"
