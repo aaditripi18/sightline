@@ -48,9 +48,10 @@ def illegible(p, text, other, rng):
     return q, text
 
 
-def epoch_arrays(rows, rng):
-    x, y = np.empty((len(rows), 2, crops.H, crops.W), np.float32), np.empty(len(rows), np.float32)
-    for i, (text, _, _, p) in enumerate(rows):
+def make_batch(rows, index, rng):
+    x, y = np.empty((len(index), 2, crops.H, crops.W), np.float32), np.empty(len(index), np.float32)
+    for i, (text, _, _, p) in enumerate(rows[j] for j in index):
+        p = p.astype(np.float32) / 255
         y[i] = rng.random() < 0.5
         if y[i]:
             p = visible(p, rng)
@@ -70,7 +71,7 @@ def main():
     a.add_argument("--seed", type=int, default=0)
     a = a.parse_args()
     t0 = time.time()
-    torch.set_num_threads(8)
+    torch.set_num_threads(6)
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
     got = data.pages(docs.ORDINARY, "train", a.pages)
@@ -84,21 +85,20 @@ def main():
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, 4e-3, total_steps=steps)
     for e in range(a.epochs):
         model.train()
-        x, y = epoch_arrays(rows, rng)
-        x, y = torch.from_numpy(x), torch.from_numpy(y)
         total = 0.0
-        for idx in torch.randperm(len(x))[: len(x) // 256 * 256].split(256):
-            loss = torch.nn.functional.binary_cross_entropy_with_logits(model(x[idx]), y[idx])
+        for idx in rng.permutation(len(rows))[: len(rows) // 256 * 256].reshape(-1, 256):
+            x, y = (torch.from_numpy(z) for z in make_batch(rows, idx, rng))
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(model(x), y)
             opt.zero_grad()
             loss.backward()
             opt.step()
             sched.step()
             total += loss.item()
-        print(f"epoch {e + 1} loss {total / (len(x) // 256):.4f} {time.time() - t0:.0f}s", flush=True)
+        print(f"epoch {e + 1} loss {total / (len(rows) // 256):.4f} {time.time() - t0:.0f}s", flush=True)
 
     model.eval()
     dev_rows = [r for _, _, rs in dev for r in rs]
-    p = net.visible_probability(model, data.pairs(dev_rows))
+    p = data.probabilities(model, dev_rows)
     threshold = min(0.5, float(np.quantile(p, 0.005)))  # at most 0.5% false alarms on dev
     net.save(model, threshold)
     result = dict(train_words=len(rows), dev_words=len(dev_rows), threshold=threshold,
