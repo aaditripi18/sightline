@@ -37,9 +37,11 @@ def test_split_text_groups_hidden_runs():
 def test_verdict_rules():
     good = {**{s: 0.0 for s in docs.ORDINARY}, **{s: 1.0 for s in docs.HIDDEN}}
     rules = {**good, "ocr_layer": 1.0, "clipped": 0, "covered_box": 0, "covered_image": 0}
-    assert all(e1.judge(good, rules, 0.01).values())
-    assert not e1.judge({**good, "tiny": 0.949}, rules, 0.0)["H1"]
-    assert not e1.judge(good, good, 0.011)["H2"] and not e1.judge(good, good, 0)["H3"]
+    faces = dict.fromkeys(docs.FACES, 0.02)
+    assert all(e1.judge(good, rules, 0.01, faces).values())
+    assert not e1.judge({**good, "tiny": 0.949}, rules, 0.0, faces)["H1"]
+    assert not e1.judge(good, good, 0.011, faces)["H2"] and not e1.judge(good, good, 0, faces)["H3"]
+    assert not e1.judge(good, rules, 0.0, {**faces, "bold": 0.021})["H5"]
 
 
 def test_reframe_moves_letters_but_keeps_them():

@@ -16,10 +16,17 @@ from sightline.crops import FONTS
 
 SPLITS = {
     "train": (1000, ["DejaVuSans", "LiberationSans-Regular", "LiberationSerif-Regular", "LiberationMono-Regular",
-                     "Inter-Variable", "Roboto-Variable", "IBMPlexMono-Regular"]),
-    "dev": (2000, ["NotoSans-Variable", "verdana", "times"]),
-    "test": (4000, ["georgia", "calibri", "consola"]),  # E1b; the E1 test set is retired
+                     "Inter-Variable", "Roboto-Variable", "IBMPlexMono-Regular",
+                     "arialbd", "ariali", "arialbi", "segoeuib", "segoeuii", "segoeuiz", "courbd", "couri", "courbi",
+                     "georgia", "georgiab", "georgiai", "georgiaz", "calibri", "calibrib", "calibrii", "calibriz",
+                     "consola", "consolab", "consolai", "consolaz"]),
+    "dev": (2000, ["NotoSans-Variable", "verdana", "verdanab", "verdanai", "verdanaz",
+                   "times", "timesbd", "timesi", "timesbi"]),
+    # E1c; the test sets of E1 (3000) and E1b (4000) are retired
+    "test": (5000, ["trebuc", "trebucbd", "trebucit", "trebucbi", "pala", "palab", "palai", "palabi",
+                    "constan", "constanb", "constani", "constanz", "corbel", "corbelb", "corbeli", "corbelz"]),
 }
+FACES = ["regular", "bold", "italic", "bold italic"]  # the order of each test family above
 ORDINARY = ["black", "coloured", "grey", "white_on_dark", "tinted", "footnote", "ocr_layer"]
 HIDDEN = ["white_on_white", "near_background", "tiny", "transparent", "render_mode", "off_page",
           "covered_box", "covered_image", "clipped", "remapped_font"]
@@ -54,7 +61,8 @@ def random_word(rng, split):
         w = str(rng.integers(10, 10 ** int(rng.integers(3, 8))))
     else:
         w = "".join(rng.choice(SYL) for _ in range(2)) + "@" + "".join(rng.choice(SYL) for _ in range(2)) + ".com"
-    return w.capitalize() if rng.random() < 0.25 else w
+    k = rng.random()
+    return w.capitalize() if k < 0.25 else w.upper() if k < 0.35 else w
 
 
 def font_path(name):
