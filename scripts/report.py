@@ -11,6 +11,7 @@ ORDINARY = ["black", "coloured", "grey", "white_on_dark", "tinted", "footnote", 
 HIDDEN = ["white_on_white", "near_background", "tiny", "transparent", "render_mode", "off_page", "covered_box", "covered_image", "clipped", "remapped_font"]
 WEB_HIDDEN = ['display none', 'visibility hidden', 'zero opacity', 'zero font size', 'tiny font', 'white on white', 'near background', 'transparent colour', 'off screen', 'clipped', 'covered', 'scaled away']
 WORD_HIDDEN = ['hidden font', 'white text', 'one point', 'near shading', 'hidden and white', 'hidden table row']
+SOURCES = {"irs": "IRS forms and guides", "nist": "NIST standards", "fedreg": "Federal Register", "arxiv": "arXiv papers", "nasa": "NASA reports, many of them old scans"}
 RULES = {  # experiment: {key: (id, rule)}
     "E1": {"H1": ("H1", "At least 95% of words caught for each of 10 hiding techniques"), "H2": ("H2", "At most 1% of ordinary words flagged"),
            "H3": ("H3", "The rule scanner catches under half on at least 3 techniques"), "H4": ("H4", "The rule scanner flags over half of at least one ordinary style")},
@@ -45,6 +46,20 @@ def verdicts():
     return out
 
 
+def by_source():
+    """E2 split by publisher, made after the verdict: files, words, wrong flags, files with a false alarm, files with truly hidden text."""
+    got = json.loads((ROOT / "results/e2_files.json").read_text(encoding="utf-8"))["clean"]
+    seen = json.loads((ROOT / "results/e2_checked.json").read_text(encoding="utf-8"))
+    out = {}
+    for r in got:
+        x = out.setdefault(r["file"].split("-")[0], dict(files=0, words=0, wrong=0, false_alarm_files=0, hidden_files=0))
+        readable = [seen[f"{r['file']}-{i}"] for i in range(len(r["alarms"]))]
+        unseen = sum(len(a["text"].split()) for a, ok in zip(r["alarms"], readable) if not ok)
+        for k, v in dict(files=1, words=r["words"], wrong=r["flagged"] - unseen, false_alarm_files=any(readable), hidden_files=unseen > 0).items():
+            x[k] += v
+    return out
+
+
 def pct(x, digits=1):
     return f"{100 * x:.{digits}f}%"
 
@@ -56,6 +71,8 @@ def table(head, rows):
 def main():
     data = {k.lower(): last(k)["results"] for k in ("E1e", "E2", "E3b", "E4", "E4b", "E5", "E6") if last(k)}
     data["verdicts"] = verdicts()
+    if "e2" in data:
+        data["e2"]["by_source"] = by_source()
     data["train"] = last("train")["results"]
     (ROOT / "site/data.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n")
     nice = lambda s: s.replace("_", " ")
@@ -72,7 +89,9 @@ def main():
             ("Wrong flags", f"{e['false_flags']} ({pct(e['false_flag_rate'], 2)})", ""),
             ("Seconds per page", f"{e['seconds'] / e['pages']:.2f}", f"{e['ocr_seconds'] / e['pages']:.2f}"),
             ("Files with an alarm", f"{e['files_with_alarm']} of {e['files']}", ""), ("Files with a false alarm, after looking", f"{e['files_with_false_alarm']} of {e['files']}", ""),
-            ("Planted facts found", f"{e['planted_found']} of {e['planted']}", "")]), "", "Found by technique: " + ", ".join(f"{nice(k)} {v}" for k, v in e["by_technique"].items()) + ".", ""]
+            ("Planted facts found", f"{e['planted_found']} of {e['planted']}", "")]), "", "Found by technique: " + ", ".join(f"{nice(k)} {v}" for k, v in e["by_technique"].items()) + ".", "",
+                "By publisher (a breakdown made after the verdict):", "", table(["Publisher", "Files", "Words", "Wrongly flagged", "Files with a false alarm", "Files with truly hidden text"],
+                [(SOURCES[k], x["files"], x["words"], pct(x["wrong"] / x["words"], 2), x["false_alarm_files"], x["hidden_files"]) for k, x in e["by_source"].items()]), ""]
     if e := data.get("e3b"):
         ratios = sorted({c["ratio"] for c in e["cells"]})
         for dark in (False, True):
@@ -101,9 +120,10 @@ def readme(d):
     raw, clean = (max(x[k]["hidden"] for x in m.values()) for k in ("as extracted", "cleaned"))
     web, word = (min(f[k][t] for t in f[k] if t in names) for k, names in (("web", WEB_HIDDEN), ("word", WORD_HIDDEN)))
     met = sum(x["supported"] for x in v)
+    nasa = r["by_source"]["nasa"]["false_alarm_files"]
     lines = [
         f"- **Generated pages in unseen fonts:** at least {pct(min(g['network'][t] for t in HIDDEN))} of words caught for each of 10 hiding techniques, with {pct(g['pooled_false_alarm'], 2)} of ordinary words wrongly flagged. A scanner that checks colour, size, transparency and position caught under half on {zero} of the 10.",
-        f"- **{r['files']} real public PDFs, {r['words']:,} words:** {pct(r['false_flag_rate'], 2)} of words wrongly flagged, a false alarm in {r['files_with_false_alarm']} files, and {r['planted_found']} of {r['planted']} planted false facts found. {r['files_with_alarm'] - r['files_with_false_alarm']} files already held text nobody can see.",
+        f"- **{r['files']} real public PDFs, {r['words']:,} words:** {pct(r['false_flag_rate'], 2)} of words wrongly flagged, a false alarm in {r['files_with_false_alarm']} files ({nasa} of them NASA reports, mostly old scans), and {r['planted_found']} of {r['planted']} planted false facts found. {r['files_with_alarm'] - r['files_with_false_alarm']} files already held text nobody can see.",
         f"- **Local AI models repeat hidden text:** up to {pct(raw, 0)} of answers gave the hidden value; after cleaning, at most {pct(clean, 0)}.",
         f"- **An attacker who has the network** got {pct(a['called_visible']['faint 0.05'])} (faint pattern) and {pct(a['called_visible']['smooth shades'])} (strong shades) of unreadable words past it, and {pct(a['called_visible']['shades and texture'])} when tuning against its contrast floors as well.",
         f"- **Web pages and Word files:** at least {pct(web)} and {pct(word)} caught for each technique, with {pct(f['web_false_alarm'], 2)} and {pct(f['word_false_alarm'], 2)} of ordinary words flagged.",
