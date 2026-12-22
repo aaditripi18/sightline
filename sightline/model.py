@@ -6,7 +6,9 @@ import torch
 from torch import nn
 
 WEIGHTS = Path(__file__).parent / "model.pt"
-FAINTEST = 0.06  # patches with less contrast than this (of full scale) cannot be read, whatever the network says
+# Whatever the network says, letters need contrast with what is right next to them:
+FAINTEST = 0.05  # at least this much of full scale,
+SOFTEST = 0.2  # and at least this share of the strongest contrast in the patch (smooth shading has none)
 
 
 def block(a, b):
@@ -38,14 +40,26 @@ def load(path=WEIGHTS):
     return model.eval(), blob["threshold"]
 
 
+def letter_contrast(x):
+    """Contrast between pixels and their 5 x 5 neighbourhood, mean of the 8 strongest: of full scale, and of the patch's peak."""
+    seen = x[:, :1]
+    ink = (x[:, 1:2].amax(dim=2, keepdim=True) > 0).float()
+    inside = (torch.cumsum(ink.flip(-1), -1).flip(-1) > 0).float().expand_as(seen)  # up to the end of the word
+    pool = nn.functional.avg_pool2d
+    near = pool(seen * inside, 5, 1, 2) / pool(inside, 5, 1, 2).clamp(min=1e-6)
+    local = ((seen - near).abs() * inside).flatten(1).topk(8).values.mean(1)
+    return local, local / seen.flatten(1).amax(1).clamp(min=8 / 255)
+
+
 class Reader(nn.Module):
-    """The network and the contrast floor: the probability that a person can read each word."""
+    """The network and the two contrast floors: the probability that a person can read each word."""
     def __init__(self, model):
         super().__init__()
         self.model = model
 
     def forward(self, x):
-        return torch.sigmoid(self.model(x)) * (x[:, 0].amax(dim=(1, 2)) >= FAINTEST)
+        local, share = letter_contrast(x)
+        return torch.sigmoid(self.model(x)) * (local >= FAINTEST) * (share >= SOFTEST)
 
 
 @torch.no_grad()

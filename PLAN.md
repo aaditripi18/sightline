@@ -233,3 +233,17 @@ The scanner changes, so its tests are run again, once each, on the final network
   knows the network and the floor: the faint pattern of 0.05 is under the floor by definition, so
   H11b is decided by the smooth shades. Patterns of 0.10 and 0.20 stay reported without a rule.
 - E2, E5 and E6 are run on the final network only, with their rules unchanged.
+
+**2026-12-23, last change before the final runs.** After those 4 epochs, dev words with half their
+characters changed are flagged 98.2% of the time, but tuned smooth shades still pass 61% of the
+time. A floor on contrast alone is also not enough: shades mixed with a faint texture pass 97% of
+the time. So:
+- The floor is now on *letter-scale* contrast, each pixel against its 5 x 5 neighbourhood: at least
+  0.05 of full scale and at least 0.2 of the patch's own peak. Chosen on 53,790 visible words of learn
+  and dev files, none of which falls under either.
+- Training goes on for 4 more epochs against the mixed attack, tuned against network and floors.
+- E4b keeps H11b and H12b. By design the floors decide H11b almost alone, so the fair test of an
+  informed attacker is a new rule: **H17** smooth shades of any strength mixed with a texture of at
+  most 0.05, tuned for 40 steps from 5 starts against the network and both floors, pass for at most
+  5% of words.
+The result is final: the network is frozen after this training, whatever E1e, E3b, E4b, E2, E5 and E6 show.

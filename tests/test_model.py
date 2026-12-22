@@ -86,3 +86,17 @@ def test_symbols_and_unknown_scripts_are_not_compared():
     assert all(crops.comparable(t) for t in ["Jun", "\ufb01nal", "20,011", "\u0416\u0443\u043a"])
     assert not any(crops.comparable(t) for t in ["\u2022", "\u2013", "\u7f8e\u56fd", "\ue000", "..."])
     assert crops.normal("\ufb01nal\u00ad") == "final"
+
+
+def test_contrast_floors():
+    x = torch.zeros(3, 2, crops.H, crops.W)
+    x[:, 1] = torch.from_numpy(crops.reference("account", 90))
+    x[0, 0] = 0.12 * x[0, 1]  # pale but drawn
+    x[1, 0] = 0.05 * x[1, 1]  # too faint
+    x[2, 0] = torch.linspace(0, 1, crops.W)  # strong and smooth
+
+    class Yes(torch.nn.Module):
+        def forward(self, x):
+            return torch.full((len(x),), 9.0)
+
+    assert (net.Reader(Yes())(x) > 0.5).tolist() == [True, False, False]

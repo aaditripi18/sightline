@@ -25,6 +25,7 @@ for name, tag in (("E1b", "b"), ("E1c", "c"), ("E1d", "d"), ("E1e", "e")):
     RULES[name] = {k: (v[0] + tag, v[1]) for k, v in RULES["E1"].items()}
 for name in ("E3", "E4"):
     RULES[name + "b"] = {k: (v[0] + "b", v[1]) for k, v in RULES[name].items()}
+RULES["E4b"]["H17"] = ("H17", "An attacker who also knows both contrast floors, mixing shades and faint texture, gets at most 5% past")
 for name, tag in (("E1c", "c"), ("E1d", "d"), ("E1e", "e")):
     RULES[name]["H5"] = ("H5" + tag, "At most 2% of ordinary words flagged in each of regular, bold, italic and bold italic")
 
