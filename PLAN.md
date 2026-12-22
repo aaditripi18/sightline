@@ -95,3 +95,21 @@ Georgia, Calibri and Consolas. The test runs only if the dev threshold is at lea
 Hiding techniques are still absent from training. Same sizes, threshold rule and decision
 rules as E1, now called **H1b, H2b, H3b and H4b** (keys H1 to H4 in the E1b ledger line).
 E1's verdicts stand.
+
+**2026-12-22, after E1b.** E1b ran once and H1b to H4b were all supported (lowest
+detection 96.9%, false alarms 0.900%). All of its fonts were regular weight. On four real
+PDFs, now development data, the network flagged 0.8% to 1.5% of words; every flagged word
+viewed was readable bold or italic text. A check with dev words in Verdana and Times New
+Roman gave about 0% false alarms in regular, 50% to 58% in bold, 3% to 41% in italic and
+73% to 89% in bold italic.
+
+**E1c, registered before its model is trained.** Changes: training adds bold, italic and
+bold italic fonts, and the E1b test fonts; one word in ten is in capitals; dev covers all
+four faces of Verdana and Times New Roman. The test uses a new random stream (5000), 64
+pages per style, and all four faces of four unseen families: Trebuchet, Palatino
+Linotype, Constantia and Corbel. Hiding techniques are still absent from training. The
+threshold rule, dev gate and decision rules are those of E1b, now **H1c to H4c**, plus:
+
+- **H5c** False alarms are at most 2% in each of the four faces, pooled over the 7 styles.
+
+E1's and E1b's verdicts stand.
