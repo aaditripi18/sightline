@@ -22,6 +22,12 @@ VERDICTS = {
     "E2": {"H6": False, "H7": False, "H8": True, "H9": True},
     "E5": {"H13": True, "H14": True},
     "E6": {"H15": True, "H16": True},
+    "E1f": EVERY,
+    "E3c": {"H10": True},
+    "E4c": {"H11": True, "H12": True, "H17": False},
+    "E5b": {"H13": True, "H14": True},
+    "E6b": {"H15": True, "H16": True},
+    "E7": {"H6": False, "H7": True, "H8": True, "H18": True, "H19": True},
 }
 
 
@@ -36,7 +42,7 @@ def test_shipped_network_is_the_measured_one():
     import hashlib
     from sightline import model
     sha = hashlib.sha256(model.WEIGHTS.read_bytes()).hexdigest()
-    rows = [r for r in map(json.loads, open("results/ledger.jsonl", encoding="utf-8")) if r["experiment"] in ("E1e", "E2", "E3b", "E4b", "E5", "E6")]
+    rows = [r for r in map(json.loads, open("results/ledger.jsonl", encoding="utf-8")) if r["experiment"] in ("E1f", "E3c", "E4c", "E5b", "E6b", "E7")]
     assert len(rows) == 6 and all(r["config"]["model_sha256"] == sha for r in rows)
 
 

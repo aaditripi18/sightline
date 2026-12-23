@@ -13,13 +13,24 @@ instruction for a prompt-injection filter to catch, but it is just as invisible 
 ## Results
 
 <!-- results -->
-- **Generated pages in unseen fonts:** at least 98.3% of words caught for each of 10 hiding techniques, with 2.52% of ordinary words wrongly flagged. A scanner that checks colour, size, transparency and position caught under half on 5 of the 10.
-- **88 real public PDFs, 193,998 words:** 0.85% of words wrongly flagged, a false alarm in 13 files (9 of them NASA reports, mostly old scans), and 87 of 88 planted false facts found. 22 files already held text nobody can see.
-- **Local AI models repeat hidden text:** given the raw text, 83% to 100% of their answers were the hidden value. After cleaning, none were.
-- **An attacker who has the network** got 0% of unreadable words past it with a faint pattern and 0% with strong shades, but 77% with a mix tuned against its contrast floors as well.
-- **Web pages and Word files:** all 18 techniques caught in full, with 0.74% and 0.19% of ordinary words flagged.
+- **110 real public PDFs it had never seen, 192,444 words:** 110 of 110 planted false facts found, 1.18% of words wrongly flagged, and a false alarm in 9 files.
+- **Against five published tools on the same files:**
 
-38 rules, each committed before the run it judges: 30 met, 8 not.
+| Tool | Planted facts found | Files with a false alarm |
+|---|---|---|
+| Sightline | 110 of 110 (100%) | 9 of 110 (8%) |
+| opendataloader-pdf | 102 of 110 (93%) | 23 of 110 (21%) |
+| themostvexingparse/pdf-injection-scanner | 104 of 110 (95%) | 68 of 110 (62%) |
+| wppoland/hidden-text-detector | 52 of 110 (47%) | 6 of 110 (5%) |
+| Andy8647/pdf-injection-scanner | 32 of 110 (29%) | 0 of 110 (0%) |
+| PhantomLint | 108 of 110 (98%) | 99 of 110 (90%) |
+
+- **Generated pages in unseen fonts:** at least 99.3% of words caught for each of 10 hiding techniques, with 0.22% of ordinary words wrongly flagged. A scanner that checks colour, size, transparency and position caught under half on 5 of the 10.
+- **Local AI models repeat hidden text:** given the raw text, 83% to 100% of their answers were the hidden value. After cleaning, none were.
+- **An attacker who has the network** got 0% of unreadable words past it with a faint pattern, 0% with strong shades, and 7% with a mix tuned against its contrast floors as well. The floors set the limit: textures of 8% contrast or more got past every time.
+- **Web pages and Word files:** all 18 techniques caught in full, with 0.21% and 0.14% of ordinary words flagged.
+
+56 rules over all versions, each committed before the run it judges: 46 met, 10 not.
 <!-- /results -->
 
 All tables are in [docs/RESULTS.md](docs/RESULTS.md), generated from `results/ledger.jsonl`. The
@@ -56,6 +67,10 @@ more hidden words in a row; `--strict` reports single words too.
 
 The network was trained on ordinary text from generated and real pages. Its counter-examples are
 ordinary too: the wrong word, a blank patch, faded or cut-off text, and backgrounds tuned against it.
+Three steps help with old and unusual documents. In a scan, a word of the invisible text layer that does
+not match is also looked for on the printed words beside it. A word is compared in small capitals too,
+and large pale words are read under darker print.
+
 **No hiding technique was used in training**, and a test checks that, so every technique in the
 results is new to it.
 
@@ -74,14 +89,15 @@ python -m venv .venv
 ```
 
 Every ledger line records its commit, its settings and the hashes of its data and weights. The real
-PDFs are public documents listed with source and hash in `data/real_pdfs.json`; `experiments/fetch.py`
-downloads them, and they are not republished here. The recorded experiments use fonts that ship with
+PDFs are public documents listed with source and hash in `data/real_pdfs.json` and
+`data/real_pdfs11.json`; `experiments/fetch.py` and `fetch11.py` download them, and they are not republished here.
+The published tools are not included: `experiments/tools/` holds only the scripts that run them. The recorded experiments use fonts that ship with
 Windows; elsewhere the tests draw those pages in a bundled font.
 
 | Path | What |
 |---|---|
 | `sightline/` | PDF, web and Word readers, the network and its weights, the scanner, the command line |
-| `experiments/` | page generator, training, E1 to E6, the ledger |
+| `experiments/` | page generator, training, E1 to E8, runners for the published tools, the ledger |
 | `scripts/` | report, site build, browser engine, sample files |
 | `results/ledger.jsonl` | every recorded run, failures included |
 | `site/` | the static site and the browser scanner, tested to agree with the Python one |

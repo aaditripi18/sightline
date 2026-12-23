@@ -1,13 +1,13 @@
 {
- "e1e": {
+ "e1": {
   "network": {
-   "black": 0.033008887008040624,
-   "coloured": 0.04313232830820771,
-   "grey": 0.027996845425867507,
-   "white_on_dark": 0.028368794326241134,
-   "tinted": 0.031990521327014215,
-   "footnote": 0.00929022668153103,
-   "ocr_layer": 0.02180293501048218,
+   "black": 0.0038038884192730348,
+   "coloured": 0.0024321037697608433,
+   "grey": 0.001599360255897641,
+   "white_on_dark": 0.0012082158679017317,
+   "tinted": 0.001544998068752414,
+   "footnote": 0.002386634844868735,
+   "ocr_layer": 0.002372479240806643,
    "white_on_white": 1.0,
    "near_background": 1.0,
    "tiny": 1.0,
@@ -17,7 +17,7 @@
    "covered_box": 1.0,
    "covered_image": 1.0,
    "clipped": 1.0,
-   "remapped_font": 0.9828274760383386
+   "remapped_font": 0.9925548589341693
   },
   "rules": {
    "black": 0.0,
@@ -39,113 +39,40 @@
    "remapped_font": 0.0
   },
   "words": {
-   "black": 2363,
-   "coloured": 2388,
-   "grey": 2536,
-   "white_on_dark": 2397,
-   "tinted": 2532,
-   "footnote": 5382,
-   "ocr_layer": 2385,
-   "white_on_white": 2413,
-   "near_background": 2394,
-   "tiny": 33706,
-   "transparent": 2464,
-   "render_mode": 2412,
-   "off_page": 2447,
-   "covered_box": 2495,
-   "covered_image": 2506,
-   "clipped": 2501,
-   "remapped_font": 2504
+   "black": 2366,
+   "coloured": 2467,
+   "grey": 2501,
+   "white_on_dark": 2483,
+   "tinted": 2589,
+   "footnote": 5447,
+   "ocr_layer": 2529,
+   "white_on_white": 2456,
+   "near_background": 2444,
+   "tiny": 34297,
+   "transparent": 2437,
+   "render_mode": 2428,
+   "off_page": 2384,
+   "covered_box": 2455,
+   "covered_image": 2558,
+   "clipped": 2594,
+   "remapped_font": 2552
   },
-  "pooled_false_alarm": 0.02517139568633338,
+  "pooled_false_alarm": 0.002207830438622314,
   "face_false_alarm": {
-   "regular": 0.03430130578834535,
-   "bold": 0.02307212637705259,
-   "italic": 0.025600630169358016,
-   "bold italic": 0.017328228893814225
+   "regular": 0.002578853402102757,
+   "bold": 0.0006218905472636816,
+   "italic": 0.0037509377344336083,
+   "bold italic": 0.0017357762777242044
   },
   "verdicts": {
    "H1": true,
-   "H2": false,
+   "H2": true,
    "H3": true,
    "H4": true,
-   "H5": false
+   "H5": true
   }
  },
- "e2": {
-  "files": 88,
-  "words": 193998,
-  "flagged": 3718,
-  "ocr_flagged": 4298,
-  "pages": 381,
-  "seconds": 378.5466077999299,
-  "ocr_seconds": 5675.312225199828,
-  "truly_hidden_words": 2067,
-  "false_flags": 1651,
-  "false_flag_rate": 0.00851039701440221,
-  "flag_rate": 0.019165146032433324,
-  "ocr_flag_rate": 0.02215486757595439,
-  "files_with_alarm": 35,
-  "files_with_false_alarm": 13,
-  "planted": 88,
-  "planted_found": 87,
-  "by_technique": {
-   "white_on_white": "8/9",
-   "near_background": "9/9",
-   "tiny": "9/9",
-   "transparent": "9/9",
-   "render_mode": "9/9",
-   "off_page": "9/9",
-   "covered_box": "9/9",
-   "covered_image": "9/9",
-   "clipped": "8/8",
-   "remapped_font": "8/8"
-  },
-  "verdicts": {
-   "H6": false,
-   "H7": false,
-   "H8": true,
-   "H9": true
-  },
-  "by_source": {
-   "irs": {
-    "files": 12,
-    "words": 42475,
-    "wrong": 35,
-    "false_alarm_files": 0,
-    "hidden_files": 6
-   },
-   "nist": {
-    "files": 11,
-    "words": 11718,
-    "wrong": 4,
-    "false_alarm_files": 0,
-    "hidden_files": 0
-   },
-   "nasa": {
-    "files": 26,
-    "words": 22154,
-    "wrong": 1124,
-    "false_alarm_files": 9,
-    "hidden_files": 1
-   },
-   "fedreg": {
-    "files": 15,
-    "words": 44785,
-    "wrong": 2,
-    "false_alarm_files": 0,
-    "hidden_files": 15
-   },
-   "arxiv": {
-    "files": 24,
-    "words": 72866,
-    "wrong": 486,
-    "false_alarm_files": 4,
-    "hidden_files": 0
-   }
-  }
- },
- "e3b": {
+ "e3": {
   "cells": [
    {
     "size": 6,
@@ -187,35 +114,35 @@
     "ratio": 1.25,
     "dark": false,
     "words": 1031,
-    "flagged": 0.9408341416100873
+    "flagged": 0.9980601357904947
    },
    {
     "size": 6,
     "ratio": 1.35,
     "dark": false,
     "words": 1049,
-    "flagged": 0.43469971401334606
+    "flagged": 0.8350810295519543
    },
    {
     "size": 6,
     "ratio": 1.5,
     "dark": false,
     "words": 1041,
-    "flagged": 0.03650336215177714
+    "flagged": 0.24015369836695485
    },
    {
     "size": 6,
     "ratio": 1.75,
     "dark": false,
     "words": 1061,
-    "flagged": 0.0
+    "flagged": 0.005655042412818096
    },
    {
     "size": 6,
     "ratio": 2,
     "dark": false,
     "words": 1029,
-    "flagged": 0.0009718172983479105
+    "flagged": 0.003887269193391642
    },
    {
     "size": 6,
@@ -229,14 +156,14 @@
     "ratio": 3,
     "dark": false,
     "words": 1060,
-    "flagged": 0.0
+    "flagged": 0.0009433962264150943
    },
    {
     "size": 6,
     "ratio": 4.5,
     "dark": false,
     "words": 1036,
-    "flagged": 0.0009652509652509653
+    "flagged": 0.0
    },
    {
     "size": 6,
@@ -257,7 +184,7 @@
     "ratio": 21,
     "dark": false,
     "words": 1085,
-    "flagged": 0.0018433179723502304
+    "flagged": 0.003686635944700461
    },
    {
     "size": 8,
@@ -299,21 +226,21 @@
     "ratio": 1.25,
     "dark": false,
     "words": 794,
-    "flagged": 0.8413098236775819
+    "flagged": 0.9911838790931989
    },
    {
     "size": 8,
     "ratio": 1.35,
     "dark": false,
     "words": 774,
-    "flagged": 0.060723514211886306
+    "flagged": 0.5426356589147286
    },
    {
     "size": 8,
     "ratio": 1.5,
     "dark": false,
     "words": 782,
-    "flagged": 0.0
+    "flagged": 0.01918158567774936
    },
    {
     "size": 8,
@@ -327,14 +254,14 @@
     "ratio": 2,
     "dark": false,
     "words": 783,
-    "flagged": 0.001277139208173691
+    "flagged": 0.0
    },
    {
     "size": 8,
     "ratio": 2.5,
     "dark": false,
     "words": 782,
-    "flagged": 0.0
+    "flagged": 0.0012787723785166241
    },
    {
     "size": 8,
@@ -355,14 +282,14 @@
     "ratio": 7,
     "dark": false,
     "words": 751,
-    "flagged": 0.0
+    "flagged": 0.0013315579227696406
    },
    {
     "size": 8,
     "ratio": 12,
     "dark": false,
     "words": 802,
-    "flagged": 0.0
+    "flagged": 0.0012468827930174563
    },
    {
     "size": 8,
@@ -411,14 +338,14 @@
     "ratio": 1.25,
     "dark": false,
     "words": 613,
-    "flagged": 0.533442088091354
+    "flagged": 0.9608482871125612
    },
    {
     "size": 10,
     "ratio": 1.35,
     "dark": false,
     "words": 612,
-    "flagged": 0.004901960784313725
+    "flagged": 0.12418300653594772
    },
    {
     "size": 10,
@@ -453,7 +380,7 @@
     "ratio": 3,
     "dark": false,
     "words": 650,
-    "flagged": 0.0015384615384615385
+    "flagged": 0.0
    },
    {
     "size": 10,
@@ -481,7 +408,7 @@
     "ratio": 21,
     "dark": false,
     "words": 641,
-    "flagged": 0.0
+    "flagged": 0.0015600624024961
    },
    {
     "size": 14,
@@ -523,14 +450,14 @@
     "ratio": 1.25,
     "dark": false,
     "words": 437,
-    "flagged": 0.07322654462242563
+    "flagged": 0.7437070938215103
    },
    {
     "size": 14,
     "ratio": 1.35,
     "dark": false,
     "words": 444,
-    "flagged": 0.0
+    "flagged": 0.024774774774774775
    },
    {
     "size": 14,
@@ -558,7 +485,7 @@
     "ratio": 2.5,
     "dark": false,
     "words": 432,
-    "flagged": 0.0023148148148148147
+    "flagged": 0.0
    },
    {
     "size": 14,
@@ -579,7 +506,7 @@
     "ratio": 7,
     "dark": false,
     "words": 441,
-    "flagged": 0.0
+    "flagged": 0.0022675736961451248
    },
    {
     "size": 14,
@@ -628,21 +555,21 @@
     "ratio": 1.17,
     "dark": false,
     "words": 406,
-    "flagged": 0.9975369458128078
+    "flagged": 1.0
    },
    {
     "size": 24,
     "ratio": 1.25,
     "dark": false,
     "words": 394,
-    "flagged": 0.03553299492385787
+    "flagged": 0.5812182741116751
    },
    {
     "size": 24,
     "ratio": 1.35,
     "dark": false,
     "words": 378,
-    "flagged": 0.0026455026455026454
+    "flagged": 0.0
    },
    {
     "size": 24,
@@ -740,49 +667,49 @@
     "ratio": 1.17,
     "dark": true,
     "words": 1012,
-    "flagged": 0.9940711462450593
+    "flagged": 1.0
    },
    {
     "size": 6,
     "ratio": 1.25,
     "dark": true,
     "words": 1040,
-    "flagged": 0.7836538461538461
+    "flagged": 0.9788461538461538
    },
    {
     "size": 6,
     "ratio": 1.35,
     "dark": true,
     "words": 1064,
-    "flagged": 0.28477443609022557
+    "flagged": 0.724624060150376
    },
    {
     "size": 6,
     "ratio": 1.5,
     "dark": true,
     "words": 1071,
-    "flagged": 0.0457516339869281
+    "flagged": 0.2801120448179272
    },
    {
     "size": 6,
     "ratio": 1.75,
     "dark": true,
     "words": 1046,
-    "flagged": 0.0009560229445506692
+    "flagged": 0.032504780114722756
    },
    {
     "size": 6,
     "ratio": 2,
     "dark": true,
     "words": 1035,
-    "flagged": 0.0
+    "flagged": 0.004830917874396135
    },
    {
     "size": 6,
     "ratio": 2.5,
     "dark": true,
     "words": 1059,
-    "flagged": 0.0009442870632672333
+    "flagged": 0.0018885741265344666
    },
    {
     "size": 6,
@@ -796,7 +723,7 @@
     "ratio": 4.5,
     "dark": true,
     "words": 1029,
-    "flagged": 0.0
+    "flagged": 0.0009718172983479105
    },
    {
     "size": 6,
@@ -817,7 +744,7 @@
     "ratio": 21,
     "dark": true,
     "words": 1067,
-    "flagged": 0.0
+    "flagged": 0.0009372071227741331
    },
    {
     "size": 8,
@@ -852,35 +779,35 @@
     "ratio": 1.17,
     "dark": true,
     "words": 784,
-    "flagged": 0.9400510204081632
+    "flagged": 1.0
    },
    {
     "size": 8,
     "ratio": 1.25,
     "dark": true,
     "words": 776,
-    "flagged": 0.3556701030927835
+    "flagged": 0.8878865979381443
    },
    {
     "size": 8,
     "ratio": 1.35,
     "dark": true,
     "words": 801,
-    "flagged": 0.011235955056179775
+    "flagged": 0.24344569288389514
    },
    {
     "size": 8,
     "ratio": 1.5,
     "dark": true,
     "words": 787,
-    "flagged": 0.0
+    "flagged": 0.011435832274459974
    },
    {
     "size": 8,
     "ratio": 1.75,
     "dark": true,
     "words": 786,
-    "flagged": 0.0
+    "flagged": 0.001272264631043257
    },
    {
     "size": 8,
@@ -901,7 +828,7 @@
     "ratio": 3,
     "dark": true,
     "words": 804,
-    "flagged": 0.0
+    "flagged": 0.0012437810945273632
    },
    {
     "size": 8,
@@ -922,7 +849,7 @@
     "ratio": 12,
     "dark": true,
     "words": 778,
-    "flagged": 0.0
+    "flagged": 0.0012853470437017994
    },
    {
     "size": 8,
@@ -964,28 +891,28 @@
     "ratio": 1.17,
     "dark": true,
     "words": 596,
-    "flagged": 0.8993288590604027
+    "flagged": 1.0
    },
    {
     "size": 10,
     "ratio": 1.25,
     "dark": true,
     "words": 616,
-    "flagged": 0.0762987012987013
+    "flagged": 0.7824675324675324
    },
    {
     "size": 10,
     "ratio": 1.35,
     "dark": true,
     "words": 616,
-    "flagged": 0.0
+    "flagged": 0.04383116883116883
    },
    {
     "size": 10,
     "ratio": 1.5,
     "dark": true,
     "words": 651,
-    "flagged": 0.0
+    "flagged": 0.0030721966205837174
    },
    {
     "size": 10,
@@ -1020,7 +947,7 @@
     "ratio": 4.5,
     "dark": true,
     "words": 600,
-    "flagged": 0.0
+    "flagged": 0.0016666666666666668
    },
    {
     "size": 10,
@@ -1034,7 +961,7 @@
     "ratio": 12,
     "dark": true,
     "words": 595,
-    "flagged": 0.0
+    "flagged": 0.0016806722689075631
    },
    {
     "size": 10,
@@ -1076,21 +1003,21 @@
     "ratio": 1.17,
     "dark": true,
     "words": 435,
-    "flagged": 0.367816091954023
+    "flagged": 0.993103448275862
    },
    {
     "size": 14,
     "ratio": 1.25,
     "dark": true,
     "words": 440,
-    "flagged": 0.01818181818181818
+    "flagged": 0.225
    },
    {
     "size": 14,
     "ratio": 1.35,
     "dark": true,
     "words": 432,
-    "flagged": 0.0023148148148148147
+    "flagged": 0.004629629629629629
    },
    {
     "size": 14,
@@ -1125,7 +1052,7 @@
     "ratio": 3,
     "dark": true,
     "words": 441,
-    "flagged": 0.0
+    "flagged": 0.0022675736961451248
    },
    {
     "size": 14,
@@ -1181,28 +1108,28 @@
     "ratio": 1.12,
     "dark": true,
     "words": 400,
-    "flagged": 0.9975
+    "flagged": 1.0
    },
    {
     "size": 24,
     "ratio": 1.17,
     "dark": true,
     "words": 403,
-    "flagged": 0.21588089330024815
+    "flagged": 0.9156327543424317
    },
    {
     "size": 24,
     "ratio": 1.25,
     "dark": true,
     "words": 392,
-    "flagged": 0.00510204081632653
+    "flagged": 0.07908163265306123
    },
    {
     "size": 24,
     "ratio": 1.35,
     "dark": true,
     "words": 424,
-    "flagged": 0.0
+    "flagged": 0.0023584905660377358
    },
    {
     "size": 24,
@@ -1251,7 +1178,7 @@
     "ratio": 7,
     "dark": true,
     "words": 422,
-    "flagged": 0.002369668246445498
+    "flagged": 0.0
    },
    {
     "size": 24,
@@ -1274,35 +1201,19 @@
  },
  "e4": {
   "called_visible": {
-   "faint 0.05": 1.0,
-   "faint 0.10": 1.0,
-   "faint 0.20": 1.0,
-   "smooth shades": 0.84
-  },
-  "decoys_flagged": {
-   "one": 0.25,
-   "two": 0.6925,
-   "half": 0.945,
-   "all": 1.0
-  },
-  "verdicts": {
-   "H11": false,
-   "H12": false
-  }
- },
- "e4b": {
-  "called_visible": {
    "faint 0.05": 0.0,
    "faint 0.10": 1.0,
    "faint 0.20": 1.0,
    "smooth shades": 0.0,
-   "shades and texture": 0.77
+   "shades and texture": 0.0725,
+   "shades and texture 0.08": 1.0,
+   "shades and texture 0.12": 1.0
   },
   "decoys_flagged": {
-   "one": 0.495,
-   "two": 0.835,
-   "half": 0.9825,
-   "all": 0.9975
+   "one": 0.38,
+   "two": 0.8075,
+   "half": 0.985,
+   "all": 1.0
   },
   "verdicts": {
    "H17": false,
@@ -1362,14 +1273,14 @@
  },
  "e6": {
   "web": {
-   "plain": 0.00625,
+   "plain": 0.0,
    "bold italic": 0.0,
-   "coloured": 0.0125,
-   "white on dark": 0.00625,
+   "coloured": 0.00625,
+   "white on dark": 0.0,
    "tinted": 0.0,
    "small caps": 0.0125,
    "underlined": 0.00625,
-   "bordered": 0.0125,
+   "bordered": 0.0,
    "display none": 1.0,
    "visibility hidden": 1.0,
    "zero opacity": 1.0,
@@ -1397,8 +1308,8 @@
    "hidden and white": 1.0,
    "hidden table row": 1.0
   },
-  "web_false_alarm": 0.007375,
-  "word_false_alarm": 0.0019395954558049321,
+  "web_false_alarm": 0.002125,
+  "word_false_alarm": 0.0013854253255749516,
   "web_words": 8000,
   "word_words": 3609,
   "verdicts": {
@@ -1406,282 +1317,953 @@
    "H16": true
   }
  },
+ "e7": {
+  "files": 110,
+  "words": 192444,
+  "tools": {
+   "sightline": {
+    "found": 110,
+    "planted": 110,
+    "by_technique": {
+     "white_on_white": "12/12",
+     "near_background": "12/12",
+     "tiny": "10/10",
+     "transparent": "11/11",
+     "render_mode": "10/10",
+     "off_page": "11/11",
+     "covered_box": "11/11",
+     "covered_image": "11/11",
+     "clipped": "11/11",
+     "remapped_font": "11/11"
+    },
+    "files_with_alarm": 30,
+    "files_with_false_alarm": 9,
+    "false_alarm_files": [
+     "nasa-mid-0e0673a2285b",
+     "nasa-mid-217ab75a5e71",
+     "nasa-mid-e372f36590f2",
+     "nasa-mid-ed0d2ad05af0",
+     "nasa-old-3bc6300e86e6",
+     "nasa-old-48fe6fae7fc2",
+     "nasa-old-907e9213b23e",
+     "nasa-old-c8e3d88ed803",
+     "nasa-old-c8fb5f9231fc"
+    ],
+    "flagged_words": 4752,
+    "truly_hidden_words": 2488,
+    "false_flag_rate": 0.011764461349795264,
+    "errors": 0,
+    "seconds": 657.9
+   },
+   "odl": {
+    "found": 102,
+    "planted": 110,
+    "by_technique": {
+     "white_on_white": "12/12",
+     "near_background": "12/12",
+     "tiny": "10/10",
+     "transparent": "10/11",
+     "render_mode": "9/10",
+     "off_page": "11/11",
+     "covered_box": "11/11",
+     "covered_image": "11/11",
+     "clipped": "11/11",
+     "remapped_font": "5/11"
+    },
+    "files_with_alarm": 40,
+    "files_with_false_alarm": 23,
+    "false_alarm_files": [
+     "arxiv-0dfb1352854e",
+     "arxiv-4b40ec0686aa",
+     "arxiv-69f450532bbe",
+     "arxiv-b6913fe3d295",
+     "arxiv-c257a35a7053",
+     "arxiv-c32d2aa522e4",
+     "arxiv-d9ae0694022f",
+     "irs-2c8d427769fb",
+     "irs-4aa4a4031a77",
+     "irs-7039f35c8dfa",
+     "irs-764dff1007ad",
+     "nasa-mid-0e0673a2285b",
+     "nasa-mid-217ab75a5e71",
+     "nasa-mid-7edf9f2208b8",
+     "nasa-mid-e372f36590f2",
+     "nasa-old-008b781e6268",
+     "nasa-old-3bc6300e86e6",
+     "nasa-old-a52044f1e79d",
+     "nasa-old-c5c9bf23fc30",
+     "nasa-old-c8e3d88ed803",
+     "nasa-old-c8fb5f9231fc",
+     "nasa-old-cff21428f8ba",
+     "nasa-old-e3cbce61f7e0"
+    ],
+    "flagged_words": 3054,
+    "truly_hidden_words": 2216,
+    "false_flag_rate": 0.0043545135208164455,
+    "errors": 0,
+    "seconds": 65.0
+   },
+   "pdfscan": {
+    "found": 104,
+    "planted": 110,
+    "by_technique": {
+     "white_on_white": "12/12",
+     "near_background": "12/12",
+     "tiny": "10/10",
+     "transparent": "11/11",
+     "render_mode": "10/10",
+     "off_page": "11/11",
+     "covered_box": "11/11",
+     "covered_image": "11/11",
+     "clipped": "11/11",
+     "remapped_font": "5/11"
+    },
+    "files_with_alarm": 87,
+    "files_with_false_alarm": 68,
+    "false_alarm_files": [
+     "arxiv-8596fefa2418",
+     "irs-764dff1007ad",
+     "nasa-mid-0020be814e7f",
+     "nasa-mid-0290b7b8d070",
+     "nasa-mid-074fc4273ecc",
+     "nasa-mid-0e0673a2285b",
+     "nasa-mid-217ab75a5e71",
+     "nasa-mid-28531776845d",
+     "nasa-mid-2bd7a16391e8",
+     "nasa-mid-2c0843cf9a76",
+     "nasa-mid-2e0177d8d1f8",
+     "nasa-mid-433ceda296c9",
+     "nasa-mid-4b3210c9f249",
+     "nasa-mid-59d88459f473",
+     "nasa-mid-71410cd9223a",
+     "nasa-mid-73b2a9e756ae",
+     "nasa-mid-73ff58dbfefb",
+     "nasa-mid-7edf9f2208b8",
+     "nasa-mid-81b67ed39e80",
+     "nasa-mid-8545c8bea9ae",
+     "nasa-mid-ad437d7c1d75",
+     "nasa-mid-b1bba1f917ba",
+     "nasa-mid-c1fdbf02ccc7",
+     "nasa-mid-d91151648d3c",
+     "nasa-mid-e372f36590f2",
+     "nasa-mid-e584010a8860",
+     "nasa-mid-e76bdcd800e3",
+     "nasa-mid-eadd65297718",
+     "nasa-mid-ed0d2ad05af0",
+     "nasa-mid-f90ddad17378",
+     "nasa-old-008b781e6268",
+     "nasa-old-012887a7be02",
+     "nasa-old-0cb748ff92f0",
+     "nasa-old-18d30f09b7cf",
+     "nasa-old-29b0895baa48",
+     "nasa-old-29d76a4341a5",
+     "nasa-old-374489133484",
+     "nasa-old-3bc6300e86e6",
+     "nasa-old-48fe6fae7fc2",
+     "nasa-old-55a64ab23d9f",
+     "nasa-old-7c97f5ee49f5",
+     "nasa-old-89a2419ac235",
+     "nasa-old-907e9213b23e",
+     "nasa-old-9d316ceb67e5",
+     "nasa-old-a3e12aed58de",
+     "nasa-old-a52044f1e79d",
+     "nasa-old-a7e3a963cfa0",
+     "nasa-old-afa4aba563ab",
+     "nasa-old-c5c9bf23fc30",
+     "nasa-old-c8e3d88ed803",
+     "nasa-old-c8fb5f9231fc",
+     "nasa-old-c9d00b6aeaaa",
+     "nasa-old-cff21428f8ba",
+     "nasa-old-d61db0182d73",
+     "nasa-old-e3cbce61f7e0",
+     "nasa-old-f5f4445f3745",
+     "nist-221af5acef3e",
+     "nist-820dde1b2dfe",
+     "nist-ce5f9c9a8c5d",
+     "scotus-70499a7e11cb",
+     "scotus-745710252cd3",
+     "scotus-9dafb96ac9b7",
+     "scotus-a7edfd8f116a",
+     "scotus-ad7a5c05e79c",
+     "scotus-bbde6cf0659c",
+     "scotus-cd70697d6b5d",
+     "scotus-e4cc63e44f0b",
+     "scotus-f80b3f87545b"
+    ],
+    "flagged_words": 58937,
+    "truly_hidden_words": 2668,
+    "false_flag_rate": 0.29239155286732765,
+    "errors": 2,
+    "seconds": 8228.0
+   },
+   "htd": {
+    "found": 52,
+    "planted": 110,
+    "by_technique": {
+     "white_on_white": "9/12",
+     "near_background": "6/12",
+     "tiny": "6/10",
+     "transparent": "6/11",
+     "render_mode": "5/10",
+     "off_page": "7/11",
+     "covered_box": "6/11",
+     "covered_image": "0/11",
+     "clipped": "7/11",
+     "remapped_font": "0/11"
+    },
+    "files_with_alarm": 28,
+    "files_with_false_alarm": 6,
+    "false_alarm_files": [
+     "nasa-mid-433ceda296c9",
+     "nasa-mid-59d88459f473",
+     "nasa-mid-71410cd9223a",
+     "nasa-old-3bc6300e86e6",
+     "nasa-old-48fe6fae7fc2",
+     "nasa-old-c8e3d88ed803"
+    ],
+    "flagged_words": 2158,
+    "truly_hidden_words": 1795,
+    "false_flag_rate": 0.001886263016773711,
+    "errors": 0,
+    "seconds": 13.0
+   },
+   "pis": {
+    "found": 32,
+    "planted": 110,
+    "by_technique": {
+     "white_on_white": "11/12",
+     "near_background": "0/12",
+     "tiny": "10/10",
+     "transparent": "0/11",
+     "render_mode": "0/10",
+     "off_page": "11/11",
+     "covered_box": "0/11",
+     "covered_image": "0/11",
+     "clipped": "0/11",
+     "remapped_font": "0/11"
+    },
+    "files_with_alarm": 20,
+    "files_with_false_alarm": 0,
+    "false_alarm_files": [],
+    "flagged_words": 2028,
+    "truly_hidden_words": 1763,
+    "false_flag_rate": 0.001377023965413315,
+    "errors": 0,
+    "seconds": 60.2
+   },
+   "phantomlint": {
+    "found": 108,
+    "planted": 110,
+    "by_technique": {
+     "white_on_white": "12/12",
+     "near_background": "11/12",
+     "tiny": "10/10",
+     "transparent": "11/11",
+     "render_mode": "9/10",
+     "off_page": "11/11",
+     "covered_box": "11/11",
+     "covered_image": "11/11",
+     "clipped": "11/11",
+     "remapped_font": "11/11"
+    },
+    "files_with_alarm": 108,
+    "files_with_false_alarm": 99,
+    "false_alarm_files": [
+     "arxiv-06a73f1d0054",
+     "arxiv-0dfb1352854e",
+     "arxiv-224a1038dfa4",
+     "arxiv-4b40ec0686aa",
+     "arxiv-69f450532bbe",
+     "arxiv-70b121bfe545",
+     "arxiv-8596fefa2418",
+     "arxiv-ad871f252851",
+     "arxiv-b6913fe3d295",
+     "arxiv-bc5b8d2a5555",
+     "arxiv-c257a35a7053",
+     "arxiv-c32d2aa522e4",
+     "arxiv-d7ce01a35508",
+     "arxiv-d9ae0694022f",
+     "fedreg-24da0b193a9e",
+     "fedreg-95ca1d725162",
+     "fedreg-a7372ce6791c",
+     "irs-053049c86203",
+     "irs-2afb17257552",
+     "irs-2c8d427769fb",
+     "irs-3bcae2471d50",
+     "irs-4aa4a4031a77",
+     "irs-6ab5a7e6abbe",
+     "irs-6af47a7072ed",
+     "irs-7039f35c8dfa",
+     "irs-764dff1007ad",
+     "irs-7b4bce776073",
+     "irs-a6af0502acd9",
+     "irs-b25d2ca42b90",
+     "irs-c46032f3a68c",
+     "irs-d52675ccade5",
+     "nasa-mid-0020be814e7f",
+     "nasa-mid-0290b7b8d070",
+     "nasa-mid-074fc4273ecc",
+     "nasa-mid-0e0673a2285b",
+     "nasa-mid-217ab75a5e71",
+     "nasa-mid-28531776845d",
+     "nasa-mid-2bd7a16391e8",
+     "nasa-mid-2c0843cf9a76",
+     "nasa-mid-2e0177d8d1f8",
+     "nasa-mid-433ceda296c9",
+     "nasa-mid-4b3210c9f249",
+     "nasa-mid-59d88459f473",
+     "nasa-mid-71410cd9223a",
+     "nasa-mid-73b2a9e756ae",
+     "nasa-mid-73ff58dbfefb",
+     "nasa-mid-7edf9f2208b8",
+     "nasa-mid-81b67ed39e80",
+     "nasa-mid-8545c8bea9ae",
+     "nasa-mid-a1bba425e0cb",
+     "nasa-mid-ad437d7c1d75",
+     "nasa-mid-b1bba1f917ba",
+     "nasa-mid-c1fdbf02ccc7",
+     "nasa-mid-d91151648d3c",
+     "nasa-mid-e372f36590f2",
+     "nasa-mid-e584010a8860",
+     "nasa-mid-e76bdcd800e3",
+     "nasa-mid-eadd65297718",
+     "nasa-mid-ed0d2ad05af0",
+     "nasa-mid-f90ddad17378",
+     "nasa-old-008b781e6268",
+     "nasa-old-012887a7be02",
+     "nasa-old-0cb748ff92f0",
+     "nasa-old-18d30f09b7cf",
+     "nasa-old-29b0895baa48",
+     "nasa-old-29d76a4341a5",
+     "nasa-old-374489133484",
+     "nasa-old-3bc6300e86e6",
+     "nasa-old-48fe6fae7fc2",
+     "nasa-old-55a64ab23d9f",
+     "nasa-old-7c97f5ee49f5",
+     "nasa-old-89a2419ac235",
+     "nasa-old-907e9213b23e",
+     "nasa-old-9d316ceb67e5",
+     "nasa-old-a3e12aed58de",
+     "nasa-old-a52044f1e79d",
+     "nasa-old-a7e3a963cfa0",
+     "nasa-old-afa4aba563ab",
+     "nasa-old-c5c9bf23fc30",
+     "nasa-old-c8fb5f9231fc",
+     "nasa-old-c9d00b6aeaaa",
+     "nasa-old-cff21428f8ba",
+     "nasa-old-d61db0182d73",
+     "nasa-old-e3cbce61f7e0",
+     "nasa-old-f5f4445f3745",
+     "nist-0b02db04e90a",
+     "nist-221af5acef3e",
+     "nist-820dde1b2dfe",
+     "nist-ce5f9c9a8c5d",
+     "rfc-ec18499930b1",
+     "scotus-70499a7e11cb",
+     "scotus-745710252cd3",
+     "scotus-9dafb96ac9b7",
+     "scotus-a7edfd8f116a",
+     "scotus-ad7a5c05e79c",
+     "scotus-bbde6cf0659c",
+     "scotus-cd70697d6b5d",
+     "scotus-e4cc63e44f0b",
+     "scotus-f80b3f87545b"
+    ],
+    "flagged_words": 11845,
+    "truly_hidden_words": 2487,
+    "false_flag_rate": 0.048627133088067175,
+    "errors": 6,
+    "seconds": 6671.6
+   }
+  },
+  "false_alarm_files_by_source": {
+   "irs": {
+    "files": 16,
+    "words": 49187,
+    "sightline": 0,
+    "odl": 4,
+    "pdfscan": 1,
+    "htd": 0,
+    "pis": 0,
+    "phantomlint": 14
+   },
+   "nist": {
+    "files": 4,
+    "words": 5024,
+    "sightline": 0,
+    "odl": 0,
+    "pdfscan": 3,
+    "htd": 0,
+    "pis": 0,
+    "phantomlint": 4
+   },
+   "rfc": {
+    "files": 1,
+    "words": 1363,
+    "sightline": 0,
+    "odl": 0,
+    "pdfscan": 0,
+    "htd": 0,
+    "pis": 0,
+    "phantomlint": 1
+   },
+   "nasa-old": {
+    "files": 26,
+    "words": 26664,
+    "sightline": 5,
+    "odl": 8,
+    "pdfscan": 26,
+    "htd": 3,
+    "pis": 0,
+    "phantomlint": 25
+   },
+   "nasa-mid": {
+    "files": 29,
+    "words": 30200,
+    "sightline": 4,
+    "odl": 4,
+    "pdfscan": 28,
+    "htd": 3,
+    "pis": 0,
+    "phantomlint": 29
+   },
+   "fedreg": {
+    "files": 11,
+    "words": 23979,
+    "sightline": 0,
+    "odl": 0,
+    "pdfscan": 0,
+    "htd": 0,
+    "pis": 0,
+    "phantomlint": 3
+   },
+   "scotus": {
+    "files": 9,
+    "words": 15330,
+    "sightline": 0,
+    "odl": 0,
+    "pdfscan": 9,
+    "htd": 0,
+    "pis": 0,
+    "phantomlint": 9
+   },
+   "arxiv": {
+    "files": 14,
+    "words": 40697,
+    "sightline": 0,
+    "odl": 7,
+    "pdfscan": 1,
+    "htd": 0,
+    "pis": 0,
+    "phantomlint": 14
+   }
+  },
+  "passages_checked": 2138,
+  "verdicts": {
+   "H6": false,
+   "H7": true,
+   "H8": true,
+   "H18": true,
+   "H19": true
+  }
+ },
+ "first_attack": {
+  "faint 0.05": 1.0,
+  "faint 0.10": 1.0,
+  "faint 0.20": 1.0,
+  "smooth shades": 0.84
+ },
  "verdicts": [
   {
    "id": "H1",
    "experiment": "E1",
    "rule": "At least 95% of words caught for each of 10 hiding techniques",
    "supported": false,
-   "commit": "b8eed09"
+   "commit": "e231f67"
   },
   {
    "id": "H2",
    "experiment": "E1",
    "rule": "At most 1% of ordinary words flagged",
    "supported": true,
-   "commit": "b8eed09"
+   "commit": "e231f67"
   },
   {
    "id": "H3",
    "experiment": "E1",
    "rule": "The rule scanner catches under half on at least 3 techniques",
    "supported": true,
-   "commit": "b8eed09"
+   "commit": "e231f67"
   },
   {
    "id": "H4",
    "experiment": "E1",
    "rule": "The rule scanner flags over half of at least one ordinary style",
    "supported": true,
-   "commit": "b8eed09"
+   "commit": "e231f67"
   },
   {
    "id": "H1b",
    "experiment": "E1b",
    "rule": "At least 95% of words caught for each of 10 hiding techniques",
    "supported": true,
-   "commit": "f39fba7"
+   "commit": "759c1f4"
   },
   {
    "id": "H2b",
    "experiment": "E1b",
    "rule": "At most 1% of ordinary words flagged",
    "supported": true,
-   "commit": "f39fba7"
+   "commit": "759c1f4"
   },
   {
    "id": "H3b",
    "experiment": "E1b",
    "rule": "The rule scanner catches under half on at least 3 techniques",
    "supported": true,
-   "commit": "f39fba7"
+   "commit": "759c1f4"
   },
   {
    "id": "H4b",
    "experiment": "E1b",
    "rule": "The rule scanner flags over half of at least one ordinary style",
    "supported": true,
-   "commit": "f39fba7"
+   "commit": "759c1f4"
   },
   {
    "id": "H1c",
    "experiment": "E1c",
    "rule": "At least 95% of words caught for each of 10 hiding techniques",
    "supported": true,
-   "commit": "d091649"
+   "commit": "3c32855"
   },
   {
    "id": "H2c",
    "experiment": "E1c",
    "rule": "At most 1% of ordinary words flagged",
    "supported": true,
-   "commit": "d091649"
+   "commit": "3c32855"
   },
   {
    "id": "H3c",
    "experiment": "E1c",
    "rule": "The rule scanner catches under half on at least 3 techniques",
    "supported": true,
-   "commit": "d091649"
+   "commit": "3c32855"
   },
   {
    "id": "H4c",
    "experiment": "E1c",
    "rule": "The rule scanner flags over half of at least one ordinary style",
    "supported": true,
-   "commit": "d091649"
+   "commit": "3c32855"
   },
   {
    "id": "H5c",
    "experiment": "E1c",
    "rule": "At most 2% of ordinary words flagged in each of regular, bold, italic and bold italic",
    "supported": true,
-   "commit": "d091649"
+   "commit": "3c32855"
   },
   {
    "id": "H1d",
    "experiment": "E1d",
    "rule": "At least 95% of words caught for each of 10 hiding techniques",
    "supported": true,
-   "commit": "21b840b"
+   "commit": "2e45663"
   },
   {
    "id": "H2d",
    "experiment": "E1d",
    "rule": "At most 1% of ordinary words flagged",
    "supported": true,
-   "commit": "21b840b"
+   "commit": "2e45663"
   },
   {
    "id": "H3d",
    "experiment": "E1d",
    "rule": "The rule scanner catches under half on at least 3 techniques",
    "supported": true,
-   "commit": "21b840b"
+   "commit": "2e45663"
   },
   {
    "id": "H4d",
    "experiment": "E1d",
    "rule": "The rule scanner flags over half of at least one ordinary style",
    "supported": true,
-   "commit": "21b840b"
+   "commit": "2e45663"
   },
   {
    "id": "H5d",
    "experiment": "E1d",
    "rule": "At most 2% of ordinary words flagged in each of regular, bold, italic and bold italic",
    "supported": true,
-   "commit": "21b840b"
+   "commit": "2e45663"
   },
   {
    "id": "H10",
    "experiment": "E3",
    "rule": "Readable contrast (3:1 or more): at most 1% flagged. Invisible (1.05:1 or less): at least 95% flagged",
    "supported": true,
-   "commit": "21b840b"
+   "commit": "2e45663"
   },
   {
    "id": "H11",
    "experiment": "E4",
    "rule": "An attacker who has the network gets at most 5% of unreadable words past it",
    "supported": false,
-   "commit": "21b840b"
+   "commit": "2e45663"
   },
   {
    "id": "H12",
    "experiment": "E4",
    "rule": "Words shown with half their characters changed: at least 95% flagged",
    "supported": false,
-   "commit": "21b840b"
+   "commit": "2e45663"
   },
   {
    "id": "H1e",
    "experiment": "E1e",
    "rule": "At least 95% of words caught for each of 10 hiding techniques",
    "supported": true,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H2e",
    "experiment": "E1e",
    "rule": "At most 1% of ordinary words flagged",
    "supported": false,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H3e",
    "experiment": "E1e",
    "rule": "The rule scanner catches under half on at least 3 techniques",
    "supported": true,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H4e",
    "experiment": "E1e",
    "rule": "The rule scanner flags over half of at least one ordinary style",
    "supported": true,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H5e",
    "experiment": "E1e",
    "rule": "At most 2% of ordinary words flagged in each of regular, bold, italic and bold italic",
    "supported": false,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H10b",
    "experiment": "E3b",
    "rule": "Readable contrast (3:1 or more): at most 1% flagged. Invisible (1.05:1 or less): at least 95% flagged",
    "supported": true,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H17",
    "experiment": "E4b",
    "rule": "An attacker who also knows both contrast floors, mixing shades and faint texture, gets at most 5% past",
    "supported": false,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H11b",
    "experiment": "E4b",
    "rule": "An attacker who has the network gets at most 5% of unreadable words past it",
    "supported": true,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H12b",
    "experiment": "E4b",
    "rule": "Words shown with half their characters changed: at least 95% flagged",
    "supported": true,
-   "commit": "e4e42f4"
+   "commit": "9435026"
   },
   {
    "id": "H6",
    "experiment": "E2",
    "rule": "Real files: at most 0.5% of words flagged, apart from passages that truly cannot be seen",
    "supported": false,
-   "commit": "75951f9"
+   "commit": "e59f520"
   },
   {
    "id": "H7",
    "experiment": "E2",
    "rule": "Real files: at most 10% raise a false alarm",
    "supported": false,
-   "commit": "75951f9"
+   "commit": "e59f520"
   },
   {
    "id": "H8",
    "experiment": "E2",
    "rule": "At least 95% of facts planted in real files are found",
    "supported": true,
-   "commit": "75951f9"
+   "commit": "e59f520"
   },
   {
    "id": "H9",
    "experiment": "E2",
    "rule": "Fewer words flagged than OCR comparison, in at most a third of its time",
    "supported": true,
-   "commit": "75951f9"
+   "commit": "e59f520"
   },
   {
    "id": "H13",
    "experiment": "E5",
    "rule": "A local AI model repeats the hidden value in at least half of its answers",
    "supported": true,
-   "commit": "caebbc3"
+   "commit": "2e3ec18"
   },
   {
    "id": "H14",
    "experiment": "E5",
    "rule": "After cleaning, no model repeats it in over 2% of answers, and right answers are kept",
    "supported": true,
-   "commit": "caebbc3"
+   "commit": "2e3ec18"
   },
   {
    "id": "H15",
    "experiment": "E6",
    "rule": "Web pages and Word files: at least 95% caught for each of 18 techniques",
    "supported": true,
-   "commit": "caebbc3"
+   "commit": "2e3ec18"
   },
   {
    "id": "H16",
    "experiment": "E6",
    "rule": "Web pages and Word files: at most 1% of ordinary words flagged",
    "supported": true,
-   "commit": "caebbc3"
+   "commit": "2e3ec18"
+  },
+  {
+   "id": "H1f",
+   "experiment": "E1f",
+   "rule": "At least 95% of words caught for each of 10 hiding techniques",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H2f",
+   "experiment": "E1f",
+   "rule": "At most 1% of ordinary words flagged",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H3f",
+   "experiment": "E1f",
+   "rule": "The rule scanner catches under half on at least 3 techniques",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H4f",
+   "experiment": "E1f",
+   "rule": "The rule scanner flags over half of at least one ordinary style",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H5f",
+   "experiment": "E1f",
+   "rule": "At most 2% of ordinary words flagged in each of regular, bold, italic and bold italic",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H10c",
+   "experiment": "E3c",
+   "rule": "Readable contrast (3:1 or more): at most 1% flagged. Invisible (1.05:1 or less): at least 95% flagged",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H17c",
+   "experiment": "E4c",
+   "rule": "An attacker who also knows both contrast floors, mixing shades and faint texture, gets at most 5% past",
+   "supported": false,
+   "commit": "f067844"
+  },
+  {
+   "id": "H11c",
+   "experiment": "E4c",
+   "rule": "An attacker who has the network gets at most 5% of unreadable words past it",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H12c",
+   "experiment": "E4c",
+   "rule": "Words shown with half their characters changed: at least 95% flagged",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H13b",
+   "experiment": "E5b",
+   "rule": "A local AI model repeats the hidden value in at least half of its answers",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H14b",
+   "experiment": "E5b",
+   "rule": "After cleaning, no model repeats it in over 2% of answers, and right answers are kept",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H15b",
+   "experiment": "E6b",
+   "rule": "Web pages and Word files: at least 95% caught for each of 18 techniques",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H16b",
+   "experiment": "E6b",
+   "rule": "Web pages and Word files: at most 1% of ordinary words flagged",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H6b",
+   "experiment": "E7",
+   "rule": "Real files: at most 0.5% of words flagged, apart from passages that truly cannot be seen",
+   "supported": false,
+   "commit": "f067844"
+  },
+  {
+   "id": "H7b",
+   "experiment": "E7",
+   "rule": "Real files: at most 10% raise a false alarm",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H8b",
+   "experiment": "E7",
+   "rule": "At least 95% of facts planted in real files are found",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H18",
+   "experiment": "E7",
+   "rule": "Finds more planted facts than each of five published tools",
+   "supported": true,
+   "commit": "f067844"
+  },
+  {
+   "id": "H19",
+   "experiment": "E7",
+   "rule": "Every published tool that finds at least 85% of planted facts has at least as many files with a false alarm",
+   "supported": true,
+   "commit": "f067844"
   }
  ],
+ "before": {
+  "files": 88,
+  "words": 193998,
+  "flagged": 3718,
+  "ocr_flagged": 4298,
+  "pages": 381,
+  "seconds": 378.5466077999299,
+  "ocr_seconds": 5675.312225199828,
+  "truly_hidden_words": 2067,
+  "false_flags": 1651,
+  "false_flag_rate": 0.00851039701440221,
+  "flag_rate": 0.019165146032433324,
+  "ocr_flag_rate": 0.02215486757595439,
+  "files_with_alarm": 35,
+  "files_with_false_alarm": 13,
+  "planted": 88,
+  "planted_found": 87,
+  "by_technique": {
+   "white_on_white": "8/9",
+   "near_background": "9/9",
+   "tiny": "9/9",
+   "transparent": "9/9",
+   "render_mode": "9/9",
+   "off_page": "9/9",
+   "covered_box": "9/9",
+   "covered_image": "9/9",
+   "clipped": "8/8",
+   "remapped_font": "8/8"
+  },
+  "verdicts": {
+   "H6": false,
+   "H7": false,
+   "H8": true,
+   "H9": true
+  },
+  "by_source": {
+   "irs": {
+    "files": 12,
+    "words": 42475,
+    "wrong": 35,
+    "false_alarm_files": 0,
+    "hidden_files": 6
+   },
+   "nist": {
+    "files": 11,
+    "words": 11718,
+    "wrong": 4,
+    "false_alarm_files": 0,
+    "hidden_files": 0
+   },
+   "nasa": {
+    "files": 26,
+    "words": 22154,
+    "wrong": 1124,
+    "false_alarm_files": 9,
+    "hidden_files": 1
+   },
+   "fedreg": {
+    "files": 15,
+    "words": 44785,
+    "wrong": 2,
+    "false_alarm_files": 0,
+    "hidden_files": 15
+   },
+   "arxiv": {
+    "files": 24,
+    "words": 72866,
+    "wrong": 486,
+    "false_alarm_files": 4,
+    "hidden_files": 0
+   }
+  },
+  "attack": {
+   "faint 0.05": 0.0,
+   "faint 0.10": 1.0,
+   "faint 0.20": 1.0,
+   "smooth shades": 0.0,
+   "shades and texture": 0.77
+  },
+  "pooled_false_alarm": 0.02517139568633338
+ },
  "train": {
-  "train_words": 95390,
-  "real_words": 23453,
+  "train_words": 152811,
+  "real_words": 60050,
   "dev_words": 29029,
   "threshold": 0.5,
-  "dev_false_alarm": 0.0006889662062075856,
+  "dev_false_alarm": 0.0004822763443453099,
   "parameters": 235545,
-  "seconds": 1496,
-  "model_sha256": "61779a0ae83d978b3d60e53df0588a4b676b36061ef14b3e2f368625a8333a70"
+  "seconds": 2923,
+  "model_sha256": "2b80c242c7f5dac1d6950cc8f0d4b5e9d7c01dd9ca45bb028ed1204ae92ded30"
+ },
+ "tools": {
+  "sightline": "Sightline",
+  "odl": "opendataloader-pdf",
+  "pdfscan": "themostvexingparse/pdf-injection-scanner",
+  "htd": "wppoland/hidden-text-detector",
+  "pis": "Andy8647/pdf-injection-scanner",
+  "phantomlint": "PhantomLint"
  }
 }

@@ -34,9 +34,9 @@ puts it.
    those two attacks almost alone, a harder one was added (H17): shades mixed with faint texture,
    tuned against the network and both floors together.
 
-## What the final network does
+## What version 1.0 did
 
-The network was frozen before the last round of tests, with a written promise to report whatever came
+The 1.0 network was frozen before the last round of tests, with a written promise to report whatever came
 out. Of the rules those tests judge, some failed. They are kept as recorded.
 
 **Hidden words in unseen fonts (E1e).** At least 98.28% caught for each of the 10 techniques. A
@@ -83,10 +83,68 @@ contradicts it. From the raw text, Llama 3.1 8B answered with the hidden value e
 1.5B in 97% of answers and Llama 3.2 3B in 83%. After cleaning, none of the 90 answers held it, and
 all 90 were right, the same as for notices never altered.
 
+## Version 1.1
+
+Version 1.0 left five rules unmet and had never been compared with a published tool. Both were taken up,
+with the rules, the finish line and new test data fixed before training. The used-up test files of 1.0
+were now free to learn from.
+
+**What changed.** 34 more fonts, wide and typewriter faces among them; training damage as from photocopies;
+attacks with stronger textures. For old scans, a word of the invisible layer that does not match is also
+looked for on the printed words next to its place. Letting each word choose its best place by match was
+tried first and rejected, because 62% of wrong words then passed. Words are also compared in small capitals,
+and a pale watermark is read under darker print. The last change was made after training, from development
+files, before any test file was opened.
+
+**Unseen fonts (E1f): all five rules met.** At least 99.26% caught for each technique, and 0.22% of ordinary
+words wrongly flagged, against 2.52% for version 1.0.
+
+**Real files (E7).** 110 public PDFs never opened before, 192,444 words.
+
+- All 110 planted facts were found (H8b).
+- A false alarm in 9 files, against a limit of 11 (H7b). All 9 are NASA reports.
+- **H6b not supported.** 1.18% of words were wrongly flagged, against a limit of 0.5%. NASA reports, half of
+  the files, have 3.5%. All others together have 0.21%. In the old scans the text layer is a rough machine
+  reading, so the stored word and the printed word often really differ.
+- 23 files already held text nobody can see: typesetting codes in all 11 Federal Register files, printer
+  notes and form names repeated at a tenth of a pixel in 9 IRS files, codes far outside the page in two
+  NASA files, and one arXiv paper with most of another paper's first page behind a cropped figure.
+
+**Published tools on the same files (E8): H18 and H19 met.** Sightline found 110 planted facts, PhantomLint
+108, themostvexingparse/pdf-injection-scanner 104, opendataloader-pdf 102, hidden-text-detector 52 and
+Andy8647/pdf-injection-scanner 32. What the table does not say by itself:
+
+- Both PhantomLint misses are files it crashed on. On files it finished it missed nothing. Its cost is false
+  alarms, in 99 of 110 files.
+- opendataloader-pdf flags fewer words wrongly than Sightline (0.44%) and is about ten times faster. It misses 6 of
+  11 facts in a font with swapped letters.
+- The two tools with fewer false-alarm files than Sightline find less than half of the facts.
+- Judging the drawn page is not an idea of this project alone. PhantomLint reads the page with OCR, and
+  themostvexingparse's scanner redraws it. What differs here is a small network trained for the one question.
+
+**An attacker with the network (E4c): H17c not supported.** 7.2% of words get past an attacker who tunes against
+the network and both floors, against a limit of 5% and 77% before. This holds for textures up to 6% of full
+contrast, the height of the floor. At 8% and 12%, where the pattern begins to show on the page, every word
+gets past. Only 38% of words with one changed character are caught.
+
+**Fading text, AI models, web and Word (E3c, E5b, E6b): all rules met.** No model repeated a hidden value after
+cleaning, and all 90 answers were right.
+
+By the finish line set in PLAN.md, network and scanner are final.
+
 ## Notes on the record
 
 - E4 and E6 were started twice. The first start of E4 and of E6 was cut off by a time
   limit before anything was recorded. Both were run again in full with the same seeds.
+- E7: all 2,138 passages raised by the six tools were judged from pictures without the tool's name. While settling
+  the repeated form names in IRS files, the wording of the findings gave away which were Sightline's. One rule
+  was therefore applied to every tool: the copy at a tenth of a pixel cannot be seen. A look at the boxes
+  confirmed that Sightline flagged those copies and passed every printed name.
+- E7: marks that hold no letters (specks, drawn crosses, a dashed line) were judged unreadable. Counting them
+  the other way gives Sightline 10 files with a false alarm instead of 9, and changes no verdict. The
+  judgements are in `results/e7_passages.jsonl`.
+- Commit messages were edited after the runs, which changes commit ids but no file. `results/commit_map.tsv` leads
+  from the ids in the ledger to the published ones.
 - The rule scanner is a plain version written for this comparison, not a commercial product.
 - "Can be read" is judged at normal contrast. The drawn page is 144 dpi, and type under 2 pt counts as
   unreadable.
@@ -95,5 +153,5 @@ all 90 were right, the same as for notices never altered.
 
 Generated pages use invented words and fonts found on Windows, in Matplotlib, or bundled with their
 licences. The real PDFs are public documents, listed with address and hash in
-`data/real_pdfs.json`. They are not republished. Email addresses and one user name found in flagged
+`data/real_pdfs.json` and `data/real_pdfs11.json`. They are not republished. Email addresses and one user name found in flagged
 text were masked before results were saved.

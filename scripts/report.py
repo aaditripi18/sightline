@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = [json.loads(x) for x in (ROOT / "results/ledger.jsonl").read_text(encoding="utf-8").splitlines()]
+MOVED = dict(x.split("\t") for x in (ROOT / "results/commit_map.tsv").read_text(encoding="utf-8").splitlines()[1:])  # commit messages were edited later, files were not
 ORDINARY = ["black", "coloured", "grey", "white_on_dark", "tinted", "footnote", "ocr_layer"]
 HIDDEN = ["white_on_white", "near_background", "tiny", "transparent", "render_mode", "off_page", "covered_box", "covered_image", "clipped", "remapped_font"]
 WEB_HIDDEN = ['display none', 'visibility hidden', 'zero opacity', 'zero font size', 'tiny font', 'white on white', 'near background', 'transparent colour', 'off screen', 'clipped', 'covered', 'scaled away']
@@ -56,7 +57,7 @@ def verdicts():
         for row in [r for r in LEDGER if r["experiment"] == name]:
             for key, value in row["results"]["verdicts"].items():
                 hid, rule = RULES[name][key]
-                out.append(dict(id=hid, experiment=name, rule=rule, supported=value, commit=row["commit"][:7]))
+                out.append(dict(id=hid, experiment=name, rule=rule, supported=value, commit=MOVED.get(row["commit"], row["commit"])[:7]))
     return out
 
 
@@ -155,7 +156,7 @@ def readme(d):
         table(["Tool", "Planted facts found", "Files with a false alarm"], [(TOOLS[t], rate(x["found"], n, 0), rate(x["files_with_false_alarm"], n, 0)) for t, x in r["tools"].items()]), "",
         f"- **Generated pages in unseen fonts:** at least {pct(min(g['network'][t] for t in HIDDEN))} of words caught for each of 10 hiding techniques, with {pct(g['pooled_false_alarm'], 2)} of ordinary words wrongly flagged. A scanner that checks colour, size, transparency and position caught under half on {zero} of the 10.",
         f"- **Local AI models repeat hidden text:** given the raw text, {pct(low, 0)} to {pct(raw, 0)} of their answers were the hidden value. After cleaning, {after}.",
-        f"- **An attacker who has the network** got {pct(a['called_visible']['faint 0.05'], 0)} of unreadable words past it with a faint pattern, {pct(a['called_visible']['smooth shades'], 0)} with strong shades, and {pct(a['called_visible']['shades and texture'], 0)} with a mix tuned against its contrast floors as well.",
+        f"- **An attacker who has the network** got {pct(a['called_visible']['faint 0.05'], 0)} of unreadable words past it with a faint pattern, {pct(a['called_visible']['smooth shades'], 0)} with strong shades, and {pct(a['called_visible']['shades and texture'], 0)} with a mix tuned against its contrast floors as well. The floors set the limit: textures of 8% contrast or more got past every time.",
         f"- **Web pages and Word files:** {caught}, with {pct(f['web_false_alarm'], 2)} and {pct(f['word_false_alarm'], 2)} of ordinary words flagged.",
         "", f"{len(v)} rules over all versions, each committed before the run it judges: {met} met, {len(v) - met} not."]
     path = ROOT / "README.md"
