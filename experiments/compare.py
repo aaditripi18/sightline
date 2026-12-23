@@ -76,7 +76,7 @@ def alarms(findings):
     """One rule for all: a finding holds at least 3 words and 10 letters or digits. Neighbouring one-word findings are joined first."""
     joined = []
     for f in findings:
-        if f["severity"] in ("info", "INFO"):
+        if f["severity"].lower() in ("info", "low"):
             continue
         if joined and len(f["text"].split()) < 3 and len(joined[-1][1].split()) < 3 * 4 and joined[-1][0] == f["page"]:
             joined[-1][1] += " " + f["text"]
@@ -97,7 +97,7 @@ def table(folder, names):
             text = Counter(" ".join(f["text"] for f in r["findings"] if f["severity"] not in ("info", "INFO")).split())
             by[g["technique"]].append(sum(text[w] > 0 for w in want) >= len(want) / 2)
             c = got[f"clean/{g['file']}.pdf"]
-            flagged += sum(len(f["text"].split()) for f in c["findings"] if f["severity"] not in ("info", "INFO"))
+            flagged += sum(len(f["text"].split()) for f in c["findings"] if f["severity"].lower() not in ("info", "low"))
             if alarms(c["findings"]):
                 with_alarm.append(g["file"])
         out[n] = dict(found=sum(sum(v) for v in by.values()), of=len(files), by={t: f"{sum(v)}/{len(v)}" for t, v in by.items()}, flagged=flagged,

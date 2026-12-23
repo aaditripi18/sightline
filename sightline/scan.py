@@ -1,4 +1,5 @@
 """Scan a document: which extracted words can a person not see?"""
+import unicodedata
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -43,7 +44,7 @@ def _visibility(model, image, words):
         return np.zeros(0)
     pairs = np.stack([crops.pair(image, w) for w in words])
     out = net.visible_probability(model, pairs)
-    small = [i for i, w in enumerate(words) if out[i] < 0.5 and any(c.islower() for c in w.text) and crops.comparable(w.text)]
+    small = [i for i, w in enumerate(words) if out[i] < 0.5 and any(unicodedata.category(c) == "Ll" for c in w.text) and crops.comparable(w.text)]
     if small:
         out[small] = np.maximum(out[small], net.visible_probability(model, np.stack([crops.pair(image, words[i], True) for i in small])))
     for i, w in enumerate(words):

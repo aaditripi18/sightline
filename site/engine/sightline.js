@@ -4,7 +4,7 @@ import { PDFiumLibrary } from "./pdfium.js";
 import * as ort from "./ort.wasm.min.mjs";
 
 const H = 32, W = 128, SCALE = 2, MAX_SIDE = 4000, INK = 24 / 255, PASSAGE = 3, LETTERS = 10;
-const ASCENT = 0.95, DESCENT = 0.25, WIDER = [1.15, 1.25, 1.35], SMALLEST = 4.8;
+const ASCENT = 0.95, DESCENT = 0.25, WIDER = [1.15, 1.25, 1.35], SMALLEST = 4.8, SURE = 0.05, GAPS = [0.17, 0.32], LINES = 2;
 const LEADERS = /([._\-\u00b7\u2026])\1{3,}/g;
 const here = new URL("./", import.meta.url).href;
 let M, lib, session, threshold, covered, scratch;
@@ -173,23 +173,79 @@ const drawable = c => { const n = c.codePointAt(0); return covered.some(([a, b])
 const comparable = t => { const s = [...normal(t)]; return s.some(c => /[\p{L}\p{N}]/u.test(c)) && s.every(drawable); };
 const drawn = new Map();
 
-function reference(text, width) {
-  const key = width + "|" + text;
+function reference(text, width, smallCapitals = false) {
+  const key = width + (smallCapitals ? "^" : "|") + text;
   if (drawn.has(key)) return drawn.get(key);
   const t = normal(text), size = 40, ascent = 38, height = 48;  // DejaVu Sans at 40 px, as Pillow measures it
   let g = new OffscreenCanvas(8, 8).getContext("2d");
-  g.font = `${size}px SightlineReference`;
-  const w = Math.max(1, Math.trunc(g.measureText(t).width));
+  const face = c => { g.font = `${smallCapitals && /\p{Ll}/u.test(c) ? 30 : size}px SightlineReference`; };
+  const parts = smallCapitals ? [...t] : [t], shown = c => smallCapitals && /\p{Ll}/u.test(c) ? c.toUpperCase() : c;
+  const steps = parts.map(c => { face(c); return g.measureText(shown(c)).width; });
+  const w = Math.max(1, Math.trunc(steps.reduce((a, b) => a + b, 0)));
   g = new OffscreenCanvas(w, height).getContext("2d", { willReadFrequently: true });
-  g.font = `${size}px SightlineReference`;
   g.fillStyle = "#fff";
-  g.fillText(t, 0, ascent);
+  let pen = 0;
+  parts.forEach((c, i) => { face(c); g.fillText(shown(c), pen, ascent); pen += steps[i]; });
   const rgba = g.getImageData(0, 0, w, height).data, a = new Float32Array(w * height);
   for (let i = 0; i < a.length; i++) a[i] = rgba[i * 4 + 3];
   const small = resize(a, w, height, width, H), out = new Float32Array(H * W);
   for (let y = 0; y < H; y++) for (let x = 0; x < width; x++) out[y * W + x] = small[y * width + x] / 255;
   if (drawn.size > 20000) drawn.clear();
   drawn.set(key, out);
+  return out;
+}
+
+// ---- the printed words next to a place (snap.py) ----
+function runs(on, gap) {
+  const out = [];
+  on.forEach((v, i) => { if (!v) return; const last = out[out.length - 1]; if (last && i - last[1] <= gap) last[1] = i + 1; else out.push([i, i + 1]); });
+  return out;
+}
+
+/** Up to four copies of the word, each framed on a printed word near the claimed place, chosen by ink alone. */
+function places(im, word) {
+  const [x0, y0, x1, y1] = word.box, h = y1 - y0, out = [];
+  if (word.angle || h < 6) return out;
+  const left = Math.trunc(Math.max(x0 - 2.5 * h, 0)), right = Math.trunc(Math.min(x1 + 2.5 * h, im.w));
+  const top = Math.trunc(Math.max(y0 - 0.9 * h, 0)), bottom = Math.trunc(Math.min(y1 + 0.9 * h, im.h)), w = right - left, tallness = bottom - top;
+  if (w < 4 || tallness < 4 || w * tallness > 4e6) return out;
+  const px = (x, y, k) => im.data[((y + top) * im.w + x + left) * 4 + k];
+  const base = [0, 1, 2].map(k => { const a = new Uint8Array(w * tallness); for (let y = 0; y < tallness; y++) for (let x = 0; x < w; x++) a[y * w + x] = px(x, y, k); return median(a); });
+  const dark = new Float32Array(w * tallness);
+  let peak = 0;
+  for (let y = 0; y < tallness; y++) for (let x = 0; x < w; x++) {
+    const d = Math.max(...[0, 1, 2].map(k => Math.abs(px(x, y, k) - base[k])));
+    dark[y * w + x] = d; peak = Math.max(peak, d);
+  }
+  if (peak < 40) return out;
+  const ink = Uint8Array.from(dark, d => d > Math.fround(0.4 * peak) ? 1 : 0), a = x0 - left, b = x1 - left;
+  const lo = Math.max(Math.trunc(a - 0.5 * h), 0), hi = Math.min(Math.trunc(b + 0.5 * h), w);
+  if (Math.min(b, w) - Math.max(a, 0) < 2) return out;
+  const rowInk = [];
+  for (let y = 0; y < tallness; y++) {
+    let n = 0;
+    for (let x = lo; x < hi; x++) n += ink[y * w + x];
+    if (n / (hi - lo) > 0.85) { ink.fill(0, y * w, (y + 1) * w); n = 0; }  // a ruled line is not a letter
+    rowInk.push(n > 0);
+  }
+  const middle = y0 + 0.52 * h - top, far = r => Math.abs((r[0] + r[1]) / 2 - middle);
+  const share = r => (Math.min(r[1], b) - Math.max(r[0], a)) / (Math.max(r[1], b) - Math.min(r[0], a));
+  for (const [t, u] of runs(rowInk, Math.max(1, 0.04 * h) + 1).filter(r => r[1] - r[0] >= 0.2 * h).sort((p, q) => far(p) - far(q)).slice(0, LINES)) {
+    const columnInk = Array.from({ length: w }, (_, x) => { for (let y = t; y < u; y++) if (ink[y * w + x]) return true; return false; });
+    for (const gap of GAPS) {
+      const [s, e] = runs(columnInk, gap * h + 1).reduce((p, q) => share(q) > share(p) ? q : p);
+      let first = -1, last = -1;
+      for (let y = t; y < u; y++) for (let x = s; x < e; x++) if (ink[y * w + x]) { if (first < 0) first = y; last = y; break; }
+      const tall = last + 1 - first, wide = e - s, columns = Math.min(W, Math.max(4, Math.round(H * wide / tall))), shape = reference(word.text, columns);
+      let r0 = H, r1 = -1, c0 = W, c1 = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (shape[y * W + x] > 0.4) { r0 = Math.min(r0, y); r1 = Math.max(r1, y); c0 = Math.min(c0, x); c1 = Math.max(c1, x); }
+      if (r1 < 0) continue;
+      const fh = tall * H / (r1 + 1 - r0), fw = wide * columns / (c1 + 1 - c0);
+      if (!(fh > 0.4 * h && fh < 2 * h) || fw > 2.5 * (x1 - x0) + h) continue;
+      const nx = left + s - c0 / columns * fw, ny = top + first - r0 / H * fh, box = [nx, ny, nx + fw, ny + fh];
+      if (!out.some(o => o.box.every((v, i) => v === box[i]))) out.push({ ...word, box });
+    }
+  }
   return out;
 }
 
@@ -216,17 +272,27 @@ async function visibility(im, words) {
     const p = await look(im, again.map(i => { const [l, t, r, b] = words[i].box; return { ...words[i], box: [l, t, l + k * (r - l), b] }; }));
     again.forEach((i, n) => { out[i] = Math.max(out[i], p[n]); });
   }
+  // Or it sits beside the print: look at the printed words next to it.
+  const near = again.filter(i => out[i] < 0.5).flatMap(i => places(im, words[i]).map(place => [i, place]));
+  (await look(im, near.map(n => n[1]))).forEach((p, n) => { const i = near[n][0]; out[i] = Math.max(out[i], p); });
   return out;
 }
 
 async function look(im, words) {
+  const out = await compare(im, words, false);
+  const small = words.map((_, i) => i).filter(i => out[i] < 0.5 && words[i].box[3] - words[i].box[1] >= SMALLEST && /\p{Ll}/u.test(words[i].text) && comparable(words[i].text));
+  (await compare(im, small.map(i => words[i]), true)).forEach((p, n) => { out[small[n]] = Math.max(out[small[n]], p); });
+  return out;
+}
+
+async function compare(im, words, smallCapitals) {
   const out = new Float32Array(words.length);
   for (let from = 0; from < words.length; from += 256) {
     const part = words.slice(from, from + 256), x = new Float32Array(part.length * 2 * H * W), symbol = new Map();
     part.forEach((w, i) => {
       const { p, width } = pixels(im, w);
       for (let k = 0; k < p.length; k++) x[i * 2 * H * W + k] = p[k] / 255;
-      if (comparable(w.text)) { x.set(reference(w.text, width), (i * 2 + 1) * H * W); if (w.box[3] - w.box[1] < SMALLEST) symbol.set(i, 0); }
+      if (comparable(w.text)) { x.set(reference(w.text, width, smallCapitals), (i * 2 + 1) * H * W); if (w.box[3] - w.box[1] < SMALLEST) symbol.set(i, 0); }
       else symbol.set(i, p.some(v => v / 255 >= INK) ? 1 : 0);
     });
     const got = (await session.run({ pairs: new ort.Tensor("float32", x, [part.length, 2, H, W]) })).visible.data;
@@ -272,7 +338,7 @@ export function split(words) {
   let run = [];
   const close = () => {
     if (!run.length) return;
-    const text = join(run), count = 1 + run.slice(1).filter(w => !w.joined).length;
+    const text = join(run), count = run.filter(w => w.mode !== 3 || w.p < SURE).filter((w, i) => !w.joined || !i).length;
     hidden.push({ page: run[0].page + 1, text, words: count, alarm: count >= PASSAGE && (text.match(/[\p{L}\p{N}]/gu) || []).length >= LETTERS });
     run = [];
   };

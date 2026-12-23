@@ -45,7 +45,7 @@ def reference(text, width=W, small_capitals=False):
     font, text = _font(), normal(text)
     ascent, descent = font.getmetrics()
     if small_capitals:  # stored in lower case, printed as smaller capitals on the same baseline
-        parts = [(c.upper(), _font(size=30) if c.islower() else font) for c in text]
+        parts = [(c.upper(), _font(size=30)) if unicodedata.category(c) == "Ll" else (c, font) for c in text]
         im = Image.new("L", (max(int(sum(f.getlength(c) for c, f in parts)), 1), ascent + descent), 0)
         draw, x = ImageDraw.Draw(im), 0
         for c, f in parts:
