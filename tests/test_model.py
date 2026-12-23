@@ -106,3 +106,19 @@ def test_small_capitals_are_lower_than_the_first_letter():
     top = [np.flatnonzero(half.max(axis=1) > 0.3)[0] for half in np.split(crops.reference("Aaaa", 100, True)[:, :100], [28], axis=1)]
     assert top[1] > top[0] + 2
     assert np.abs(crops.reference("AAAA", 100, True) - crops.reference("AAAA", 100)).mean() < 0.05
+
+
+def test_a_watermark_is_read_under_darker_print():
+    from PIL import Image, ImageDraw
+    from sightline import model as net, pdf, scan
+    im = Image.new("RGB", (420, 90), "white")
+    d = ImageDraw.Draw(im)
+    d.text((20, 20), "Pending", font=crops._font(size=50), fill=(205, 205, 205))
+    box = (20, 18, 20 + crops._font(size=50).getlength("Pending"), 78)
+    for y in (22, 44, 66):
+        d.text((10, y), "the court has declined to extend it to new cases", font=crops._font(size=15), fill="black")
+    image, model = np.asarray(im), net.load()[0]
+    words = [pdf.Word(t, box, 0, 25, (0, 0, 0, 255), 0) for t in ("Pending", "Account")]
+    seen = scan.visibility(model, image, words)
+    assert seen[0] > 0.5 > seen[1]
+    assert crops.pale(np.zeros((30, 90), np.float32)) is None

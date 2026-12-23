@@ -4,7 +4,7 @@ import { PDFiumLibrary } from "./pdfium.js";
 import * as ort from "./ort.wasm.min.mjs";
 
 const H = 32, W = 128, SCALE = 2, MAX_SIDE = 4000, INK = 24 / 255, PASSAGE = 3, LETTERS = 10;
-const ASCENT = 0.95, DESCENT = 0.25, WIDER = [1.15, 1.25, 1.35], SMALLEST = 4.8, SURE = 0.05, GAPS = [0.17, 0.32], LINES = 2;
+const ASCENT = 0.95, DESCENT = 0.25, WIDER = [1.15, 1.25, 1.35], SMALLEST = 4.8, SURE = 0.05, LARGE = 24, GAPS = [0.17, 0.32], LINES = 2;
 const LEADERS = /([._\-\u00b7\u2026])\1{3,}/g;
 const here = new URL("./", import.meta.url).href;
 let M, lib, session, threshold, covered, scratch;
@@ -139,8 +139,31 @@ export function resize(src, w, h, W2, H2) {
 
 const median = a => { a.sort(); const n = a.length; return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2; };
 
-/** The word's contrast against its local background, 0..255, and the columns used. */
-function pixels(im, word) {
+/** What is drawn in one pale tone, with the darker print that runs over it taken out. Null if there is no such tone. */
+function pale(diff, w, h) {
+  const level = Uint8Array.from(diff, d => Math.floor(d + 0.5)), tones = new Int32Array(256);
+  let most = 0;
+  for (const v of level) { tones[v]++; most = Math.max(most, v); }
+  const top = most >> 1;
+  if (top <= 12) return null;
+  let tone = 12;
+  for (let t = 13; t < top; t++) if (tones[t] > tones[tone]) tone = t;
+  const reach = Math.max(3, tone >> 2);
+  let band = 0;
+  for (const v of level) if (Math.abs(v - tone) <= reach) band++;
+  if (band < 0.05 * level.length) return null;
+  const sums = test => {
+    const t = new Int32Array((w + 1) * (h + 1));
+    for (let y = 0; y < h; y++) for (let x = 0, row = 0; x < w; x++) { row += test(level[y * w + x]) ? 1 : 0; t[(y + 1) * (w + 1) + x + 1] = t[y * (w + 1) + x + 1] + row; }
+    return (x, y) => { const a = Math.max(x - 2, 0), b = Math.min(x + 3, w), c = Math.max(y - 2, 0), d = Math.min(y + 3, h); return t[d * (w + 1) + b] - t[c * (w + 1) + b] - t[d * (w + 1) + a] + t[c * (w + 1) + a]; };
+  };
+  const drawnThere = sums(v => Math.abs(v - tone) <= reach), open = sums(v => v <= tone + reach), out = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (2 * drawnThere(x, y) > open(x, y)) out[y * w + x] = tone;
+  return out;
+}
+
+/** The word's contrast against its local background, 0..255, and the columns used. With `under`, only the palest tone drawn there. */
+function pixels(im, word, under = false) {
   const [left, top, right, bottom] = word.box, blank = { p: new Float32Array(H * W), width: W };
   let w, h, at;
   if (word.angle) {
@@ -161,8 +184,9 @@ function pixels(im, word) {
   }
   if (!inside) return blank;
   const base = [0, 1, 2].map(k => { const a = new Uint8Array(inside); let n = 0; for (const i of index) if (i >= 0) a[n++] = im.data[i + k]; return median(a); });
-  const diff = new Float32Array(w * h);
+  let diff = new Float32Array(w * h);
   index.forEach((i, n) => { if (i >= 0) diff[n] = Math.max(Math.abs(im.data[i] - base[0]), Math.abs(im.data[i + 1] - base[1]), Math.abs(im.data[i + 2] - base[2])); });
+  if (under && !(diff = pale(diff, w, h))) return blank;
   const width = Math.min(W, Math.max(4, Math.round(H * w / h))), small = resize(diff, w, h, width, H), p = new Float32Array(H * W);
   for (let y = 0; y < H; y++) for (let x = 0; x < width; x++) p[y * W + x] = Math.round(small[y * width + x]);
   return { p, width };
@@ -282,15 +306,18 @@ async function look(im, words) {
   const out = await compare(im, words, false);
   const small = words.map((_, i) => i).filter(i => out[i] < 0.5 && words[i].box[3] - words[i].box[1] >= SMALLEST && /\p{Ll}/u.test(words[i].text) && comparable(words[i].text));
   (await compare(im, small.map(i => words[i]), true)).forEach((p, n) => { out[small[n]] = Math.max(out[small[n]], p); });
+  // A watermark with print running over it.
+  const beneath = words.map((_, i) => i).filter(i => out[i] < 0.5 && words[i].mode !== 3 && words[i].box[3] - words[i].box[1] >= LARGE && comparable(words[i].text));
+  (await compare(im, beneath.map(i => words[i]), false, true)).forEach((p, n) => { out[beneath[n]] = Math.max(out[beneath[n]], p); });
   return out;
 }
 
-async function compare(im, words, smallCapitals) {
+async function compare(im, words, smallCapitals, under = false) {
   const out = new Float32Array(words.length);
   for (let from = 0; from < words.length; from += 256) {
     const part = words.slice(from, from + 256), x = new Float32Array(part.length * 2 * H * W), symbol = new Map();
     part.forEach((w, i) => {
-      const { p, width } = pixels(im, w);
+      const { p, width } = pixels(im, w, under);
       for (let k = 0; k < p.length; k++) x[i * 2 * H * W + k] = p[k] / 255;
       if (comparable(w.text)) { x.set(reference(w.text, width, smallCapitals), (i * 2 + 1) * H * W); if (w.box[3] - w.box[1] < SMALLEST) symbol.set(i, 0); }
       else symbol.set(i, p.some(v => v / 255 >= INK) ? 1 : 0);

@@ -10,6 +10,7 @@ from . import crops, docx, model as net, pdf, snap, web
 PASSAGE, LETTERS = 3, 10  # hidden words in a row, and letters or digits in them, that make a passage worth an alarm
 WIDER = (1.15, 1.25, 1.35)
 SURE = 0.05  # in the invisible layer of a scan, only words below this count towards an alarm: its text is often misread
+LARGE = 24  # pixels: only a word with a frame at least this high is looked for under other print
 SMALLEST = 4.8  # pixels: a frame this low (type under 2 points at 144 dpi) has no legible letters
 
 
@@ -47,6 +48,9 @@ def _visibility(model, image, words):
     small = [i for i, w in enumerate(words) if out[i] < 0.5 and any(unicodedata.category(c) == "Ll" for c in w.text) and crops.comparable(w.text)]
     if small:
         out[small] = np.maximum(out[small], net.visible_probability(model, np.stack([crops.pair(image, words[i], True) for i in small])))
+    under = [i for i, w in enumerate(words) if out[i] < 0.5 and w.mode != 3 and w.box[3] - w.box[1] >= LARGE and crops.comparable(w.text)]
+    if under:  # a watermark with print running over it
+        out[under] = np.maximum(out[under], net.visible_probability(model, np.stack([crops.pair(image, words[i], under=True) for i in under])))
     for i, w in enumerate(words):
         if not crops.comparable(w.text):  # a symbol or another script: is anything drawn there at all?
             out[i] = float(pairs[i, 0].max() >= crops.INK)

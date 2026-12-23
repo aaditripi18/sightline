@@ -265,6 +265,9 @@ Changes to the scanner:
   its best place by match was tried and rejected: 62% of wrong words passed. With this rule 3.6% do (2.0% before).
 - In an invisible layer only words below 0.05 count towards the 3 words of an alarm.
 - A word that does not match is also compared with its drawing in small capitals.
+- (Added after training, from the dev files and before any test file was opened.) A large word that does not match is also
+  looked at in the palest tone drawn there, with darker print over it taken out. Supreme Court proofs carry such a watermark. It then
+  read 79 of 80 watermark words, and let 2 of 23,806 wrong words pass.
 - The contrast floor goes from 0.05 to 0.06. The palest real text found, a margin note, has 0.056 to 0.075.
 
 Changes to training: 34 more fonts, damage as from photocopies and scans, words from the learning files of 1.1,

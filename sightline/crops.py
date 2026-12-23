@@ -85,20 +85,44 @@ def cut(image, word):
     return full, inside
 
 
-def pixels_u8(image, word):
-    """(contrast against the local background, columns used), letters in their natural proportions."""
+def _window(a):
+    """Sum over the 5 x 5 pixels around each place."""
+    t = np.pad(a.astype(np.int32), 3).cumsum(0).cumsum(1)
+    return t[5:-1, 5:-1] - t[:-6, 5:-1] - t[5:-1, :-6] + t[:-6, :-6]
+
+
+def pale(diff):
+    """What is drawn in one pale tone, with the darker print that runs over it taken out. None if there is no such tone."""
+    level = np.floor(diff + 0.5).astype(np.int64)
+    tones = np.bincount(level.ravel(), minlength=256)
+    top = int(level.max()) // 2
+    if top <= 12:
+        return None
+    tone = 12 + int(tones[12:top].argmax())
+    band = np.abs(level - tone) <= max(3, tone // 4)
+    over = level > tone + max(3, tone // 4)
+    if band.sum() < 0.05 * band.size:
+        return None
+    return np.where(2 * _window(band) > _window(~over), tone, 0).astype(np.float32)
+
+
+def pixels_u8(image, word, under=False):
+    """(contrast against the local background, columns used), letters in their natural proportions.
+    With `under`, only the palest tone that is drawn there."""
     got = cut(image, word)
     if got is None or not got[1].any():
         return np.zeros((H, W), np.uint8), W
     patch, inside = got
     patch = patch.astype(np.float32)
     diff = np.abs(patch - np.median(patch[inside], axis=0)).max(axis=2) * inside
+    if under and (diff := pale(diff)) is None:
+        return np.zeros((H, W), np.uint8), W
     width = int(np.clip(round(H * diff.shape[1] / diff.shape[0]), 4, W))
     out = np.zeros((H, W), np.uint8)
     out[:, :width] = np.asarray(Image.fromarray(diff).resize((width, H), Image.BILINEAR)).round()
     return out, width
 
 
-def pair(image, word, small_capitals=False):
-    p, width = pixels_u8(image, word)
+def pair(image, word, small_capitals=False, under=False):
+    p, width = pixels_u8(image, word, under)
     return np.stack([p.astype(np.float32) / 255, reference(word.text, width, small_capitals)])
