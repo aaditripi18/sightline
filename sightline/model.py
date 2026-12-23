@@ -7,7 +7,7 @@ from torch import nn
 
 WEIGHTS = Path(__file__).parent / "model.pt"
 # Whatever the network says, letters need contrast with what is right next to them:
-FAINTEST = 0.05  # at least this much of full scale,
+FAINTEST = 0.06  # at least this much of full scale,
 SOFTEST = 0.2  # and at least this share of the strongest contrast in the patch (smooth shading has none)
 
 

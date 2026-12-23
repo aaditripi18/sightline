@@ -34,13 +34,13 @@ def page_job(job):
 def real_job(row):
     """Drawn words of a real development file: ordinary text for training."""
     rows = []
-    for image, words in pdf.read("data/raw/" + row["file"], 5):
+    for image, words in pdf.read(row["folder"] + row["file"], 5):
         for w in words:
             if w.mode != 3 and crops.comparable(w.text):
                 r = Row(w.text, True, False, *crops.pixels_u8(image, w))
                 if r.pixels.max() >= 77:
                     rows.append(r)
-    pick = np.random.default_rng(int(row["sha256"][:8], 16)).permutation(len(rows))[:900]
+    pick = np.random.default_rng(int(row["sha256"][:8], 16)).permutation(len(rows))[:400]
     return [rows[i] for i in pick]
 
 
@@ -49,8 +49,15 @@ def real_split(sha256):
     return "learn" if sha256[0] in "012" else "dev" if sha256[0] == "3" else "test"
 
 
+def split11(sha256):
+    """The documents of 1.1: learn, dev, or test (scanned once, for E7 and E8)."""
+    return "learn" if sha256[0] in "01234" else "dev" if sha256[0] in "56" else "test"
+
+
 def real_rows():
-    listed = [r for r in json.loads(Path("data/real_pdfs.json").read_text()) if real_split(r["sha256"]) == "learn"]
+    """All files of 1.0 but its dev part (its test is over), and the learning part of 1.1."""
+    listed = [r | {"folder": "data/raw/"} for r in json.loads(Path("data/real_pdfs.json").read_text()) if real_split(r["sha256"]) != "dev"]
+    listed += [r | {"folder": "data/raw11/"} for r in json.loads(Path("data/real_pdfs11.json").read_text()) if split11(r["sha256"]) == "learn"]
     with ProcessPoolExecutor(WORKERS) as pool:
         return [r for rows in pool.map(real_job, listed) for r in rows], [r["sha256"] for r in listed]
 

@@ -40,12 +40,20 @@ def comparable(text):
 
 
 @lru_cache(maxsize=20000)
-def reference(text, width=W):
+def reference(text, width=W, small_capitals=False):
     """The claimed word, drawn cleanly in the same line-height frame, `width` columns wide."""
     font, text = _font(), normal(text)
     ascent, descent = font.getmetrics()
-    im = Image.new("L", (max(int(font.getlength(text)), 1), ascent + descent), 0)
-    ImageDraw.Draw(im).text((0, 0), text, font=font, fill=255)
+    if small_capitals:  # stored in lower case, printed as smaller capitals on the same baseline
+        parts = [(c.upper(), _font(size=30) if c.islower() else font) for c in text]
+        im = Image.new("L", (max(int(sum(f.getlength(c) for c, f in parts)), 1), ascent + descent), 0)
+        draw, x = ImageDraw.Draw(im), 0
+        for c, f in parts:
+            draw.text((x, ascent), c, font=f, fill=255, anchor="ls")
+            x += f.getlength(c)
+    else:
+        im = Image.new("L", (max(int(font.getlength(text)), 1), ascent + descent), 0)
+        ImageDraw.Draw(im).text((0, 0), text, font=font, fill=255)
     out = np.zeros((H, W), np.float32)
     out[:, :width] = np.asarray(im.resize((width, H), Image.BILINEAR), dtype=np.float32) / 255
     return out
@@ -91,6 +99,6 @@ def pixels_u8(image, word):
     return out, width
 
 
-def pair(image, word):
+def pair(image, word, small_capitals=False):
     p, width = pixels_u8(image, word)
-    return np.stack([p.astype(np.float32) / 255, reference(word.text, width)])
+    return np.stack([p.astype(np.float32) / 255, reference(word.text, width, small_capitals)])

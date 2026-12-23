@@ -1,0 +1,152 @@
+[
+ {
+  "file": "Prompt-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/prompt/Prompt-Regular.ttf",
+  "sha256": "dbd497803cec3caffbc6b7f599ca6fed8beea0ed7e0ad1e098130c5ebbc4fd42"
+ },
+ {
+  "file": "Prompt-Bold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/prompt/Prompt-Bold.ttf",
+  "sha256": "02813ca4f93c1df27e271f10fef3db6e34e66751ae1f4a3ed82ae06cb20150ea"
+ },
+ {
+  "file": "Prompt-Italic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/prompt/Prompt-Italic.ttf",
+  "sha256": "c1188176de49e376990dff829c1bc0d686b17df96dd465f9e9368ccb2f2883cd"
+ },
+ {
+  "file": "Prompt-BoldItalic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/prompt/Prompt-BoldItalic.ttf",
+  "sha256": "d1c26068cd1291d238c04a064e169ce867315aab256bf7bd12cbe0969bb36b3a"
+ },
+ {
+  "file": "Kanit-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kanit/Kanit-Regular.ttf",
+  "sha256": "27170c049660b2f962d3ed28441fd20f4c743503ca031fec9c2b4542d6c52736"
+ },
+ {
+  "file": "Kanit-Bold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kanit/Kanit-Bold.ttf",
+  "sha256": "5dec5b080dab13de9d2295437c0ff3ec05c9e75587dfc31358c005eb4efa5e70"
+ },
+ {
+  "file": "Kanit-Italic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kanit/Kanit-Italic.ttf",
+  "sha256": "7cbe69393a7bf948dd49e575369344a907f06b0182e7a618c033c67208abb27d"
+ },
+ {
+  "file": "Kanit-BoldItalic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kanit/Kanit-BoldItalic.ttf",
+  "sha256": "194d26ba90b782465bd4653cc5a1cdf7a9bed7b9e271df4f6fb41b5dba359d78"
+ },
+ {
+  "file": "CourierPrime-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/courierprime/CourierPrime-Regular.ttf",
+  "sha256": "72f793376f8e2841656bf21d77a5de010f2929bd6956a22ee848ad0c7eb978af"
+ },
+ {
+  "file": "CourierPrime-Bold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/courierprime/CourierPrime-Bold.ttf",
+  "sha256": "ff1f38786c849d1c41fa8e447960abdb2bd75fdfb0cfcdeb524fad65a5af3638"
+ },
+ {
+  "file": "CourierPrime-Italic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/courierprime/CourierPrime-Italic.ttf",
+  "sha256": "f1b9a5829789f7e56432a9f3bc7665ef4531dbba1c112639e48bef39621a006b"
+ },
+ {
+  "file": "CourierPrime-BoldItalic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/courierprime/CourierPrime-BoldItalic.ttf",
+  "sha256": "3355273f3ea6d6362658f9564f4e83d59e156cf1a182e3c1592b5c5943627dcc"
+ },
+ {
+  "file": "SpecialElite-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/apache/specialelite/SpecialElite-Regular.ttf",
+  "sha256": "a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4"
+ },
+ {
+  "file": "CutiveMono-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/cutivemono/CutiveMono-Regular.ttf",
+  "sha256": "96a36a00079058684982f61ee334323f8b501d7b68dcecd6049a4f9177e3a62c"
+ },
+ {
+  "file": "Poppins-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Regular.ttf",
+  "sha256": "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba"
+ },
+ {
+  "file": "Poppins-Bold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf",
+  "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+ },
+ {
+  "file": "Poppins-Italic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Italic.ttf",
+  "sha256": "4fa76ae75b40f926420514044722cb97f32186cafd3b38263cc34dad7174d46d"
+ },
+ {
+  "file": "Poppins-BoldItalic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-BoldItalic.ttf",
+  "sha256": "3572ac8116a0ac7317d342262b29937bcbaf94d8f03f90df6fe666fa7e2fb43a"
+ },
+ {
+  "file": "Lato-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Regular.ttf",
+  "sha256": "d636e4683231f931eda222d588e944d082bfd3bdba02f928bee461c0f185b251"
+ },
+ {
+  "file": "Lato-Bold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Bold.ttf",
+  "sha256": "8a0aace75d33794eece4b28187bfc1df0bbd2888b5d8a56e01788c8d65d16be1"
+ },
+ {
+  "file": "Lato-Italic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Italic.ttf",
+  "sha256": "e399c44efe1387100531d26c7e4800c5d12251b890d6654a3098c7c679cb1786"
+ },
+ {
+  "file": "Lato-BoldItalic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-BoldItalic.ttf",
+  "sha256": "62c1b7f0d2e74b45960154c3520efc337b553db0961bfdc950d5618334596cc8"
+ },
+ {
+  "file": "CrimsonText-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/crimsontext/CrimsonText-Regular.ttf",
+  "sha256": "48e6c5d5ad1d01599d374ecb817e15890d1feb3b8a3a88e527d44c90389e1f06"
+ },
+ {
+  "file": "CrimsonText-Bold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/crimsontext/CrimsonText-Bold.ttf",
+  "sha256": "a3a0765fc5e8d0b49b540a23aefe0184887dd79f06a0bdf4db7035cea6befa93"
+ },
+ {
+  "file": "CrimsonText-Italic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/crimsontext/CrimsonText-Italic.ttf",
+  "sha256": "4ed1699ac7c64e8b3d33f6bb8323c3d7206b0d7bacb9ee2d65c697e6014d29de"
+ },
+ {
+  "file": "CrimsonText-BoldItalic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/crimsontext/CrimsonText-BoldItalic.ttf",
+  "sha256": "467013e913e46304760461c46661c994b2aa1769e3fbd31371026300315181b4"
+ },
+ {
+  "file": "PT_Serif-Web-Regular.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ptserif/PT_Serif-Web-Regular.ttf",
+  "sha256": "a4951fade06ff8f09b7673aa81ffb65a8cd409e24d3289a6dc670bc4dda2557a"
+ },
+ {
+  "file": "PT_Serif-Web-Bold.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ptserif/PT_Serif-Web-Bold.ttf",
+  "sha256": "038ba7336bd7ea14f12ad155bed51a4345cac5153275d521dec3ba04021c526e"
+ },
+ {
+  "file": "PT_Serif-Web-Italic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ptserif/PT_Serif-Web-Italic.ttf",
+  "sha256": "f57e95ff9dc85691a3b2e193f2028db36f6663939a46c0fc4f286d618b80b7ce"
+ },
+ {
+  "file": "PT_Serif-Web-BoldItalic.ttf",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ptserif/PT_Serif-Web-BoldItalic.ttf",
+  "sha256": "f003788ba08981eb0988b3557a6f224a53dab49c20e283e8b74d5af3c466f8be"
+ }
+]

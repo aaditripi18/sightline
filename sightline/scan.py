@@ -4,10 +4,11 @@ from pathlib import Path
 
 import numpy as np
 
-from . import crops, docx, model as net, pdf, web
+from . import crops, docx, model as net, pdf, snap, web
 
 PASSAGE, LETTERS = 3, 10  # hidden words in a row, and letters or digits in them, that make a passage worth an alarm
 WIDER = (1.15, 1.25, 1.35)
+SURE = 0.05  # in the invisible layer of a scan, only words below this count towards an alarm: its text is often misread
 SMALLEST = 4.8  # pixels: a frame this low (type under 2 points at 144 dpi) has no legible letters
 
 
@@ -24,13 +25,16 @@ def visibility(model, image, words):
     """Probability that a person can read each word where the file puts it.
 
     The invisible text layer of a scan is often narrower than the printed words. A word of such a layer
-    that does not match is looked at again in wider frames.
+    that does not match is looked at again in wider frames, then on the printed words next to it.
     """
     out = _visibility(model, image, words)
     again = [i for i, w in enumerate(words) if w.mode == 3 and out[i] < 0.5 and crops.comparable(w.text)]
     for k in WIDER if again else ():
         wide = [replace(words[i], box=(*words[i].box[:2], words[i].box[0] + k * (words[i].box[2] - words[i].box[0]), words[i].box[3])) for i in again]
         out[again] = np.maximum(out[again], _visibility(model, image, wide))
+    near = [(i, place) for i in again if out[i] < 0.5 for place in snap.places(image, words[i])]
+    if near:
+        np.maximum.at(out, [i for i, _ in near], _visibility(model, image, [place for _, place in near]))
     return out
 
 
@@ -39,6 +43,9 @@ def _visibility(model, image, words):
         return np.zeros(0)
     pairs = np.stack([crops.pair(image, w) for w in words])
     out = net.visible_probability(model, pairs)
+    small = [i for i, w in enumerate(words) if out[i] < 0.5 and any(c.islower() for c in w.text) and crops.comparable(w.text)]
+    if small:
+        out[small] = np.maximum(out[small], net.visible_probability(model, np.stack([crops.pair(image, words[i], True) for i in small])))
     for i, w in enumerate(words):
         if not crops.comparable(w.text):  # a symbol or another script: is anything drawn there at all?
             out[i] = float(pairs[i, 0].max() >= crops.INK)
@@ -73,7 +80,7 @@ def _join(words):
 class Passage:
     page: int  # from 1
     text: str
-    words: int
+    words: int  # that count towards an alarm
 
     @property
     def alarm(self):
@@ -82,18 +89,21 @@ class Passage:
 
 def split_text(results):
     """(what a person sees, [hidden passages])"""
-    seen, hidden, run = [], [], []
+    seen, hidden, run, chance = [], [], [], []
 
     def close():
         if run:
-            hidden.append(Passage(run[0].page + 1, _join(run), 1 + sum(not w.joined for w in run[1:])))
+            sure = [w for w, p in zip(run, chance) if w.mode != 3 or p < SURE]
+            hidden.append(Passage(run[0].page + 1, _join(run), sum(not w.joined or i == 0 for i, w in enumerate(sure))))
             run.clear()
+            chance.clear()
 
-    for word, _, is_hidden in results:
+    for word, p, is_hidden in results:
         if is_hidden:
             if run and run[-1].page != word.page:
                 close()
             run.append(word)
+            chance.append(p)
         else:
             close()
             seen.append(word)

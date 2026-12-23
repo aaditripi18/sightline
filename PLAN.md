@@ -247,3 +247,47 @@ the time. So:
   most 0.05, tuned for 40 steps from 5 starts against the network and both floors, pass for at most
   5% of words.
 The result is final: the network is frozen after this training, whatever E1e, E3b, E4b, E2, E5 and E6 show.
+
+# Version 1.1
+
+**2026-12-23, after 1.0, written before the new network is trained and before any 1.1 test file is opened.**
+Version 1.0 left five rules unmet (H2e, H5e, H6, H7, H17) and had no comparison with published tools.
+Its test files and fonts are used up, so they are now free to study and to learn from.
+
+What a first look at the 99 used-up files showed. Published tools find 30 to 90 of 99 planted facts, Sightline
+98; no tool finds a fact hidden by a font that draws other letters. Sightline's false alarms have four causes:
+the invisible text layer of an old scan sits beside the print; small capitals are stored in lower case;
+wide and typewriter fonts were not trained on; the scan's own text is misread.
+
+Changes to the scanner:
+- A word of an invisible layer that does not match is also looked at on the printed words next to its place
+  (two nearest lines, two word spacings). The places are chosen by ink alone. Letting each word pick
+  its best place by match was tried and rejected: 62% of wrong words passed. With this rule 3.6% do (2.0% before).
+- In an invisible layer only words below 0.05 count towards the 3 words of an alarm.
+- A word that does not match is also compared with its drawing in small capitals.
+- The contrast floor goes from 0.05 to 0.06. The palest real text found, a margin note, has 0.056 to 0.075.
+
+Changes to training: 34 more fonts, damage as from photocopies and scans, words from the learning files of 1.1,
+and attacks with textures up to 0.12 instead of 0.06, left out when the pattern has begun to draw the word.
+
+New data: 219 public PDFs in `data/real_pdfs11.json` (NASA before 1975 and 1975 to 1999, Supreme Court, RFC Editor,
+IRS, NIST, Federal Register, arXiv), none used before. SHA-256 starting with 0 to 4: learning; 5 or 6: dev; 7 to f:
+test. Four font families not used before: Poppins, Lato, PT Serif, Crimson Text.
+
+Runs, each once, on the network frozen after this training:
+- **E1f** (H1f to H5f): the rules of E1c on the new fonts, stream 9000.
+- **E3c** (H10c), **E5b** (H13b, H14b), **E6b** (H15b, H16b): the rules of E3, E5 and E6 again.
+- **E4c** (H11c, H12c, H17c): the rules of E4b with new words. Textures of 0.08 and 0.12 are above the floor and
+  are reported without a rule.
+- **E7**, the test files, first 5 pages: **H6b** at most 0.5% of words wrongly flagged; **H7b** at most 10% of files with a
+  false alarm; **H8b** at least 95% of planted facts found. Alarms are checked by eye as in E2.
+- **E8**, published tools on exactly the files of E7, with default settings unless noted: opendataloader-pdf (every
+  filter on), themostvexingparse/pdf-injection-scanner, wppoland/hidden-text-detector, Andy8647/pdf-injection-scanner and
+  PhantomLint (its analyser set to report any hidden text). A planted fact counts as found if half of its words are in what
+  a tool reports or removes. Alarms of all tools follow one rule (3 words, 10 letters or digits), and what a tool itself marks
+  as low severity is not an alarm. Every alarm is checked by eye without showing which tool raised it.
+  - **H18** Sightline finds more planted facts than every other tool.
+  - **H19** Every tool that finds at least 85% of the planted facts has at least as many files with a false alarm as Sightline.
+
+**The finish line.** After these runs the network and scanner are final. Whatever the verdicts are, they are published,
+1.1 is released and the project is closed. Code that breaks gets fixed; nothing is tuned again.

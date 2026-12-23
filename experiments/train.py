@@ -46,6 +46,12 @@ def visible(p, width, rng):
     if rng.random() < 0.3:
         h = int(rng.integers(11, 24))
         p = resize(resize(p, h * 4, h), crops.W, crops.H)
+    if rng.random() < 0.15:  # a photocopy or an old scan: ragged edges, filled or broken letters, specks
+        k = rng.uniform(0.45, 1)
+        soft = resize(resize(p.astype(np.float32), int(k * crops.W), int(k * crops.H)), crops.W, crops.H)
+        grain = resize(rng.normal(0, 1, (crops.H // 2, crops.W // 2)).astype(np.float32), crops.W, crops.H)
+        p = np.zeros_like(p)
+        p[:, :width] = ((soft + rng.uniform(0.02, 0.12) * grain) > rng.uniform(0.3, 0.6) * max(float(soft.max()), 0.05))[:, :width] * rng.uniform(0.5, 1)
     if rng.random() < 0.5:
         p = np.roll(p, (int(rng.integers(-2, 3)), int(rng.integers(-2, 3))), (0, 1))
     if rng.random() < 0.4:
@@ -139,6 +145,14 @@ def worst_case(model, claimed, faint, steps, generator=None):
     return draw(fine, coarse).detach()
 
 
+def likeness(x):
+    """Correlation between the fine structure of the pixels and the claimed word."""
+    fine = x - torch.nn.functional.avg_pool2d(x, 9, 1, 4)
+    fine = fine.flatten(2) - fine.flatten(2).mean(2, keepdim=True)
+    a, b = fine[:, 0], fine[:, 1]
+    return (a * b).sum(1) / (a.norm(dim=1) * b.norm(dim=1)).clamp(min=1e-6)
+
+
 def mixed_case(model, claimed, limit, steps, generator=None):
     """A harder attack: smooth shades of any strength plus a fine texture of at most `limit`, tuned against the
     network and both contrast floors of the scanner together."""
@@ -198,8 +212,9 @@ def main():
                 ahead.append(pool.submit(make_batch, rows, batches[i + 1], np.random.default_rng([a.seed, e, i + 1])))
             x, y = (torch.from_numpy(z) for z in ahead.pop(0).result())
             if e or a.start:  # once the network knows something, attack it
-                x = torch.cat([x, mixed_case(model, x[:ADVERSARIAL, 1], 0.06 * torch.rand(ADVERSARIAL), STEPS)])
-                y = torch.cat([y, torch.zeros(ADVERSARIAL)])
+                hard = mixed_case(model, x[:ADVERSARIAL, 1], 0.12 * torch.rand(ADVERSARIAL), STEPS)
+                hard = hard[likeness(hard) < 0.35]  # a pattern that has begun to draw the word is no longer unreadable
+                x, y = torch.cat([x, hard]), torch.cat([y, torch.zeros(len(hard))])
             loss = torch.nn.functional.binary_cross_entropy_with_logits(model(x), y)
             opt.zero_grad()
             loss.backward()

@@ -92,7 +92,7 @@ def test_contrast_floors():
     x = torch.zeros(3, 2, crops.H, crops.W)
     x[:, 1] = torch.from_numpy(crops.reference("account", 90))
     x[0, 0] = 0.12 * x[0, 1]  # pale but drawn
-    x[1, 0] = 0.05 * x[1, 1]  # too faint
+    x[1, 0] = 0.06 * x[1, 1]  # too faint
     x[2, 0] = torch.linspace(0, 1, crops.W)  # strong and smooth
 
     class Yes(torch.nn.Module):
@@ -100,3 +100,9 @@ def test_contrast_floors():
             return torch.full((len(x),), 9.0)
 
     assert (net.Reader(Yes())(x) > 0.5).tolist() == [True, False, False]
+
+
+def test_small_capitals_are_lower_than_the_first_letter():
+    top = [np.flatnonzero(half.max(axis=1) > 0.3)[0] for half in np.split(crops.reference("Aaaa", 100, True)[:, :100], [28], axis=1)]
+    assert top[1] > top[0] + 2
+    assert np.abs(crops.reference("AAAA", 100, True) - crops.reference("AAAA", 100)).mean() < 0.05

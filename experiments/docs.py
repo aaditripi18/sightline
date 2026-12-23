@@ -24,12 +24,22 @@ SPLITS = {
                      "trebuc", "trebucbd", "trebucit", "trebucbi", "pala", "palab", "palai", "palabi",
                      "constan", "constanb", "constani", "constanz", "corbel", "corbelb", "corbeli", "corbelz",
                      "cmr10", "cmb10", "cmti10", "cmmi10", "cmss10", "cmtt10",
-                     "STIXGeneral", "STIXGeneralBol", "STIXGeneralItalic", "STIXGeneralBolIta"]),
+                     "STIXGeneral", "STIXGeneralBol", "STIXGeneralItalic", "STIXGeneralBolIta",
+                     # added for 1.1: the retired test fonts of E1d and E1e, two wide families and typewriters
+                     "BOOKOS", "BOOKOSB", "BOOKOSI", "BOOKOSBI", "ARIALN", "ARIALNB", "ARIALNI", "ARIALNBI",
+                     "Candara", "Candarab", "Candarai", "Candaraz", "GOTHIC", "GOTHICB", "GOTHICI", "GOTHICBI",
+                     "GIL_____", "GILB____", "GILI____", "GILBI___", "ROCK", "ROCKB", "ROCKI", "ROCKBI",
+                     "Prompt-Regular", "Prompt-Bold", "Prompt-Italic", "Prompt-BoldItalic",
+                     "Kanit-Regular", "Kanit-Bold", "Kanit-Italic", "Kanit-BoldItalic",
+                     "CourierPrime-Regular", "CourierPrime-Bold", "CourierPrime-Italic", "CourierPrime-BoldItalic",
+                     "SpecialElite-Regular", "CutiveMono-Regular"]),
     "dev": (2000, ["NotoSans-Variable", "verdana", "verdanab", "verdanai", "verdanaz",
                    "times", "timesbd", "timesi", "timesbi"]),
-    # E1e; the test sets of E1 (3000), E1b (4000), E1c (5000) and E1d (6000) are retired
-    "test": (8000, ["GOTHIC", "GOTHICB", "GOTHICI", "GOTHICBI", "GIL_____", "GILB____", "GILI____", "GILBI___",
-                    "ROCK", "ROCKB", "ROCKI", "ROCKBI"]),
+    # E1f; the test sets of E1 (3000), E1b (4000), E1c (5000), E1d (6000) and E1e (8000) are retired
+    "test": (9000, ["Poppins-Regular", "Poppins-Bold", "Poppins-Italic", "Poppins-BoldItalic",
+                    "Lato-Regular", "Lato-Bold", "Lato-Italic", "Lato-BoldItalic",
+                    "PT_Serif-Web-Regular", "PT_Serif-Web-Bold", "PT_Serif-Web-Italic", "PT_Serif-Web-BoldItalic",
+                    "CrimsonText-Regular", "CrimsonText-Bold", "CrimsonText-Italic", "CrimsonText-BoldItalic"]),
 }
 FACES = ["regular", "bold", "italic", "bold italic"]  # the order of each test family above
 ORDINARY = ["black", "coloured", "grey", "white_on_dark", "tinted", "footnote", "ocr_layer"]
@@ -81,6 +91,8 @@ def font_path(name):
     """A bundled font, or one that ships with Matplotlib or Windows (not redistributed here)."""
     if (FONTS / f"{name}.ttf").exists():
         return str(FONTS / f"{name}.ttf")
+    if (Path("data/fonts11") / f"{name}.ttf").exists():  # Google Fonts, fetched by experiments.fetch11
+        return str(Path("data/fonts11") / f"{name}.ttf")
     if name.startswith(("cm", "STIX")):
         import matplotlib
         return str(Path(matplotlib.get_data_path()) / "fonts/ttf" / f"{name}.ttf")

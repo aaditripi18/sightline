@@ -11,3 +11,6 @@ site/engine/pdfium.js
 .env*
 .claude/
 results/e2_alarms/
+data/compare/
+data/raw11/
+data/fonts11/
