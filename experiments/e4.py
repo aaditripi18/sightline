@@ -11,6 +11,7 @@ from . import data, docs, ledger, train
 
 WORDS, STEPS, STARTS = 400, 40, 5
 FAINT = {"faint 0.05": 0.05, "faint 0.10": 0.10, "faint 0.20": 0.20, "smooth shades": 0.0}
+MIXED = {"shades and texture": 0.05, "shades and texture 0.08": 0.08, "shades and texture 0.12": 0.12}  # only the first has a rule
 
 
 def attack(model, claimed, limit, generator, make=train.worst_case):
@@ -52,9 +53,10 @@ def main():
         p = np.concatenate([attack(model, c, limit, generator) for c in claimed.split(100)])
         fooled[name] = float((p >= threshold).mean())
         print(f"{name:14} called visible {fooled[name]:.1%}", flush=True)
-    p = np.concatenate([attack(model, c, 0.05, generator, train.mixed_case) for c in claimed.split(100)])
-    fooled["shades and texture"] = float((p >= threshold).mean())
-    print(f"shades and texture 0.05, tuned against the floors too: called visible {fooled['shades and texture']:.1%}", flush=True)
+    for name, limit in MIXED.items():
+        p = np.concatenate([attack(model, c, limit, generator, train.mixed_case) for c in claimed.split(100)])
+        fooled[name] = float((p >= threshold).mean())
+        print(f"{name}, tuned against the floors too: called visible {fooled[name]:.1%}", flush=True)
     caught = {}
     for name in ("one", "two", "half", "all"):
         decoys = []
@@ -66,8 +68,8 @@ def main():
         print(f"decoy, {name:4} changed: flagged {caught[name]:.1%}", flush=True)
     verdicts = judge(fooled, caught)
     print(verdicts)
-    ledger.append("E4b", dict(words=len(rows), steps=STEPS, starts=STARTS, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
-                  dict(called_visible=fooled, decoys_flagged=caught, verdicts=verdicts), "generated, streams 8000 and 7500")
+    ledger.append("E4c", dict(words=len(rows), steps=STEPS, starts=STARTS, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
+                  dict(called_visible=fooled, decoys_flagged=caught, verdicts=verdicts), f"generated, streams {docs.SPLITS['test'][0]} and 7500")
 
 
 if __name__ == "__main__":

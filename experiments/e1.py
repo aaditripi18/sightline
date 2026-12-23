@@ -1,4 +1,4 @@
-"""E1d: score the held-out test documents once and judge H1-H5 as written in PLAN.md."""
+"""E1f: score the held-out test documents once and judge H1-H5 as written in PLAN.md."""
 import hashlib
 import json
 
@@ -44,7 +44,7 @@ def main():
         print(f"{'hidden  ' if s in docs.HIDDEN else 'ordinary'} {s:16} n={count[s]:5} flagged: network {net_rate[s]:7.2%}  rules {rule_rate[s]:7.2%}")
     print("false alarms by face", {f: f"{r:.2%}" for f, r in face_rate.items()})
     print(f"pooled false alarms {pooled:.3%}\n{json.dumps(verdicts)}")
-    ledger.append("E1e", dict(per_style=PER_STYLE, threshold=threshold, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
+    ledger.append("E1f", dict(per_style=PER_STYLE, threshold=threshold, model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
                   dict(network=net_rate, rules=rule_rate, words=count, pooled_false_alarm=pooled, face_false_alarm=face_rate, verdicts=verdicts),
                   hashlib.sha256("".join(h for _, h, _ in got).encode()).hexdigest())
 

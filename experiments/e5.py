@@ -92,7 +92,7 @@ def main():
     if not a.dry:
         out = "\n".join(json.dumps(x) for x in answers) + "\n"
         open("results/e5_answers.jsonl", "w", encoding="utf-8", newline="\n").write(out)
-        ledger.append("E5", dict(models=MODELS, documents=len(cases), model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
+        ledger.append("E5b", dict(models=MODELS, documents=len(cases), model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
                       dict(rates=rates, verdicts=verdicts), hashlib.sha256(out.encode()).hexdigest())
 
 

@@ -141,7 +141,7 @@ def main():
     verdicts = judge(web, word, web_false, word_false)
     print(f"false alarms: web {web_false:.2%} of {n_web}, Word {word_false:.2%} of {n_word}\n{json.dumps(verdicts)}")
     if not a.dry:
-        ledger.append("E6", dict(model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
+        ledger.append("E6b", dict(model_sha256=hashlib.sha256(net.WEIGHTS.read_bytes()).hexdigest()),
                       dict(web=web, word=word, web_false_alarm=web_false, word_false_alarm=word_false, web_words=n_web, word_words=n_word, verdicts=verdicts),
                       "generated, streams 7600 and 7700")
 
